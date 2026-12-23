@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>COMPS · Back-to-back champions · Road to Euphoria 2027</title>
+  <meta name="description"
+    content="DBIT Computer Engineering (COMPS) department team — back-to-back Euphoria champions. Follow the 2025 and 2026 runs and explore the 2027 kit.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Roboto+Slab:wght@900&display=swap"
+    rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --ink: #0b0a08;
+      --surface: #12100c;
+      --paper: #efeae0;
+      --gold: #c9a24a;
+      --gold2: #e6c878;
+      --mute: #9b948a;
+      --line: rgba(201, 162, 74, .28);
+      --grid-ink: rgba(239, 234, 224, .06);
+      --d: 'Big Shoulders Display', 'Impact', 'Arial Narrow', sans-serif;
+      --b: 'Newsreader', Georgia, serif;
+      box-sizing: border-box;
+      color-scheme: dark;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="light"] {
+      --ink: #f5f0e6;
+      --surface: #ebe4d5;
+      --paper: #17130d;
+      --gold: #9c7a2b;
+      --gold2: #7d5f17;
+      --mute: #6b6355;
+      --line: rgba(23, 19, 13, .2);
+      --grid-ink: rgba(23, 19, 13, .06);
+      color-scheme: light;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font: 400 19px/1.6 var(--b);
+      overflow-x: hidden;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      display: block;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--d);
+      font-weight: 900;
+      line-height: .92;
+      margin: 0;
+      letter-spacing: .01em;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Subtle grid background from File 2 */
+    .pixel-bg {
+      background-image:
+        linear-gradient(90deg, color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px),
+        linear-gradient(color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    @supports not (color: color-mix(in oklab, red, blue)) {
+      .pixel-bg {
+        background-image:
+          linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px),
+          linear-gradient(var(--grid-ink) 1px, transparent 1px);
+      }
+    }
+
+    #prog {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      z-index: 40;
+      margin-top: env(safe-area-inset-top, 0px);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--ink);
+      z-index: 39;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      right: 16px;
+      z-index: 50;
+      background: color-mix(in oklab, var(--ink) 88%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      color: var(--gold2);
+      font: 700 14px var(--d);
+      letter-spacing: .08em;
+      padding: 8px 15px;
+      border-radius: 99px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--gold2);
+    }
+
+    /* Landing hero */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(ellipse 58% 68% at 76% 48%, rgba(201, 162, 74, .16), transparent 68%),
+        radial-gradient(circle at 10% 10%, rgba(201, 162, 74, .08), transparent 40%),
+        linear-gradient(90deg, color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px),
+        linear-gradient(color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px);
+      background-size: auto, auto, 24px 24px, 24px 24px;
+    }
+
+    [data-theme="light"] .hero {
+      background-image:
+        radial-gradient(ellipse 58% 68% at 76% 48%, rgba(156, 122, 43, .18), transparent 68%),
+        radial-gradient(circle at 10% 10%, rgba(156, 122, 43, .07), transparent 40%),
+        linear-gradient(90deg, color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px),
+        linear-gradient(color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px);
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 128px 0 24px;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 3;
+    }
+
+    .topnav b {
+      font: 900 28px var(--d);
+      letter-spacing: .06em;
+      margin-right: auto;
+      color: var(--gold2);
+    }
+
+    .topnav a {
+      font: 700 15px var(--d);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--paper);
+      text-decoration: none;
+      opacity: .8;
+      transition: opacity .2s, color .2s;
+    }
+
+    .topnav a:hover {
+      opacity: 1;
+      color: var(--gold2);
+    }
+
+    .hero-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 48px;
+      align-items: center;
+      padding: 6vh 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-copy .kicker {
+      font: 700 15px var(--d);
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin: 0 0 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(58px, 9.5vw, 132px);
+      line-height: .88;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--gold);
+    }
+
+    .hero .lede {
+      max-width: 34ch;
+      font-size: clamp(18px, 2vw, 22px);
+      margin: 24px 0 0;
+      color: var(--mute);
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      font: 700 16px var(--d);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--paper);
+      border: 1px solid var(--line);
+      padding: 14px 26px;
+      transition: transform .2s, background .2s, border-color .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold2);
+    }
+
+    .btn.solid {
+      background: var(--gold2);
+      border-color: var(--gold2);
+      color: var(--ink);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 34px;
+      list-style: none;
+      margin: 38px 0 0;
+      padding: 26px 0 0;
+      border-top: 1px solid var(--line);
+      font: 700 14px var(--d);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .stats b {
+      display: block;
+      font: 900 38px/1 var(--d);
+      letter-spacing: .02em;
+      color: var(--paper);
+    }
+
+    /* Static metallic logo with masked sunlight sweep (2s pass, 3.5s pause) */
+    .logo-stage {
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+
+    .logo-metallic {
+      position: relative;
+      width: min(100%, 410px);
+      aspect-ratio: 1217 / 1293;
+      isolation: isolate;
+      filter: drop-shadow(0 28px 60px rgba(201, 162, 74, .22));
+    }
+
+    [data-theme="light"] .logo-metallic {
+      filter: drop-shadow(0 22px 42px rgba(23, 19, 13, .18));
+    }
+
+    .logo-metallic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .logo-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      -webkit-mask-image: url("assets/logo.png");
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-image: url("assets/logo.png");
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      overflow: hidden;
+      mix-blend-mode: screen;
+    }
+
+    .logo-sheen::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 244, 210, 0.08) 44%,
+        rgba(255, 248, 224, 0.72) 50%,
+        rgba(255, 232, 168, 0.16) 56%,
+        transparent 62%
+      );
+      transform: translate3d(-120%, -10%, 0);
+      animation: logo-sweep 5.5s cubic-bezier(0.35, 0, 0.2, 1) infinite;
+      will-change: transform;
+    }
+
+    @keyframes logo-sweep {
+      0% {
+        transform: translate3d(-120%, -10%, 0);
+      }
+      36.36% {
+        transform: translate3d(120%, 10%, 0);
+      }
+      100% {
+        transform: translate3d(120%, 10%, 0);
+      }
+    }
+
+    .ticker {
+      border-block: 1px solid var(--line);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 12px 0;
+      font: 900 22px var(--d);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold2);
+      background: color-mix(in oklab, var(--ink) 88%, transparent);
+    }
+
+    .ticker div {
+      display: inline-block;
+      animation: tick 32s linear infinite;
+    }
+
+    @keyframes tick {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Journey / timeline (preserved from File 1) */
+    .journey {
+      position: relative;
+      padding: 14vh 0 8vh;
+    }
+
+    .journey .rail {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .journey .rail i {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 0;
+      background: var(--gold);
+    }
+
+    .stop {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin: 0 0 18vh;
+    }
+
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 14px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .stop .yr {
+      font: 900 clamp(80px, 13vw, 170px)/.8 var(--d);
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--gold);
+      text-align: right;
+    }
+
+    .stop:nth-child(odd) .yr {
+      order: 2;
+      text-align: left;
+    }
+
+    .stop h3 {
+      font-size: clamp(34px, 4.4vw, 54px);
+      margin-bottom: 14px;
+    }
+
+    .stop p {
+      margin: 0 0 12px;
+      color: #cfc8ba;
+    }
+
+    [data-theme="light"] .stop p {
+      color: #444444;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chips b {
+      font: 700 15px var(--d);
+      letter-spacing: .06em;
+      border: 1px solid var(--line);
+      padding: 5px 12px;
+      border-radius: 99px;
+      color: var(--gold2);
+    }
+
+    .wins {
+      grid-column: 1/-1;
+      order: 3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .ph {
+      position: relative;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      aspect-ratio: 4/3;
+      padding: 10px;
+      background: repeating-linear-gradient(135deg, #0d0b08 0 10px, #13100b 10px 20px);
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      color: var(--mute);
+      font-size: 15px;
+      overflow: hidden;
+    }
+
+    [data-theme="light"] .ph {
+      background: repeating-linear-gradient(135deg, #ece5d5 0 10px, #e3dbc9 10px 20px);
+    }
+
+    .ph b {
+      display: block;
+      font: 900 22px var(--d);
+      color: var(--gold2);
+      letter-spacing: .04em;
+    }
+
+    .ph.big {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: auto;
+      min-height: 240px;
+    }
+
+    .ph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .8s, transform .8s;
+    }
+
+    .fade.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Tally */
+    .tally {
+      border-block: 1px solid var(--line);
+      padding: 9vh 0;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0, rgba(201, 162, 74, .14), transparent 65%);
+    }
+
+    .tally .n {
+      font: 900 clamp(120px, 26vw, 330px)/.85 var(--d);
+      color: var(--gold2);
+    }
+
+    .tally p {
+      margin: 10px auto 0;
+      max-width: 30ch;
+      font-size: 24px;
+    }
+
+    /* Full-bleed reveal video section (no controls, no scroll lock) */
+    .cine {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 520px;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .cine video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Interactive 3D jersey viewer */
+    .viewer-section {
+      padding: 13vh 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .viewer-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      max-height: 640px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(201, 162, 74, .14), transparent 65%),
+        var(--surface);
+      touch-action: pan-y;
+    }
+
+    .viewer-stage canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      cursor: grab;
+    }
+
+    .viewer-stage canvas:active {
+      cursor: grabbing;
+    }
+
+    .viewer-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(ellipse at 50% 32%, rgba(201, 162, 74, .18), transparent 62%),
+        var(--surface);
+    }
+
+    .viewer-fallback[hidden] {
+      display: none;
+    }
+
+    .viewer-fallback img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      max-height: 82%;
+      border-radius: 4px;
+      transition: opacity .3s ease;
+    }
+
+    .viewer-angles {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      z-index: 2;
+    }
+
+    .angle-btn {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: color-mix(in oklab, var(--ink) 80%, transparent);
+      color: var(--paper);
+      font: 700 13px var(--d);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 99px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+
+    .angle-btn.active {
+      background: var(--gold2);
+      color: var(--ink);
+      border-color: var(--gold2);
+    }
+
+    .viewer-hud {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      font: 700 12px var(--d);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .viewer-pill {
+      background: color-mix(in oklab, var(--ink) 78%, transparent);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 99px;
+      color: var(--gold2);
+    }
+
+    .viewer-copy .kicker {
+      font: 700 14px var(--d);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin: 0 0 8px;
+    }
+
+    .viewer-copy h2 {
+      font-size: clamp(46px, 7vw, 82px);
+      margin-bottom: 18px;
+    }
+
+    .viewer-copy p {
+      margin: 0 0 22px;
+      color: var(--mute);
+      max-width: 38ch;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .spec-list span {
+      font: 700 14px var(--d);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .spec-list strong {
+      font-weight: 500;
+      color: var(--paper);
+      text-align: right;
+    }
+
+    .viewer-note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-left: 2px solid var(--gold);
+      background: color-mix(in oklab, var(--surface) 75%, transparent);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--mute);
+    }
+
+    .viewer-note[hidden] {
+      display: none;
+    }
+
+    /* Close-up gallery */
+    .photos {
+      padding: 13vh 0 6vh;
+      text-align: center;
+    }
+
+    .photos h2 {
+      font-size: clamp(44px, 8vw, 100px);
+    }
+
+    .photos .sub {
+      max-width: 44ch;
+      margin: 18px auto 36px;
+      color: var(--mute);
+    }
+
+    .gal {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .gal figure {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s ease;
+    }
+
+    .gal figure:hover img {
+      transform: scale(1.04);
+    }
+
+    .g1,
+    .g2 {
+      grid-column: span 6;
+      aspect-ratio: 16 / 9;
+    }
+
+    .g3,
+    .g4,
+    .g5,
+    .g6 {
+      grid-column: span 3;
+      aspect-ratio: 16 / 10;
+    }
+
+    .ph::after,
+    .gal figure::after {
+      content: attr(data-cap);
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 34px 14px 12px;
+      font: 700 20px/1.1 var(--d);
+      letter-spacing: .04em;
+      text-align: left;
+      color: var(--gold2);
+      background: linear-gradient(0deg, rgba(7, 6, 5, .92), transparent);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+    }
+
+    .ph:hover::after,
+    .ph:focus::after,
+    .gal figure:hover::after,
+    .gal figure:focus::after {
+      opacity: 1;
+      transform: none;
+    }
+
+    .ph:focus-visible,
+    .gal figure:focus-visible {
+      outline: 2px solid var(--gold2);
+      outline-offset: 2px;
+    }
+
+    /* Customise section */
+    .shop {
+      border-top: 1px solid var(--line);
+      padding: 12vh 0;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    .shop-preview {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f8f6f2;
+      aspect-ratio: 855 / 1184;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+    }
+
+    [data-theme="light"] .shop-preview {
+      background: #fff;
+      box-shadow: 0 18px 42px rgba(23, 19, 13, .12);
+    }
+
+    .shop-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .shop-preview svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .kit-text {
+      font-family: "Roboto Slab", Georgia, serif;
+      font-weight: 900;
+      fill: #141414;
+      stroke: #c8a464;
+      paint-order: stroke fill;
+      stroke-linejoin: round;
+      text-anchor: middle;
+      transition: opacity .2s ease;
+    }
+
+    .kit-ghost {
+      opacity: .38;
+    }
+
+    .kit-print-group {
+      filter: url(#fabric-print);
+      mix-blend-mode: multiply;
+    }
+
+    .view-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .view-btn,
+    .size-btn,
+    .qty-btn,
+    .shop-submit {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--paper);
+      font: 700 14px var(--d);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+
+    .view-btn.active,
+    .size-btn.active,
+    .shop-submit {
+      background: var(--gold2);
+      color: var(--ink);
+      border-color: var(--gold2);
+    }
+
+    .shop-kicker {
+      font: 700 14px var(--d);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin: 0;
+    }
+
+    .shop h2 {
+      font-size: clamp(44px, 7vw, 76px);
+      margin-top: 6px;
+    }
+
+    .shop-form {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .shop-label {
+      display: block;
+    }
+
+    .shop-label span {
+      display: block;
+      font: 700 14px var(--d);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 6px;
+    }
+
+    .shop-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: color-mix(in oklab, var(--surface) 60%, transparent);
+      color: var(--paper);
+      font: 900 24px var(--d);
+      letter-spacing: .04em;
+      padding: 10px 14px;
+      outline: none;
+    }
+
+    .shop-input:focus {
+      border-color: var(--gold2);
+    }
+
+    .shop-input.upper {
+      text-transform: uppercase;
+    }
+
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .size-btn {
+      width: 52px;
+      height: 44px;
+      padding: 0;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qty-label {
+      font: 700 14px var(--d);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 20px;
+    }
+
+    .qty-val {
+      font: 900 24px var(--d);
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .shop-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      margin-top: 6px;
+    }
+
+    .total-price {
+      font: 900 40px var(--d);
+      color: var(--gold2);
+    }
+
+    .shop-submit {
+      padding: 14px 28px;
+      font-size: 16px;
+    }
+
+    .order-done {
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      background: color-mix(in oklab, var(--surface) 70%, transparent);
+      padding: 24px;
+    }
+
+    .order-done h3 {
+      font-size: 32px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .order-done p {
+      margin: 0;
+      color: var(--mute);
+    }
+
+    .edit-order-btn {
+      margin-top: 14px;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--gold2);
+      font: 700 14px var(--d);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      padding: 12vh 0 8vh;
+      text-align: center;
+      color: var(--mute);
+      font-size: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    footer strong {
+      display: block;
+      font: 900 clamp(40px, 7vw, 80px)/1 var(--d);
+      color: var(--paper);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .viewer-grid,
+      .shop-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-grid {
+        padding-top: 4vh;
+      }
+
+      .logo-metallic {
+        width: min(76vw, 310px);
+      }
+
+      .topnav {
+        padding-right: 112px;
+        gap: 16px;
+      }
+
+      .topnav a:nth-of-type(n+3) {
+        display: none;
+      }
+
+      .viewer-stage {
+        max-height: 460px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        font-size: 18px;
+      }
+
+      .journey .rail {
+        left: 12px;
+      }
+
+      .stop {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-left: 44px;
+      }
+
+      .stop::before {
+        left: 12px;
+      }
+
+      .stop .yr,
+      .stop:nth-child(odd) .yr {
+        order: 0;
+        text-align: left;
+        font-size: 92px;
+      }
+
+      .wins {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ph.big {
+        grid-row: auto;
+        min-height: 200px;
+      }
+
+      .g1,
+      .g2 {
+        grid-column: span 12;
+      }
+
+      .g3,
+      .g4,
+      .g5,
+      .g6 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .logo-sheen::before,
+      .ticker div {
+        animation: none;
+      }
+
+      .fade {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="prog"></div>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme">Light</button>
+
+  <header class="hero">
+    <nav class="topnav">
+      <b>COMPS</b>
+      <a href="#journey">Journey</a>
+      <a href="#cine">Reveal</a>
+      <a href="#view-jersey">3D Kit</a>
+      <a href="#shop">Shop</a>
+    </nav>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">DBIT · Computer Engineering · Euphoria</p>
+        <h1>Back-to-back<span>Champions</span></h1>
+        <p class="lede">Two Euphoria titles in a row. Follow the road from 2025 to 2026, then meet the kit we carry into 2027.</p>
+        <div class="cta">
+          <a class="btn solid" href="#shop">Get the jersey</a>
+          <a class="btn" href="#journey">Our journey</a>
+        </div>
+        <ul class="stats">
+          <li><b>2</b>Titles</li>
+          <li><b>2025</b>First win</li>
+          <li><b>2026</b>Defended</li>
+          <li><b>2027</b>Next</li>
+        </ul>
+      </div>
+
+      <div class="logo-stage">
+        <div class="logo-metallic" role="img" aria-label="DBIT COMPS official crest logo">
+          <img src="assets/logo.png" alt="DBIT COMPS shield logo" decoding="sync">
+          <div class="logo-sheen" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div>
+        <span>Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · </span>
+        <span>Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Journey / timeline kept exactly as File 1 -->
+    <section class="journey" id="journey" aria-label="Our journey">
+      <div class="rail"><i id="rail"></i></div>
+      <div class="wrap">
+
+        <article class="stop fade">
+          <div class="yr" aria-hidden="true">2025</div>
+          <div>
+            <h3>2025: where it began</h3>
+            <p>COMPS walked into Euphoria 2025 as one department among many and walked out with the trophy. First-place
+              finishes came on the field, on the court and on the stage, all from students of the same corridor.</p>
+            <p>These are the moments that made it happen.</p>
+            <div class="chips"><b>Sports</b><b>Arts and culture</b><b>Overall champions</b></div>
+          </div>
+          <div class="wins">
+            <div class="ph big" tabindex="0" data-cap="Trophy moment"><span><b>Trophy moment</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+          </div>
+        </article>
+
+        <article class="stop fade">
+          <div class="yr" aria-hidden="true">2026</div>
+          <div>
+            <h3>2026: defending it in Urban Echoes</h3>
+            <p>Urban Echoes was the theme and the whole campus was watching. COMPS came back as defending champions with
+              a target on the jersey, and answered with another run of wins across sports and cultural events.</p>
+            <p>The title stayed with us.</p>
+            <div class="chips"><b>Sports</b><b>Arts and culture</b><b>Back-to-back champions</b></div>
+          </div>
+          <div class="wins">
+            <div class="ph big" tabindex="0" data-cap="Trophy moment"><span><b>Trophy moment</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+          </div>
+        </article>
+
+        <article class="stop fade">
+          <div class="yr" aria-hidden="true">2027</div>
+          <div>
+            <h3>Getting ready</h3>
+            <p>Two titles are history. The next chapter starts with a new kit, built for the department, and it is
+              revealed below.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="tally fade" aria-label="Titles won">
+      <div class="n" id="count">0</div>
+      <p>Euphoria titles in a row, and counting.</p>
+    </section>
+
+    <!-- Full-bleed reveal video section -->
+    <section class="cine" id="cine" aria-label="The 2027 jersey reveal">
+      <video id="film" src="assets/reveal.mp4" muted loop playsinline preload="auto" aria-label="2027 COMPS jersey reveal film"></video>
+    </section>
+
+    <!-- Interactive 3D jersey section -->
+    <section class="viewer-section pixel-bg" id="view-jersey" aria-label="View the jersey in 3D">
+      <div class="wrap viewer-grid">
+        <div class="viewer-stage" id="viewer-stage">
+          <div class="viewer-fallback" id="viewer-fallback" hidden>
+            <img id="fallback-img" src="assets/angled_hd.png" alt="COMPS 2027 jersey studio view">
+            <div class="viewer-angles" role="tablist" aria-label="Studio angles">
+              <button type="button" class="angle-btn active" data-src="assets/angled_hd.png">Angled</button>
+              <button type="button" class="angle-btn" data-src="assets/back_hd.png">Back</button>
+              <button type="button" class="angle-btn" data-src="assets/jersey-front.png">Front</button>
+              <button type="button" class="angle-btn" data-src="assets/jersey-back.png">Clean back</button>
+            </div>
+          </div>
+          <div class="viewer-hud" id="viewer-hud">
+            <span class="viewer-pill" id="viewer-status">Loading 3D kit</span>
+            <span>Drag to rotate · Double-click to reset</span>
+          </div>
+        </div>
+
+        <div class="viewer-copy fade">
+          <p class="kicker">View jersey · 2027 edition</p>
+          <h2>The 2027 kit</h2>
+          <p>White damask jersey with gold raglan piping, black and gold ribbed V-neck collar and cuffs, and the embroidered DBIT COMPS shield.</p>
+          <ul class="spec-list">
+            <li><span>Base</span><strong>White floral damask</strong></li>
+            <li><span>Trim</span><strong>Black &amp; gold V-neck collar and cuffs</strong></li>
+            <li><span>Piping</span><strong>Thin gold raglan seams</strong></li>
+            <li><span>Crest</span><strong>Embroidered shield with two stars</strong></li>
+            <li><span>Back detail</span><strong>Gold crown above custom print</strong></li>
+            <li><span>Price</span><strong>₹599</strong></li>
+          </ul>
+          <div class="viewer-note" id="viewer-note" hidden>
+            Add a UV-mapped garment model at <code>assets/jersey.glb</code> to enable live 3D rotation. Showing real studio photos until then.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kit detail photography -->
+    <section class="photos">
+      <div class="wrap">
+        <h2 class="fade">The kit, up close</h2>
+        <p class="sub fade">Front, back, crest and the details that make it ours.</p>
+        <div class="gal fade" id="gal">
+          <figure class="g1" tabindex="0" data-cap="Front"><img src="assets/angled_hd.png" alt="COMPS 2027 jersey angled front studio shot" loading="lazy"></figure>
+          <figure class="g2" tabindex="0" data-cap="Back"><img src="assets/back_hd.png" alt="COMPS 2027 jersey back studio shot" loading="lazy"></figure>
+          <figure class="g3" tabindex="0" data-cap="The crest"><img src="assets/crest_hd.png" alt="Embroidered DBIT COMPS shield crest with two stars" loading="lazy"></figure>
+          <figure class="g4" tabindex="0" data-cap="The collar"><img src="assets/collar_hd.png" alt="Black and gold ribbed V-neck collar and gold piping" loading="lazy"></figure>
+          <figure class="g5" tabindex="0" data-cap="Back print detail"><img src="assets/back_closeup_hd.png" alt="Gold crown and gold-outlined embroidered name and number" loading="lazy"></figure>
+          <figure class="g6" tabindex="0" data-cap="Front flat"><img src="assets/jersey-front.png" alt="COMPS 2027 jersey front view" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customise section -->
+    <section id="shop" class="shop pixel-bg" aria-label="Customise your jersey">
+      <div class="wrap shop-grid">
+        <div>
+          <div class="shop-preview" id="shop-preview">
+            <img id="preview-img" src="assets/jersey-back.png" alt="Jersey back preview" width="855" height="1184">
+            <svg id="kit-svg" viewBox="0 0 855 1184" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <!-- Subtle displacement + luminance shading so print follows the real jersey folds -->
+                <filter id="fabric-print" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+                  <feImage id="fabric-map" href="assets/jersey-back.png" x="0" y="0" width="855" height="1184" preserveAspectRatio="none" result="garment"/>
+                  <feColorMatrix in="garment" type="matrix"
+                    values="0.333 0.333 0.333 0 0
+                            0.333 0.333 0.333 0 0
+                            0.333 0.333 0.333 0 0
+                            0     0     0     1 0" result="luma"/>
+                  <feGaussianBlur in="luma" stdDeviation="2.5" result="smoothLuma"/>
+                  <feDisplacementMap in="SourceGraphic" in2="smoothLuma" scale="6" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+                  <feComponentTransfer in="luma" result="shade">
+                    <feFuncR type="linear" slope="0.55" intercept="0.48"/>
+                    <feFuncG type="linear" slope="0.55" intercept="0.48"/>
+                    <feFuncB type="linear" slope="0.55" intercept="0.48"/>
+                  </feComponentTransfer>
+                  <feBlend in="warped" in2="shade" mode="multiply"/>
+                </filter>
+              </defs>
+
+              <g id="g-back" class="kit-print-group">
+                <text id="t-name" class="kit-text kit-ghost" x="419" y="321" font-size="99" stroke-width="6.5">YOUR NAME</text>
+                <text id="t-num" class="kit-text kit-ghost" x="422" y="720" font-size="422" stroke-width="21">00</text>
+              </g>
+
+              <g id="g-front" class="kit-print-group" style="display:none">
+                <text id="t-fnum" class="kit-text kit-ghost" x="819" y="1145" font-size="275" stroke-width="11">00</text>
+              </g>
+            </svg>
+          </div>
+          <div class="view-tabs">
+            <button type="button" data-view="back" class="view-btn active">back</button>
+            <button type="button" data-view="front" class="view-btn">front</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="shop-kicker">Make it yours</p>
+          <h2>Customise</h2>
+
+          <div id="order-done" class="order-done hidden">
+            <h3>Order noted</h3>
+            <p id="order-summary"></p>
+            <button id="edit-order-btn" type="button" class="edit-order-btn">Edit order</button>
+          </div>
+
+          <form id="order-form" class="shop-form">
+            <label class="shop-label">
+              <span>Name on back (max 12)</span>
+              <input id="input-name" maxlength="12" required class="shop-input upper" placeholder="SHARMA">
+            </label>
+            <label class="shop-label">
+              <span>Number (0–99)</span>
+              <input id="input-number" inputmode="numeric" required class="shop-input" placeholder="10">
+            </label>
+            <div>
+              <span class="shop-label"><span>Size</span></span>
+              <div id="size-buttons" class="size-row">
+                <button type="button" data-size="XS" class="size-btn">XS</button>
+                <button type="button" data-size="S" class="size-btn">S</button>
+                <button type="button" data-size="M" class="size-btn active">M</button>
+                <button type="button" data-size="L" class="size-btn">L</button>
+                <button type="button" data-size="XL" class="size-btn">XL</button>
+                <button type="button" data-size="XXL" class="size-btn">XXL</button>
+              </div>
+            </div>
+            <div class="qty-row">
+              <span class="qty-label">Qty</span>
+              <button id="qty-dec" type="button" class="qty-btn">−</button>
+              <span id="qty-val" class="qty-val">1</span>
+              <button id="qty-inc" type="button" class="qty-btn">+</button>
+            </div>
+            <div class="shop-total-row">
+              <span id="total-price" class="total-price">₹599</span>
+              <button type="submit" class="shop-submit">Buy now</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>See you at Euphoria 2027</strong>
+      Department of Computer Engineering · Don Bosco Institute of Technology, Kurla
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var prog = document.getElementById('prog');
+      var rail = document.getElementById('rail');
+      var journey = document.querySelector('.journey');
+
+      function onScroll() {
+        var h = document.documentElement.scrollHeight - innerHeight;
+        prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+        var r = journey.getBoundingClientRect();
+        var p = (innerHeight * 0.6 - r.top) / r.height;
+        rail.style.height = Math.max(0, Math.min(1, p)) * 100 + '%';
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var fadeObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('on');
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+      document.querySelectorAll('.fade').forEach(function (el) {
+        fadeObserver.observe(el);
+      });
+
+      var countEl = document.getElementById('count');
+      var counted = false;
+      new IntersectionObserver(function (entries, obs) {
+        if (entries[0].isIntersecting && !counted) {
+          counted = true;
+          var n = 0;
+          var timer = setInterval(function () {
+            n += 1;
+            countEl.textContent = n;
+            if (n >= 2) clearInterval(timer);
+          }, 420);
+          obs.disconnect();
+        }
+      }, { threshold: 0.5 }).observe(countEl);
+
+      // Reveal video: autoplay when visible, pause when out of view, never lock scrolling
+      var film = document.getElementById('film');
+      var cine = document.getElementById('cine');
+      film.muted = true;
+      film.playsInline = true;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            film.play().catch(function () {});
+          } else {
+            film.pause();
+          }
+        });
+      }, { threshold: 0.35 }).observe(cine);
+
+      // Theme toggle with localStorage persistence
+      var themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          themeBtn.textContent = 'Dark';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          themeBtn.textContent = 'Light';
+        }
+      }
+      var savedTheme = localStorage.getItem('comps-theme');
+      if (savedTheme === 'light') applyTheme('light');
+      themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        localStorage.setItem('comps-theme', next);
+      });
+
+      // Fallback studio angle switcher
+      var fallbackImg = document.getElementById('fallback-img');
+      var angleBtns = document.querySelectorAll('.angle-btn');
+      angleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          fallbackImg.src = btn.dataset.src;
+          angleBtns.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+        });
+      });
+
+      // Customise section using actual image dimensions
+      var PRICE = 599;
+      var IMG = {
+        back: 'assets/jersey-back.png',
+        front: 'assets/jersey-front.png'
+      };
+      var SIZE = {
+        back: [855, 1184],
+        front: [1556, 2000]
+      };
+      var state = { view: 'back', name: '', number: '', size: 'M', qty: 1 };
+
+      var previewBox = document.getElementById('shop-preview');
+      var previewImg = document.getElementById('preview-img');
+      var kitSvg = document.getElementById('kit-svg');
+      var fabricMap = document.getElementById('fabric-map');
+      var viewBtns = document.querySelectorAll('.view-btn');
+      var inputName = document.getElementById('input-name');
+      var inputNumber = document.getElementById('input-number');
+
+      function fit(id, text, base, sw, spacing, maxW) {
+        var el = document.getElementById(id);
+        el.textContent = text;
+        el.setAttribute('font-size', base);
+        el.setAttribute('stroke-width', sw);
+        el.setAttribute('letter-spacing', spacing);
+        var w = el.getComputedTextLength();
+        if (w > maxW) {
+          var k = maxW / w;
+          el.setAttribute('font-size', base * k);
+          el.setAttribute('stroke-width', sw * k);
+          el.setAttribute('letter-spacing', spacing * k);
+        }
+        return el;
+      }
+
+      function renderKit() {
+        var name = state.name.trim().toUpperCase();
+        var num = state.number;
+        fit('t-name', name || 'YOUR NAME', 99, 6.5, 3.5, 492).classList.toggle('kit-ghost', !name);
+        fit('t-num', num || '00', 422, 21, 8, 394).classList.toggle('kit-ghost', !num);
+        fit('t-fnum', num || '00', 275, 11, 7, 260).classList.toggle('kit-ghost', !num);
+      }
+
+      function setView(v) {
+        state.view = v;
+        var d = SIZE[v];
+        previewBox.style.aspectRatio = d[0] + ' / ' + d[1];
+        previewImg.src = IMG[v];
+        previewImg.alt = 'Jersey ' + v + ' preview';
+        previewImg.width = d[0];
+        previewImg.height = d[1];
+        kitSvg.setAttribute('viewBox', '0 0 ' + d[0] + ' ' + d[1]);
+        fabricMap.setAttribute('href', IMG[v]);
+        fabricMap.setAttribute('width', d[0]);
+        fabricMap.setAttribute('height', d[1]);
+        document.getElementById('g-back').style.display = v === 'back' ? '' : 'none';
+        document.getElementById('g-front').style.display = v === 'front' ? '' : 'none';
+        viewBtns.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.view === v);
+        });
+      }
+
+      viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setView(btn.dataset.view);
+        });
+      });
+
+      inputName.addEventListener('input', function () {
+        inputName.value = inputName.value.replace(/[^a-zA-Z .'-]/g, '');
+        state.name = inputName.value;
+        renderKit();
+      });
+
+      inputNumber.addEventListener('input', function () {
+        inputNumber.value = inputNumber.value.replace(/\D/g, '').slice(0, 2);
+        state.number = inputNumber.value;
+        renderKit();
+      });
+
+      setView('back');
+      renderKit();
+      if (document.fonts) {
+        document.fonts.load('900 100px "Roboto Slab"').then(renderKit);
+      }
+
+      var sizeBtns = document.querySelectorAll('.size-btn');
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.size = btn.dataset.size;
+          sizeBtns.forEach(function (b) {
+            b.classList.toggle('active', b.dataset.size === state.size);
+          });
+        });
+      });
+
+      var qtyVal = document.getElementById('qty-val');
+      var totalPrice = document.getElementById('total-price');
+      function updateQty(q) {
+        state.qty = Math.max(1, Math.min(10, q));
+        qtyVal.textContent = state.qty;
+        totalPrice.textContent = '₹' + (PRICE * state.qty);
+      }
+      document.getElementById('qty-dec').addEventListener('click', function () {
+        updateQty(state.qty - 1);
+      });
+      document.getElementById('qty-inc').addEventListener('click', function () {
+        updateQty(state.qty + 1);
+      });
+
+      var orderForm = document.getElementById('order-form');
+      var orderDone = document.getElementById('order-done');
+      var orderSummary = document.getElementById('order-summary');
+      orderForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (state.name.trim() && state.number) {
+          var displayName = state.name.trim().toUpperCase();
+          orderSummary.textContent = state.qty + ' × size ' + state.size + ' — ' + displayName + ' #' + state.number + '. Total ₹' + (PRICE * state.qty) + '.';
+          orderForm.classList.add('hidden');
+          orderDone.classList.remove('hidden');
+        }
+      });
+      document.getElementById('edit-order-btn').addEventListener('click', function () {
+        orderDone.classList.add('hidden');
+        orderForm.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+  <!-- Three.js GLB jersey viewer -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const stage = document.getElementById('viewer-stage');
+    const fallback = document.getElementById('viewer-fallback');
+    const hud = document.getElementById('viewer-hud');
+    const statusEl = document.getElementById('viewer-status');
+    const noteEl = document.getElementById('viewer-note');
+
+    const GLB_URL = 'assets/jersey.glb';
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function showFallback(message) {
+      fallback.hidden = false;
+      hud.style.display = 'none';
+      noteEl.hidden = false;
+      if (message) statusEl.textContent = message;
+    }
+
+    async function initViewer() {
+      // Check if jersey.glb exists before booting WebGL
+      try {
+        const res = await fetch(GLB_URL, { method: 'HEAD' });
+        if (!res.ok) {
+          showFallback('Model not added yet');
+          return;
+        }
+      } catch {
+        showFallback('Model not added yet');
+        return;
+      }
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(stage.clientWidth, stage.clientHeight);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      stage.insertBefore(renderer.domElement, stage.firstChild);
+
+      const scene = new THREE.Scene();
+
+      // Soft studio reflections
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      scene.environment = envTex;
+      pmrem.dispose();
+
+      const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.1, 50);
+      camera.position.set(0, 0.1, 3.1);
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.enablePan = false;
+      controls.minDistance = 1.8;
+      controls.maxDistance = 4.8;
+      controls.minPolarAngle = Math.PI * 0.25;
+      controls.maxPolarAngle = Math.PI * 0.72;
+      controls.autoRotate = !reducedMotion;
+      controls.autoRotateSpeed = 0.85;
+
+      // Three-point studio lighting
+      const hemi = new THREE.HemisphereLight(0xfffaf0, 0x2a241b, 0.9);
+      scene.add(hemi);
+
+      const key = new THREE.DirectionalLight(0xfff6e5, 1.55);
+      key.position.set(2.5, 3.2, 3.4);
+      scene.add(key);
+
+      const fill = new THREE.DirectionalLight(0xeef2f7, 0.65);
+      fill.position.set(-3.0, 1.6, 2.0);
+      scene.add(fill);
+
+      const rim = new THREE.DirectionalLight(0xe6c878, 0.85);
+      rim.position.set(0, 2.4, -3.5);
+      scene.add(rim);
+
+      const texLoader = new THREE.TextureLoader();
+      const loadTex = (url) => new Promise((resolve) => {
+        texLoader.load(url, (t) => {
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.flipY = false;
+          resolve(t);
+        }, undefined, () => resolve(null));
+      });
+
+      const [frontTex, backTex] = await Promise.all([
+        loadTex('assets/jersey-front.png'),
+        loadTex('assets/jersey-back.png')
+      ]);
+
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.load(
+        GLB_URL,
+        (gltf) => {
+          const model = gltf.scene;
+
+          // Center and normalize scale to fill frame comfortably
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const scale = 1.85 / maxDim;
+          model.scale.setScalar(scale);
+          model.position.sub(center.multiplyScalar(scale));
+
+          model.traverse((child) => {
+            if (!child.isMesh) return;
+            const name = (child.name + ' ' + (child.material?.name || '')).toLowerCase();
+            if (child.material) {
+              child.material.roughness = 0.82;
+              child.material.metalness = 0.04;
+              // Only override if the GLB has distinct named front/back materials without baked textures
+              if (!child.material.map) {
+                if (name.includes('front') && frontTex) child.material.map = frontTex;
+                if (name.includes('back') && backTex) child.material.map = backTex;
+              }
+              child.material.needsUpdate = true;
+            }
+          });
+
+          scene.add(model);
+          statusEl.textContent = '3D jersey ready';
+
+          // Double-click resets camera
+          renderer.domElement.addEventListener('dblclick', () => {
+            camera.position.set(0, 0.1, 3.1);
+            controls.target.set(0, 0, 0);
+            controls.update();
+          });
+
+          // Pause auto-rotate briefly while user drags
+          let resumeTimer;
+          controls.addEventListener('start', () => {
+            controls.autoRotate = false;
+            clearTimeout(resumeTimer);
+          });
+          controls.addEventListener('end', () => {
+            if (reducedMotion) return;
+            resumeTimer = setTimeout(() => {
+              controls.autoRotate = true;
+            }, 2500);
+          });
+
+          const onResize = () => {
+            const w = stage.clientWidth;
+            const h = stage.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+          };
+          new ResizeObserver(onResize).observe(stage);
+
+          function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+          }
+          animate();
+        },
+        undefined,
+        () => {
+          renderer.dispose();
+          if (renderer.domElement.parentNode) renderer.domElement.remove();
+          showFallback('Could not load jersey.glb');
+        }
+      );
+    }
+
+    initViewer();
+  </script>
+</body>
+
+</html>
