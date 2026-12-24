@@ -1,0 +1,3077 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+
+<head>
+  <meta charset="utf-8">
+  <!-- ╔════════════════════════════════════════════════════════════╗
+       ║  EDIT THESE FIVE VALUES BEFORE GOING LIVE                  ║
+       ╚════════════════════════════════════════════════════════════╝ -->
+  <script>
+    const SUPABASE_URL = 'https://vxaaafcfdvdrvhrfgylw.supabase.co';           // https://abcdefgh.supabase.co
+    const SUPABASE_ANON_KEY = 'sb_publishable_tVFtcyS1d0YVMtyWc-oxFA_jldYHzYf'; // publishable (sb_publishable_...) or legacy anon key. NEVER a secret/service_role key
+    const UPI_ID = 'jishnu@sbi';                       // name@bank
+    const PAYEE_NAME = 'jishnu';               // name shown in the UPI app
+    const WHATSAPP_NUMBER = '+918828464545';     // with country code, digits only: 919876543210
+
+    // Apply the saved theme early so the loading screen matches it.
+    try {
+      if (localStorage.getItem('comps-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    } catch (e) {}
+  </script>
+  <title>COMPS · Back-to-back champions · Road to Euphoria 2027</title>
+  <meta name="description"
+    content="DBIT Computer Engineering (COMPS) department team — back-to-back Euphoria champions. Follow the 2025 and 2026 runs and explore the 2027 kit.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Roboto+Slab:wght@900&display=swap"
+    rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --ink: #0b0a08;
+      --surface: #12100c;
+      --paper: #efeae0;
+      --gold: #c9a24a;
+      --gold2: #e6c878;
+      --mute: #9b948a;
+      --line: rgba(201, 162, 74, .28);
+      --grid-ink: rgba(239, 234, 224, .06);
+      --d: 'Big Shoulders Display', 'Impact', 'Arial Narrow', sans-serif;
+      --b: 'Newsreader', Georgia, serif;
+      box-sizing: border-box;
+      color-scheme: dark;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="light"] {
+      --ink: #f5f0e6;
+      --surface: #ebe4d5;
+      --paper: #17130d;
+      --gold: #9c7a2b;
+      --gold2: #7d5f17;
+      --mute: #6b6355;
+      --line: rgba(23, 19, 13, .2);
+      --grid-ink: rgba(23, 19, 13, .06);
+      color-scheme: light;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font: 400 19px/1.6 var(--b);
+      overflow-x: hidden;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    img,
+    video {
+      max-width: 100%;
+      display: block;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--d);
+      font-weight: 900;
+      line-height: .92;
+      margin: 0;
+      letter-spacing: .01em;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Subtle grid background from File 2 */
+    .pixel-bg {
+      background-image:
+        linear-gradient(90deg, color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px),
+        linear-gradient(color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    @supports not (color: color-mix(in oklab, red, blue)) {
+      .pixel-bg {
+        background-image:
+          linear-gradient(90deg, var(--grid-ink) 1px, transparent 1px),
+          linear-gradient(var(--grid-ink) 1px, transparent 1px);
+      }
+    }
+
+    #prog {
+      position: fixed;
+      left: 0;
+      top: 0;
+      height: 3px;
+      width: 0;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      z-index: 40;
+      margin-top: env(safe-area-inset-top, 0px);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      background: var(--ink);
+      z-index: 39;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      right: 16px;
+      z-index: 50;
+      background: color-mix(in oklab, var(--ink) 88%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      color: var(--gold2);
+      font: 700 14px var(--d);
+      letter-spacing: .08em;
+      padding: 8px 15px;
+      border-radius: 99px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--gold2);
+    }
+
+    /* Landing hero */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(ellipse 58% 68% at 76% 48%, rgba(201, 162, 74, .16), transparent 68%),
+        radial-gradient(circle at 10% 10%, rgba(201, 162, 74, .08), transparent 40%),
+        linear-gradient(90deg, color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px),
+        linear-gradient(color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px);
+      background-size: auto, auto, 24px 24px, 24px 24px;
+    }
+
+    [data-theme="light"] .hero {
+      background-image:
+        radial-gradient(ellipse 58% 68% at 76% 48%, rgba(156, 122, 43, .18), transparent 68%),
+        radial-gradient(circle at 10% 10%, rgba(156, 122, 43, .07), transparent 40%),
+        linear-gradient(90deg, color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px),
+        linear-gradient(color-mix(in oklab, var(--paper) 6%, transparent) 1px, transparent 1px);
+    }
+
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 128px 0 24px;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 3;
+    }
+
+    .topnav b {
+      font: 900 28px var(--d);
+      letter-spacing: .06em;
+      margin-right: auto;
+      color: var(--gold2);
+    }
+
+    .topnav a {
+      font: 700 15px var(--d);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--paper);
+      text-decoration: none;
+      opacity: .8;
+      transition: opacity .2s, color .2s;
+    }
+
+    .topnav a:hover {
+      opacity: 1;
+      color: var(--gold2);
+    }
+
+    .hero-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 48px;
+      align-items: center;
+      padding: 6vh 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-copy .kicker {
+      font: 700 15px var(--d);
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin: 0 0 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(58px, 9.5vw, 132px);
+      line-height: .88;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--gold);
+    }
+
+    .hero .lede {
+      max-width: 34ch;
+      font-size: clamp(18px, 2vw, 22px);
+      margin: 24px 0 0;
+      color: var(--mute);
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      font: 700 16px var(--d);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--paper);
+      border: 1px solid var(--line);
+      padding: 14px 26px;
+      transition: transform .2s, background .2s, border-color .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold2);
+    }
+
+    .btn.solid {
+      background: var(--gold2);
+      border-color: var(--gold2);
+      color: var(--ink);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 34px;
+      list-style: none;
+      margin: 38px 0 0;
+      padding: 26px 0 0;
+      border-top: 1px solid var(--line);
+      font: 700 14px var(--d);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .stats b {
+      display: block;
+      font: 900 38px/1 var(--d);
+      letter-spacing: .02em;
+      color: var(--paper);
+    }
+
+    /* Static metallic logo with masked sunlight sweep (2s pass, 3.5s pause) */
+    .logo-stage {
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+
+    .logo-metallic {
+      position: relative;
+      width: min(100%, 410px);
+      aspect-ratio: 1217 / 1293;
+      isolation: isolate;
+      filter: drop-shadow(0 28px 60px rgba(201, 162, 74, .22));
+    }
+
+    [data-theme="light"] .logo-metallic {
+      filter: drop-shadow(0 22px 42px rgba(23, 19, 13, .18));
+    }
+
+    .logo-metallic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .logo-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      -webkit-mask-image: url("assets/logo.png");
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-image: url("assets/logo.png");
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      overflow: hidden;
+      mix-blend-mode: screen;
+    }
+
+    .logo-sheen::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      background: linear-gradient(
+        118deg,
+        transparent 38%,
+        rgba(255, 244, 210, 0.08) 44%,
+        rgba(255, 248, 224, 0.72) 50%,
+        rgba(255, 232, 168, 0.16) 56%,
+        transparent 62%
+      );
+      transform: translate3d(-120%, -10%, 0);
+      animation: logo-sweep 5.5s cubic-bezier(0.35, 0, 0.2, 1) infinite;
+      will-change: transform;
+    }
+
+    @keyframes logo-sweep {
+      0% {
+        transform: translate3d(-120%, -10%, 0);
+      }
+      36.36% {
+        transform: translate3d(120%, 10%, 0);
+      }
+      100% {
+        transform: translate3d(120%, 10%, 0);
+      }
+    }
+
+    .ticker {
+      border-block: 1px solid var(--line);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 12px 0;
+      font: 900 22px var(--d);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold2);
+      background: color-mix(in oklab, var(--ink) 88%, transparent);
+    }
+
+    .ticker div {
+      display: inline-block;
+      animation: tick 96s linear infinite;
+    }
+
+    @keyframes tick {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Journey / timeline (preserved from File 1) */
+    .journey {
+      position: relative;
+      padding: 14vh 0 8vh;
+    }
+
+    .journey .rail {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .journey .rail i {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 0;
+      background: var(--gold);
+    }
+
+    .stop {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin: 0 0 18vh;
+    }
+
+    .stop::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 14px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--gold);
+      transform: translateX(-50%);
+    }
+
+    .stop .yr {
+      font: 900 clamp(80px, 13vw, 170px)/.8 var(--d);
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--gold);
+      text-align: right;
+    }
+
+    .stop:nth-child(odd) .yr {
+      order: 2;
+      text-align: left;
+    }
+
+    .stop h3 {
+      font-size: clamp(34px, 4.4vw, 54px);
+      margin-bottom: 14px;
+    }
+
+    .stop p {
+      margin: 0 0 12px;
+      color: #cfc8ba;
+    }
+
+    [data-theme="light"] .stop p {
+      color: #444444;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .chips b {
+      font: 700 15px var(--d);
+      letter-spacing: .06em;
+      border: 1px solid var(--line);
+      padding: 5px 12px;
+      border-radius: 99px;
+      color: var(--gold2);
+    }
+
+    .wins {
+      grid-column: 1/-1;
+      order: 3;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .ph {
+      position: relative;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      aspect-ratio: 4/3;
+      padding: 10px;
+      background: repeating-linear-gradient(135deg, #0d0b08 0 10px, #13100b 10px 20px);
+      border: 1px dashed var(--line);
+      border-radius: 4px;
+      color: var(--mute);
+      font-size: 15px;
+      overflow: hidden;
+    }
+
+    [data-theme="light"] .ph {
+      background: repeating-linear-gradient(135deg, #ece5d5 0 10px, #e3dbc9 10px 20px);
+    }
+
+    .ph b {
+      display: block;
+      font: 900 22px var(--d);
+      color: var(--gold2);
+      letter-spacing: .04em;
+    }
+
+    .ph.big {
+      grid-column: span 2;
+      grid-row: span 2;
+      aspect-ratio: auto;
+      min-height: 240px;
+    }
+
+    .ph img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity .8s, transform .8s;
+    }
+
+    .fade.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Tally */
+    .tally {
+      border-block: 1px solid var(--line);
+      padding: 9vh 0;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0, rgba(201, 162, 74, .14), transparent 65%);
+    }
+
+    .tally .n {
+      font: 900 clamp(120px, 26vw, 330px)/.85 var(--d);
+      color: var(--gold2);
+    }
+
+    .tally p {
+      margin: 10px auto 0;
+      max-width: 30ch;
+      font-size: 24px;
+    }
+
+    /* Full-bleed reveal video section (no controls, no scroll lock) */
+    .cine {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 520px;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .cine video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Interactive 360° jersey turntable */
+    .viewer-section {
+      padding: 13vh 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .viewer-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 620px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(201, 162, 74, .14), transparent 65%),
+        var(--surface);
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .turn-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: grab;
+      -webkit-user-drag: none;
+      touch-action: pan-y;
+    }
+
+    .turn-img:active {
+      cursor: grabbing;
+    }
+
+    .viewer-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(ellipse at 50% 32%, rgba(201, 162, 74, .18), transparent 62%),
+        var(--surface);
+    }
+
+    .viewer-fallback[hidden] {
+      display: none;
+    }
+
+    .viewer-fallback img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      max-height: 82%;
+      border-radius: 4px;
+      transition: opacity .3s ease;
+    }
+
+    .viewer-angles {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      z-index: 2;
+    }
+
+    .angle-btn {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: color-mix(in oklab, var(--ink) 80%, transparent);
+      color: var(--paper);
+      font: 700 13px var(--d);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 99px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+
+    .angle-btn.active {
+      background: var(--gold2);
+      color: var(--ink);
+      border-color: var(--gold2);
+    }
+
+    .viewer-hud {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      font: 700 12px var(--d);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .viewer-pill {
+      background: color-mix(in oklab, var(--ink) 78%, transparent);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 99px;
+      color: var(--gold2);
+    }
+
+    .viewer-copy .kicker {
+      font: 700 14px var(--d);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin: 0 0 8px;
+    }
+
+    .viewer-copy h2 {
+      font-size: clamp(46px, 7vw, 82px);
+      margin-bottom: 18px;
+    }
+
+    .viewer-copy p {
+      margin: 0 0 22px;
+      color: var(--mute);
+      max-width: 38ch;
+    }
+
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 16px;
+    }
+
+    .spec-list span {
+      font: 700 14px var(--d);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .spec-list strong {
+      font-weight: 500;
+      color: var(--paper);
+      text-align: right;
+    }
+
+    .viewer-note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-left: 2px solid var(--gold);
+      background: color-mix(in oklab, var(--surface) 75%, transparent);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--mute);
+    }
+
+    .viewer-note[hidden] {
+      display: none;
+    }
+
+    /* Close-up gallery */
+    .photos {
+      padding: 13vh 0 6vh;
+      text-align: center;
+    }
+
+    .photos h2 {
+      font-size: clamp(44px, 8vw, 100px);
+    }
+
+    .photos .sub {
+      max-width: 44ch;
+      margin: 18px auto 36px;
+      color: var(--mute);
+    }
+
+    .gal {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .gal figure {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .gal img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s ease;
+    }
+
+    .gal figure:hover img {
+      transform: scale(1.04);
+    }
+
+    .g1,
+    .g2 {
+      grid-column: span 6;
+      aspect-ratio: 16 / 9;
+    }
+
+    .g3,
+    .g4,
+    .g5,
+    .g6 {
+      grid-column: span 3;
+      aspect-ratio: 16 / 10;
+    }
+
+    .ph::after,
+    .gal figure::after {
+      content: attr(data-cap);
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 34px 14px 12px;
+      font: 700 20px/1.1 var(--d);
+      letter-spacing: .04em;
+      text-align: left;
+      color: var(--gold2);
+      background: linear-gradient(0deg, rgba(7, 6, 5, .92), transparent);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+    }
+
+    .ph:hover::after,
+    .ph:focus::after,
+    .gal figure:hover::after,
+    .gal figure:focus::after {
+      opacity: 1;
+      transform: none;
+    }
+
+    .ph:focus-visible,
+    .gal figure:focus-visible {
+      outline: 2px solid var(--gold2);
+      outline-offset: 2px;
+    }
+
+    /* Customise section */
+    .shop {
+      border-top: 1px solid var(--line);
+      padding: 12vh 0;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    .shop-preview {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f8f6f2;
+      aspect-ratio: 855 / 1184;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+    }
+
+    [data-theme="light"] .shop-preview {
+      background: #fff;
+      box-shadow: 0 18px 42px rgba(23, 19, 13, .12);
+    }
+
+    .shop-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .shop-preview svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .kit-text {
+      font-family: "Roboto Slab", Georgia, serif;
+      font-weight: 900;
+      fill: #141414;
+      stroke: #c8a464;
+      paint-order: stroke fill;
+      stroke-linejoin: round;
+      text-anchor: middle;
+      transition: opacity .2s ease;
+    }
+
+    .kit-ghost {
+      opacity: .38;
+    }
+
+    .kit-print-group {
+      filter: url(#fabric-print);
+      mix-blend-mode: multiply;
+    }
+
+    .view-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .view-btn,
+    .size-btn,
+    .qty-btn,
+    .shop-submit {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--paper);
+      font: 700 14px var(--d);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+
+    .view-btn.active,
+    .size-btn.active,
+    .shop-submit {
+      background: var(--gold2);
+      color: var(--ink);
+      border-color: var(--gold2);
+    }
+
+    .shop-kicker {
+      font: 700 14px var(--d);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin: 0;
+    }
+
+    .shop h2 {
+      font-size: clamp(44px, 7vw, 76px);
+      margin-top: 6px;
+    }
+
+    .shop-form {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .shop-label {
+      display: block;
+    }
+
+    .shop-label span {
+      display: block;
+      font: 700 14px var(--d);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-bottom: 6px;
+    }
+
+    .shop-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: color-mix(in oklab, var(--surface) 60%, transparent);
+      color: var(--paper);
+      font: 900 24px var(--d);
+      letter-spacing: .04em;
+      padding: 10px 14px;
+      outline: none;
+    }
+
+    .shop-input:focus {
+      border-color: var(--gold2);
+    }
+
+    .shop-input.upper {
+      text-transform: uppercase;
+    }
+
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .size-btn {
+      width: 52px;
+      height: 44px;
+      padding: 0;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qty-label {
+      font: 700 14px var(--d);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      font-size: 20px;
+    }
+
+    .qty-val {
+      font: 900 24px var(--d);
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .shop-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+      margin-top: 6px;
+    }
+
+    .total-price {
+      font: 900 40px var(--d);
+      color: var(--gold2);
+    }
+
+    .shop-submit {
+      padding: 14px 28px;
+      font-size: 16px;
+    }
+
+    .order-done {
+      margin-top: 28px;
+      border: 1px solid var(--line);
+      background: color-mix(in oklab, var(--surface) 70%, transparent);
+      padding: 24px;
+    }
+
+    .order-done h3 {
+      font-size: 32px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .order-done p {
+      margin: 0;
+      color: var(--mute);
+    }
+
+    .edit-order-btn {
+      margin-top: 14px;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--gold2);
+      font: 700 14px var(--d);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      padding: 12vh 0 8vh;
+      text-align: center;
+      color: var(--mute);
+      font-size: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    footer strong {
+      display: block;
+      font: 900 clamp(40px, 7vw, 80px)/1 var(--d);
+      color: var(--paper);
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .viewer-grid,
+      .shop-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-grid {
+        padding-top: 4vh;
+      }
+
+      .logo-metallic {
+        width: min(76vw, 310px);
+      }
+
+      .topnav {
+        padding-right: 112px;
+        gap: 16px;
+      }
+
+      .topnav a:nth-of-type(n+3) {
+        display: none;
+      }
+
+      .viewer-stage {
+        max-height: 460px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        font-size: 18px;
+      }
+
+      .journey .rail {
+        left: 12px;
+      }
+
+      .stop {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-left: 44px;
+      }
+
+      .stop::before {
+        left: 12px;
+      }
+
+      .stop .yr,
+      .stop:nth-child(odd) .yr {
+        order: 0;
+        text-align: left;
+        font-size: 92px;
+      }
+
+      .wins {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .ph.big {
+        grid-row: auto;
+        min-height: 200px;
+      }
+
+      .g1,
+      .g2 {
+        grid-column: span 12;
+      }
+
+      .g3,
+      .g4,
+      .g5,
+      .g6 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .logo-sheen::before,
+      .ticker div {
+        animation: none;
+      }
+
+      .fade {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+    /* ===== Landing layout: fluid container, nav and columns share one edge ===== */
+    :root { --edge: min(92%, 1600px); }
+
+    .theme-toggle { right: calc((100% - var(--edge)) / 2); }
+
+    .hero .topnav {
+      width: var(--edge);
+      max-width: none;
+      min-height: calc(62px + env(safe-area-inset-top, 0px));
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 100px 14px 0;
+      gap: clamp(16px, 2.4vw, 38px);
+    }
+
+    .hero .topnav b { line-height: 1; }
+
+    .hero .hero-grid {
+      flex: 1;
+      width: var(--edge);
+      margin: 0 auto;
+      padding: clamp(20px, 4svh, 64px) 0;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 96px);
+      align-content: center;
+    }
+
+    .hero-copy { container-type: inline-size; }
+
+    .hero .hero-copy h1 {
+      font-size: clamp(56px, 19vw, 132px); /* fallback without cq units */
+      font-size: clamp(44px, min(17.4cqi, 22svh), 230px);
+      line-height: .86;
+    }
+
+    .hero h1 span, .hero h1 em { display: block; font-style: normal; white-space: nowrap; }
+    .hero h1 span { -webkit-text-stroke-width: clamp(1.5px, .16vw, 2.6px); }
+
+    .hero .hero-copy .lede { font-size: clamp(18px, 1.45vw, 26px); margin-top: clamp(16px, 2.6svh, 30px); }
+    .hero .cta { margin-top: clamp(20px, 3.4svh, 38px); }
+    .hero .btn { font-size: clamp(16px, 1.1vw, 19px); padding: .9em 1.7em; }
+    .hero .stats { margin-top: clamp(22px, 4svh, 46px); padding-top: clamp(16px, 2.6svh, 28px); gap: 12px clamp(24px, 3vw, 54px); }
+    .hero .stats b { font-size: clamp(34px, 2.8vw, 50px); }
+
+    .hero .logo-stage { padding: 0; min-width: 0; }
+
+    /* Square box: the crest fills 82% of it, the rest is room for the wave */
+    .logo-metallic {
+      width: min(100%, calc(100svh - 190px), 860px);
+      aspect-ratio: 1;
+    }
+
+    .logo-metallic img,
+    .logo-metallic .logo-sheen {
+      position: absolute;
+      inset: 9%;
+      width: 82%;
+      height: 82%;
+    }
+
+    .logo-metallic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .logo-metallic.wavy img, .logo-metallic.wavy .logo-sheen { display: none; }
+
+    /* ===== Medal rows (2025 and 2026) ===== */
+    .yr-col { min-width: 0; }
+    .stop:nth-child(odd) .yr-col { order: 2; }
+
+    .medals {
+      list-style: none;
+      margin: 34px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .stop:nth-child(even) .medals { margin-left: auto; }
+
+    .medals svg { display: block; width: 100%; max-width: 128px; height: auto; margin: 0 auto 6px; overflow: visible; }
+    .medals .leaves { fill: var(--gold); }
+    .medals .stem { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; }
+    .medals .count { display: block; font: 900 42px/1 var(--d); color: var(--gold2); }
+    .medals .metal-name { display: block; font: 700 12px var(--d); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin-top: 3px; }
+
+    .medals .glint { opacity: 0; transform: translateX(-60px); }
+    .medals li:hover .glint { opacity: .4; transform: translateX(60px); transition: transform .9s ease, opacity .25s; }
+
+    @media (max-width: 860px) {
+      .hero .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .hero .topnav { gap: 16px; }
+      .logo-metallic { width: min(100%, 520px, 80svh); }
+    }
+
+    @media (max-width: 760px) {
+      .stop .yr-col, .stop:nth-child(odd) .yr-col { order: 0; }
+      .stop:nth-child(even) .medals { margin-left: 0; }
+      .medals { margin-top: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .medals li:hover .glint { opacity: 0; transition: none; }
+    }
+
+    /* ===== Loading screen ===== */
+    html.is-loading { overflow: hidden; }
+    html.is-loading body > *:not(#loader) { visibility: hidden; }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: calc(20px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      background:
+        radial-gradient(60% 45% at 50% 45%, rgba(201, 162, 74, .16), transparent 72%),
+        var(--ink);
+      transition: opacity .45s ease;
+    }
+
+    #loader.done { opacity: 0; pointer-events: none; }
+
+    .ld-inner { margin: auto 0; display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; }
+
+    .ld-stage {
+      position: relative;
+      width: min(68vw, 360px, 46vh);
+      aspect-ratio: 1217 / 1293;
+      touch-action: none;
+    }
+
+    .ld-glow {
+      position: absolute;
+      inset: -18%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 162, 74, .28), rgba(201, 162, 74, .08) 42%, transparent 70%);
+      opacity: .35;
+    }
+
+    .ld-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+    }
+
+    .ld-stage img.ld-star { transform-origin: 50% 20%; }
+    .ld-star-wrap { position: absolute; inset: 0; }
+    .ld-star.is-active { animation: ld-pop .68s cubic-bezier(.22, 1, .36, 1) forwards; }
+
+    @keyframes ld-pop {
+      0% { opacity: 0; transform: scale(.15) rotate(-18deg); }
+      55% { opacity: 1; transform: scale(1.22) rotate(4deg); filter: drop-shadow(0 0 28px rgba(230, 200, 120, .95)); }
+      78% { opacity: 1; transform: scale(.95) rotate(-1deg); }
+      100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 12px rgba(201, 162, 74, .48)); }
+    }
+
+    .ld-text { margin: 26px 0 0; font: 700 15px var(--d); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
+    .ld-pct { margin: 4px 0 0; font: 900 46px/1 var(--d); color: var(--gold2); font-variant-numeric: tabular-nums; }
+    .ld-error { margin-top: 18px; max-width: 460px; width: 100%; border: 1px solid var(--line); padding: 18px; background: var(--surface); }
+    .ld-error p { margin: 0 0 8px; }
+    .ld-error ul { margin: 0 0 14px; padding: 0; list-style: none; font: 14px/1.5 monospace; color: var(--gold2); overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
+
+    @media (prefers-reduced-motion: reduce) {
+      #loader { transition: none; }
+      .ld-star.is-active { animation: none; opacity: 1 !important; }
+    }
+
+    /* ===== Order and payment ===== */
+    html.order-open { overflow: hidden; }
+
+    .od {
+      width: min(94vw, 460px);
+      max-height: 92vh;
+      max-height: 92dvh;
+      overflow: auto;
+      overscroll-behavior: contain;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .od::backdrop { background: rgba(0, 0, 0, .7); }
+    .od h3 { font-size: 30px; text-transform: uppercase; margin: 0 0 14px; }
+    .od p { margin: 0 0 14px; }
+    .od form { display: flex; flex-direction: column; gap: 16px; }
+    .od .muted { color: var(--mute); font-size: 16px; line-height: 1.5; }
+    .od .err { color: var(--paper); border-left: 3px solid #d9534f; padding-left: 12px; font-size: 16px; }
+    .od .err:empty { display: none; }
+    .od .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .od form .actions { margin-top: 0; }
+    .od a.shop-submit, .od a.view-btn { display: inline-block; text-decoration: none; text-align: center; }
+    .od button:disabled { opacity: .55; cursor: wait; }
+    .od-close { float: right; background: none; border: 0; color: var(--mute); font-size: 28px; line-height: 1; cursor: pointer; padding: 0 0 8px 12px; }
+    .od .spec-list { margin-bottom: 4px; }
+    .od-qr { display: block; width: min(100%, 260px); height: auto; margin: 0 auto 12px; border-radius: 6px; background: #fff; image-rendering: pixelated; }
+    .od-amount { font: 900 40px/1 var(--d); color: var(--gold2); text-align: center; }
+    .od-upi { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; overflow-wrap: anywhere; }
+    .od .order-done { margin-top: 14px; }
+
+    .order-pill {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      padding: 12px 18px;
+    }
+
+    /* the UPI app button is for phones; computers use the QR */
+    @media (hover: hover) and (pointer: fine) { .od #od-upi-link { display: none; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- Loading screen (logo layers assemble with real loading progress) -->
+  <div id="loader" role="status" aria-label="Loading the site">
+    <div class="ld-inner">
+      <div class="ld-stage" id="ld-stage" aria-hidden="true">
+        <div class="ld-glow" id="ld-glow"></div>
+        <img data-layer="layer-infinity" alt="">
+        <img data-layer="layer-chip" alt="">
+        <img data-layer="layer-C" alt="">
+        <img data-layer="layer-O" alt="">
+        <img data-layer="layer-M" alt="">
+        <img data-layer="layer-P" alt="">
+        <img data-layer="layer-S" alt="">
+        <img data-layer="logo-complete-no-stars" alt="">
+        <div class="ld-star-wrap">
+          <img class="ld-star" data-layer="star-1" alt="">
+          <img class="ld-star" data-layer="star-2" alt="">
+        </div>
+      </div>
+      <p class="ld-text">Loading the champions...</p>
+      <p class="ld-pct" id="ld-pct">0%</p>
+      <div class="ld-error" id="ld-error" role="alert" hidden>
+        <p>These files failed to load or are taking too long:</p>
+        <ul id="ld-failed"></ul>
+        <button type="button" class="shop-submit" id="ld-retry">Retry</button>
+      </div>
+    </div>
+  </div>
+  <noscript><style>#loader { display: none } html.is-loading { overflow: auto } html.is-loading body > * { visibility: visible !important }</style></noscript>
+  <div id="prog"></div>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme">Light</button>
+
+  <header class="hero">
+    <nav class="topnav">
+      <b>COMPS</b>
+      <a href="#journey">Journey</a>
+      <a href="#cine">Reveal</a>
+      <a href="#view-jersey">3D Kit</a>
+      <a href="#shop">Shop</a>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">DBIT · Computer Engineering · Euphoria</p>
+        <h1><em>Back-to-back</em><span>Champions</span></h1>
+        <p class="lede">Two Euphoria titles in a row. Follow the road from 2025 to 2026, then meet the kit we carry into 2027.</p>
+        <div class="cta">
+          <a class="btn solid" href="#shop">Get the jersey</a>
+          <a class="btn" href="#journey">Our journey</a>
+        </div>
+        <ul class="stats">
+          <li><b>2</b>Titles</li>
+          <li><b>2025</b>First win</li>
+          <li><b>2026</b>Defended</li>
+          <li><b>2027</b>Next</li>
+        </ul>
+      </div>
+
+      <div class="logo-stage">
+        <div class="logo-metallic" id="logo-metal" role="img" aria-label="DBIT COMPS official crest logo">
+          <img src="assets/logo.png" alt="DBIT COMPS shield logo" decoding="sync">
+          <div class="logo-sheen" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div>
+        <span>Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · </span>
+        <span>Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Journey / timeline kept exactly as File 1 -->
+    <section class="journey" id="journey" aria-label="Our journey">
+      <div class="rail"><i id="rail"></i></div>
+      <div class="wrap">
+
+        <article class="stop fade">
+          <div class="yr-col">
+            <div class="yr" aria-hidden="true">2025</div>
+            <ul class="medals" data-year="2025" aria-label="2025 medals"></ul>
+          </div>
+          <div>
+            <h3>2025: where it began</h3>
+            <p>COMPS walked into Euphoria 2025 as one department among many and walked out with the trophy. First-place
+              finishes came on the field, on the court and on the stage, all from students of the same corridor.</p>
+            <p>These are the moments that made it happen.</p>
+            <div class="chips"><b>Sports</b><b>Arts and culture</b><b>Overall champions</b></div>
+          </div>
+          <div class="wins">
+            <div class="ph big" tabindex="0" data-cap="Trophy moment"><span><b>Trophy moment</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+          </div>
+        </article>
+
+        <article class="stop fade">
+          <div class="yr-col">
+            <div class="yr" aria-hidden="true">2026</div>
+            <ul class="medals" data-year="2026" aria-label="2026 medals"></ul>
+          </div>
+          <div>
+            <h3>2026: defending it in Urban Echoes</h3>
+            <p>Urban Echoes was the theme and the whole campus was watching. COMPS came back as defending champions with
+              a target on the jersey, and answered with another run of wins across sports and cultural events.</p>
+            <p>The title stayed with us.</p>
+            <div class="chips"><b>Sports</b><b>Arts and culture</b><b>Back-to-back champions</b></div>
+          </div>
+          <div class="wins">
+            <div class="ph big" tabindex="0" data-cap="Trophy moment"><span><b>Trophy moment</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+          </div>
+        </article>
+
+        <article class="stop fade">
+          <div class="yr-col">
+            <div class="yr" aria-hidden="true">2027</div>
+          </div>
+          <div>
+            <h3>Getting ready</h3>
+            <p>Two titles are history. The next chapter starts with a new kit, built for the department, and it is
+              revealed below.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="tally fade" aria-label="Titles won">
+      <div class="n" id="count">0</div>
+      <p>Euphoria titles in a row, and counting.</p>
+    </section>
+
+    <!-- Full-bleed reveal video section -->
+    <section class="cine" id="cine" aria-label="The 2027 jersey reveal">
+      <video id="film" src="assets/reveal.mp4" muted loop playsinline preload="auto" aria-label="2027 COMPS jersey reveal film"></video>
+    </section>
+
+    <!-- Interactive 360° jersey section -->
+    <section class="viewer-section pixel-bg" id="view-jersey" aria-label="View the jersey in 360 degrees">
+      <div class="wrap viewer-grid">
+        <div class="viewer-stage" id="viewer-stage">
+          <img id="turn-img" class="turn-img" alt="COMPS 2027 jersey 360-degree view" draggable="false" hidden>
+          <div class="viewer-fallback" id="viewer-fallback" hidden>
+            <img id="fallback-img" src="assets/angled_hd.png" alt="COMPS 2027 jersey studio view">
+            <div class="viewer-angles" role="tablist" aria-label="Studio angles">
+              <button type="button" class="angle-btn active" data-src="assets/angled_hd.png">Angled</button>
+              <button type="button" class="angle-btn" data-src="assets/back_hd.png">Back</button>
+              <button type="button" class="angle-btn" data-src="assets/jersey-front.png">Front</button>
+              <button type="button" class="angle-btn" data-src="assets/jersey-back.png">Clean back</button>
+            </div>
+          </div>
+          <div class="viewer-hud" id="viewer-hud">
+            <span class="viewer-pill" id="viewer-status">Loading 360° view</span>
+            <span>Drag to spin · Double-click to reset</span>
+          </div>
+        </div>
+
+        <div class="viewer-copy fade">
+          <p class="kicker">View jersey · 2027 edition</p>
+          <h2>The 2027 kit</h2>
+          <p>White damask jersey with gold raglan piping, black and gold ribbed V-neck collar and cuffs, and the embroidered DBIT COMPS shield.</p>
+          <ul class="spec-list">
+            <li><span>Base</span><strong>White floral damask</strong></li>
+            <li><span>Trim</span><strong>Black &amp; gold V-neck collar and cuffs</strong></li>
+            <li><span>Piping</span><strong>Thin gold raglan seams</strong></li>
+            <li><span>Crest</span><strong>Embroidered shield with two stars</strong></li>
+            <li><span>Back detail</span><strong>Gold crown above custom print</strong></li>
+            <li><span>Price</span><strong>₹599</strong></li>
+          </ul>
+          <div class="viewer-note" id="viewer-note" hidden>
+            Place your frames in <code>assets/frames/</code> (<code>frame_001.jpg</code>–<code>frame_006.jpg</code> and <code>frame_020.jpg</code>–<code>frame_036.jpg</code>) to enable the 360° spin. Showing real studio photos until then.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kit detail photography -->
+    <section class="photos">
+      <div class="wrap">
+        <h2 class="fade">The kit, up close</h2>
+        <p class="sub fade">Front, back, crest and the details that make it ours.</p>
+        <div class="gal fade" id="gal">
+          <figure class="g1" tabindex="0" data-cap="Front"><img src="assets/angled_hd.png" alt="COMPS 2027 jersey angled front studio shot" loading="lazy"></figure>
+          <figure class="g2" tabindex="0" data-cap="Back"><img src="assets/back_hd.png" alt="COMPS 2027 jersey back studio shot" loading="lazy"></figure>
+          <figure class="g3" tabindex="0" data-cap="The crest"><img src="assets/crest_hd.png" alt="Embroidered DBIT COMPS shield crest with two stars" loading="lazy"></figure>
+          <figure class="g4" tabindex="0" data-cap="The collar"><img src="assets/collar_hd.png" alt="Black and gold ribbed V-neck collar and gold piping" loading="lazy"></figure>
+          <figure class="g5" tabindex="0" data-cap="Back print detail"><img src="assets/back_closeup_hd.png" alt="Gold crown and gold-outlined embroidered name and number" loading="lazy"></figure>
+          <figure class="g6" tabindex="0" data-cap="Front flat"><img src="assets/jersey-front.png" alt="COMPS 2027 jersey front view" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customise section -->
+    <section id="shop" class="shop pixel-bg" aria-label="Customise your jersey">
+      <div class="wrap shop-grid">
+        <div>
+          <div class="shop-preview" id="shop-preview">
+            <img id="preview-img" src="assets/jersey-back.png" alt="Jersey back preview" width="855" height="1184">
+            <svg id="kit-svg" viewBox="0 0 855 1184" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <!-- Subtle displacement + luminance shading so print follows the real jersey folds -->
+                <filter id="fabric-print" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+                  <feImage id="fabric-map" href="assets/jersey-back.png" x="0" y="0" width="855" height="1184" preserveAspectRatio="none" result="garment"/>
+                  <feColorMatrix in="garment" type="matrix"
+                    values="0.333 0.333 0.333 0 0
+                            0.333 0.333 0.333 0 0
+                            0.333 0.333 0.333 0 0
+                            0     0     0     1 0" result="luma"/>
+                  <feGaussianBlur in="luma" stdDeviation="2.5" result="smoothLuma"/>
+                  <feDisplacementMap in="SourceGraphic" in2="smoothLuma" scale="6" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+                  <feComponentTransfer in="luma" result="shade">
+                    <feFuncR type="linear" slope="0.55" intercept="0.48"/>
+                    <feFuncG type="linear" slope="0.55" intercept="0.48"/>
+                    <feFuncB type="linear" slope="0.55" intercept="0.48"/>
+                  </feComponentTransfer>
+                  <feBlend in="warped" in2="shade" mode="multiply"/>
+                </filter>
+              </defs>
+
+              <g id="g-back" class="kit-print-group">
+                <text id="t-name" class="kit-text kit-ghost" x="419" y="321" font-size="99" stroke-width="6.5">YOUR NAME</text>
+                <text id="t-num" class="kit-text kit-ghost" x="422" y="720" font-size="422" stroke-width="21">00</text>
+              </g>
+
+              <g id="g-front" class="kit-print-group" style="display:none">
+                <text id="t-fnum" class="kit-text kit-ghost" x="819" y="1145" font-size="275" stroke-width="11">00</text>
+              </g>
+            </svg>
+          </div>
+          <div class="view-tabs">
+            <button type="button" data-view="back" class="view-btn active">back</button>
+            <button type="button" data-view="front" class="view-btn">front</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="shop-kicker">Make it yours</p>
+          <h2>Customise</h2>
+
+          <form id="order-form" class="shop-form">
+            <label class="shop-label">
+              <span>Name on back (max 12)</span>
+              <input id="input-name" maxlength="12" required class="shop-input upper" placeholder="SHARMA">
+            </label>
+            <label class="shop-label">
+              <span>Number (0–99)</span>
+              <input id="input-number" inputmode="numeric" required class="shop-input" placeholder="10">
+            </label>
+            <div>
+              <span class="shop-label"><span>Size</span></span>
+              <div id="size-buttons" class="size-row">
+                <button type="button" data-size="XS" class="size-btn">XS</button>
+                <button type="button" data-size="S" class="size-btn">S</button>
+                <button type="button" data-size="M" class="size-btn active">M</button>
+                <button type="button" data-size="L" class="size-btn">L</button>
+                <button type="button" data-size="XL" class="size-btn">XL</button>
+                <button type="button" data-size="XXL" class="size-btn">XXL</button>
+              </div>
+            </div>
+            <div class="qty-row">
+              <span class="qty-label">Qty</span>
+              <button id="qty-dec" type="button" class="qty-btn">−</button>
+              <span id="qty-val" class="qty-val">1</span>
+              <button id="qty-inc" type="button" class="qty-btn">+</button>
+            </div>
+            <div class="shop-total-row">
+              <span id="total-price" class="total-price">₹599</span>
+              <button type="submit" class="shop-submit">Buy now</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>See you at Euphoria 2027</strong>
+      Department of Computer Engineering · Don Bosco Institute of Technology, Kurla
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var prog = document.getElementById('prog');
+      var rail = document.getElementById('rail');
+      var journey = document.querySelector('.journey');
+
+      function onScroll() {
+        var h = document.documentElement.scrollHeight - innerHeight;
+        prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+        var r = journey.getBoundingClientRect();
+        var p = (innerHeight * 0.6 - r.top) / r.height;
+        rail.style.height = Math.max(0, Math.min(1, p)) * 100 + '%';
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var fadeObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('on');
+            fadeObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.16 });
+      document.querySelectorAll('.fade').forEach(function (el) {
+        fadeObserver.observe(el);
+      });
+
+      var countEl = document.getElementById('count');
+      var counted = false;
+      new IntersectionObserver(function (entries, obs) {
+        if (entries[0].isIntersecting && !counted) {
+          counted = true;
+          var n = 0;
+          var timer = setInterval(function () {
+            n += 1;
+            countEl.textContent = n;
+            if (n >= 2) clearInterval(timer);
+          }, 420);
+          obs.disconnect();
+        }
+      }, { threshold: 0.5 }).observe(countEl);
+
+      // Reveal video: autoplay when visible, pause when out of view, never lock scrolling
+      var film = document.getElementById('film');
+      var cine = document.getElementById('cine');
+      film.muted = true;
+      film.playsInline = true;
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            film.play().catch(function () {});
+          } else {
+            film.pause();
+          }
+        });
+      }, { threshold: 0.35 }).observe(cine);
+
+      // Theme toggle with localStorage persistence
+      var themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          themeBtn.textContent = 'Dark';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          themeBtn.textContent = 'Light';
+        }
+      }
+      var savedTheme = localStorage.getItem('comps-theme');
+      if (savedTheme === 'light') applyTheme('light');
+      themeBtn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(next);
+        localStorage.setItem('comps-theme', next);
+      });
+
+      // Fallback studio angle switcher
+      var fallbackImg = document.getElementById('fallback-img');
+      var angleBtns = document.querySelectorAll('.angle-btn');
+      angleBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          fallbackImg.src = btn.dataset.src;
+          angleBtns.forEach(function (b) {
+            b.classList.toggle('active', b === btn);
+          });
+        });
+      });
+
+      // Customise section using actual image dimensions
+      var PRICE = 599;
+      var IMG = {
+        back: 'assets/jersey-back.png',
+        front: 'assets/jersey-front.png'
+      };
+      var SIZE = {
+        back: [855, 1184],
+        front: [1556, 2000]
+      };
+      var state = { view: 'back', name: '', number: '', size: 'M', qty: 1 };
+
+      var previewBox = document.getElementById('shop-preview');
+      var previewImg = document.getElementById('preview-img');
+      var kitSvg = document.getElementById('kit-svg');
+      var fabricMap = document.getElementById('fabric-map');
+      var viewBtns = document.querySelectorAll('.view-btn');
+      var inputName = document.getElementById('input-name');
+      var inputNumber = document.getElementById('input-number');
+
+      function fit(id, text, base, sw, spacing, maxW) {
+        var el = document.getElementById(id);
+        el.textContent = text;
+        el.setAttribute('font-size', base);
+        el.setAttribute('stroke-width', sw);
+        el.setAttribute('letter-spacing', spacing);
+        var w = el.getComputedTextLength();
+        if (w > maxW) {
+          var k = maxW / w;
+          el.setAttribute('font-size', base * k);
+          el.setAttribute('stroke-width', sw * k);
+          el.setAttribute('letter-spacing', spacing * k);
+        }
+        return el;
+      }
+
+      function renderKit() {
+        var name = state.name.trim().toUpperCase();
+        var num = state.number;
+        fit('t-name', name || 'YOUR NAME', 99, 6.5, 3.5, 492).classList.toggle('kit-ghost', !name);
+        fit('t-num', num || '00', 422, 21, 8, 394).classList.toggle('kit-ghost', !num);
+        fit('t-fnum', num || '00', 275, 11, 7, 260).classList.toggle('kit-ghost', !num);
+      }
+
+      function setView(v) {
+        state.view = v;
+        var d = SIZE[v];
+        previewBox.style.aspectRatio = d[0] + ' / ' + d[1];
+        previewImg.src = IMG[v];
+        previewImg.alt = 'Jersey ' + v + ' preview';
+        previewImg.width = d[0];
+        previewImg.height = d[1];
+        kitSvg.setAttribute('viewBox', '0 0 ' + d[0] + ' ' + d[1]);
+        fabricMap.setAttribute('href', IMG[v]);
+        fabricMap.setAttribute('width', d[0]);
+        fabricMap.setAttribute('height', d[1]);
+        document.getElementById('g-back').style.display = v === 'back' ? '' : 'none';
+        document.getElementById('g-front').style.display = v === 'front' ? '' : 'none';
+        viewBtns.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.view === v);
+        });
+      }
+
+      viewBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setView(btn.dataset.view);
+        });
+      });
+
+      inputName.addEventListener('input', function () {
+        inputName.value = inputName.value.replace(/[^a-zA-Z .'-]/g, '');
+        state.name = inputName.value;
+        renderKit();
+      });
+
+      inputNumber.addEventListener('input', function () {
+        inputNumber.value = inputNumber.value.replace(/\D/g, '').slice(0, 2);
+        state.number = inputNumber.value;
+        renderKit();
+      });
+
+      setView('back');
+      renderKit();
+      if (document.fonts) {
+        document.fonts.load('900 100px "Roboto Slab"').then(renderKit);
+      }
+
+      var sizeBtns = document.querySelectorAll('.size-btn');
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.size = btn.dataset.size;
+          sizeBtns.forEach(function (b) {
+            b.classList.toggle('active', b.dataset.size === state.size);
+          });
+        });
+      });
+
+      var qtyVal = document.getElementById('qty-val');
+      var totalPrice = document.getElementById('total-price');
+      function updateQty(q) {
+        state.qty = Math.max(1, Math.min(10, q));
+        qtyVal.textContent = state.qty;
+        totalPrice.textContent = '₹' + (PRICE * state.qty);
+      }
+      document.getElementById('qty-dec').addEventListener('click', function () {
+        updateQty(state.qty - 1);
+      });
+      document.getElementById('qty-inc').addEventListener('click', function () {
+        updateQty(state.qty + 1);
+      });
+
+      var orderForm = document.getElementById('order-form');
+      orderForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (state.name.trim() && state.number) {
+          window.COMPS_BUY({ name: state.name.trim().toUpperCase(), number: state.number, size: state.size, qty: state.qty });
+        }
+      });
+    })();
+  </script>
+
+  <!-- Medal rows. EDIT THE NUMBERS BELOW -->
+  <script>
+    (function () {
+      var MEDALS = {
+        2025: { gold: 16, silver: 6, bronze: 9 },
+        2026: { gold: 18, silver: 19, bronze: 17 }
+      };
+
+      var NS = 'http://www.w3.org/2000/svg';
+      var METAL = {
+        gold:   { label: 'Gold',   rank: 1, c: ['#fff3c4', '#d8ad49', '#8a661c'], ink: '#5c4310' },
+        silver: { label: 'Silver', rank: 2, c: ['#ffffff', '#c3c7cc', '#6f757d'], ink: '#454a51' },
+        bronze: { label: 'Bronze', rank: 3, c: ['#f7cfa6', '#b97a45', '#6e4020'], ink: '#4e2b12' }
+      };
+
+      // Laurel: leaves along both sides of a circle centred on the medal
+      function laurel() {
+        var leaves = '', cx = 60, cy = 66, r = 43;
+        [1, -1].forEach(function (side) {
+          for (var i = 0; i < 7; i++) {
+            var a = (112 + i * 20) * Math.PI / 180;           // from bottom to upper left
+            var x = cx + side * r * Math.cos(a), y = cy + r * Math.sin(a);
+            var tangent = Math.atan2(Math.cos(a), -side * Math.sin(a)) * 180 / Math.PI;
+            var size = 1 - i * .055;
+            [-1, 1].forEach(function (k) {
+              leaves += '<path transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' +
+                (tangent + k * 34).toFixed(1) + ') scale(' + size.toFixed(2) + ')" d="M0 0Q6 -4.6 13 0Q6 4.6 0 0Z"/>';
+            });
+          }
+        });
+        return '<path class="stem" d="M55 110C31 107 16 88 17 64C17 49 23 37 32 30M65 110C89 107 104 88 103 64C103 49 97 37 88 30"/>' +
+          '<g class="leaves">' + leaves + '</g>';
+      }
+
+      function medal(key, year) {
+        var m = METAL[key], id = 'md-' + key + '-' + year;
+        return '<svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs>' +
+          '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="' + m.c[0] + '"/><stop offset=".45" stop-color="' + m.c[1] + '"/>' +
+          '<stop offset="1" stop-color="' + m.c[2] + '"/></linearGradient>' +
+          '<clipPath id="' + id + '-c"><circle cx="60" cy="66" r="27"/></clipPath></defs>' +
+          laurel() +
+          '<path d="M42 8H55L66 42H53Z" fill="url(#' + id + ')" opacity=".75"/>' +
+          '<path d="M78 8H65L54 42H67Z" fill="url(#' + id + ')"/>' +
+          '<circle cx="60" cy="66" r="27" fill="url(#' + id + ')" stroke="' + m.c[2] + '" stroke-width="1.2"/>' +
+          '<circle cx="60" cy="66" r="21" fill="none" stroke="' + m.ink + '" stroke-opacity=".55" stroke-width="1.2"/>' +
+          '<text x="60" y="76" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="28" fill="' + m.ink + '">' + m.rank + '</text>' +
+          '<g clip-path="url(#' + id + '-c)"><g class="glint"><path d="M54 36H66L52 96H40Z" fill="#fff"/></g></g></svg>';
+      }
+
+      document.querySelectorAll('.medals').forEach(function (row) {
+        var year = row.dataset.year, data = MEDALS[year];
+        if (!data) return;
+        Object.keys(METAL).forEach(function (key) {
+          var li = document.createElement('li');
+          li.innerHTML = medal(key, year) +
+            '<span class="count"></span><span class="metal-name">' + METAL[key].label + '</span>';
+          li.querySelector('.count').textContent = data[key];
+          row.appendChild(li);
+        });
+      });
+    })();
+  </script>
+
+  <!-- Logo: gentle flag wave in polished gold. Tune SWAY (movement) and SPEED. -->
+  <script>
+    window.LOGO = { SWAY: 1, SPEED: 1 };
+
+    // 2D version: used when the page is opened by double-click (no shader possible there)
+    (function () {
+      var box = document.getElementById('logo-metal');
+      var img = new Image();
+      img.onload = function () {
+        var c = document.createElement('canvas'), g = c.getContext('2d');
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        box.appendChild(c);
+        box.classList.add('wavy');
+        function draw(ms) {
+          if (box.classList.contains('metal')) { c.remove(); return; }
+          var S = Math.round(box.clientWidth * Math.min(devicePixelRatio, 2));
+          if (c.width !== S) c.width = c.height = S;
+          var k = S * .82 / Math.max(img.width, img.height), w = img.width * k, h = img.height * k;
+          var x0 = (S - w) / 2, y0 = (S - h) / 2, t = calm ? 0 : ms / 1000 * LOGO.SPEED;
+          g.globalCompositeOperation = 'source-over';
+          g.clearRect(0, 0, S, S);
+          for (var x = 0; x < w; x += 2) {
+            var u = x / w, dy = Math.sin(u * 5 - t * 1.5) * S * .012 * LOGO.SWAY * u;
+            g.drawImage(img, x / k, 0, Math.min(2 / k, img.width - x / k), img.height, Math.floor(x0 + x), y0 + dy, 2, h);
+          }
+          // polished gold bands, then a slow glint
+          g.globalCompositeOperation = 'source-atop';
+          var m = g.createLinearGradient(x0, y0, x0 + w * .55, y0 + h);
+          [[0, '#fff0bd'], [.18, '#c99a35'], [.34, '#6b4a0e'], [.5, '#f4d578'], [.56, '#fff8de'], [.7, '#b98b2a'], [.85, '#5f400b'], [1, '#e3bd5c']]
+            .forEach(function (p) { m.addColorStop(p[0], p[1]); });
+          g.globalAlpha = .8; g.fillStyle = m; g.fillRect(0, 0, S, S); g.globalAlpha = 1;
+          var gx = ((t / 6) % 1) * S * 2.4 - S * .7;
+          var sh = g.createLinearGradient(gx, 0, gx + S * .28, S * .12);
+          sh.addColorStop(0, 'rgba(255,250,230,0)'); sh.addColorStop(.5, 'rgba(255,250,230,.75)'); sh.addColorStop(1, 'rgba(255,250,230,0)');
+          g.fillStyle = sh; g.fillRect(0, 0, S, S);
+          if (!calm) requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      };
+      img.src = 'assets/logo.png';
+    })();
+  </script>
+
+  <!-- Full gold shader (needs the page served over http or https) -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    const box = document.getElementById('logo-metal');
+    const img = new Image();
+
+    img.onload = () => {
+      try {
+        const src = Object.assign(document.createElement('canvas'), { width: 1024, height: 1024 });
+        const g = src.getContext('2d');
+        const k = 840 / Math.max(img.width, img.height);
+        g.drawImage(img, 512 - img.width * k / 2, 512 - img.height * k / 2, img.width * k, img.height * k);
+        g.getImageData(0, 0, 1, 1); // throws on file://, so the 2D version stays
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+        camera.position.z = 7;
+        const tex = new THREE.CanvasTexture(src);
+        tex.anisotropy = 8;
+        const uniforms = { t: { value: 0 }, m: { value: tex }, sway: { value: window.LOGO.SWAY } };
+        scene.add(new THREE.Mesh(new THREE.PlaneGeometry(4, 4, 96, 96), new THREE.ShaderMaterial({
+          transparent: true,
+          uniforms,
+          vertexShader: `uniform float t;uniform float sway;varying vec2 v;varying float tilt;
+    void main(){
+      v=uv;
+      float u=clamp((uv.x-.09)/.82,0.,1.);
+      float ph=u*5.-t*1.5;
+      vec3 p=position;
+      p.y+=sin(ph)*.048*u*sway;
+      p.z+=cos(ph)*.08*u*sway;
+      tilt=cos(ph)*u*sway;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+    }`,
+          fragmentShader: `uniform sampler2D m;uniform float t;varying vec2 v;varying float tilt;
+    // height of the metal: soft edge of the shape plus its inner artwork
+    float h(vec2 p){vec4 c=texture2D(m,p);return c.a*(.65+.35*dot(c.rgb,vec3(.299,.587,.114)));}
+    void main(){
+      vec4 px=texture2D(m,v);
+      if(px.a<.05)discard;
+      vec2 gr=vec2(0.);
+      for(int i=0;i<12;i++){
+        float a=float(i)*.5236;
+        vec2 d=vec2(cos(a),sin(a));
+        gr+=d*(h(v+d*.006)+h(v+d*.014));
+      }
+      vec3 n=normalize(vec3(-gr*.42+vec2(tilt*.18,0.),1.));
+      // reflection of a studio with light and dark strips
+      float r=(v.y-.5)*1.5+(v.x-.5)*.7+n.y*.9-n.x*.55+tilt*.12;
+      vec3 c=vec3(.30,.19,.04);
+      c=mix(c,vec3(.80,.58,.19),smoothstep(-.55,-.15,r));
+      c=mix(c,vec3(1.,.87,.50),smoothstep(-.12,.02,r));
+      c=mix(c,vec3(.42,.27,.06),smoothstep(.06,.13,r));
+      c=mix(c,vec3(.93,.72,.30),smoothstep(.22,.5,r));
+      c=mix(c,vec3(1.,.95,.74),smoothstep(.52,.72,r));
+      vec3 H=normalize(vec3(-.45,.6,.9));
+      c+=vec3(1.,.96,.82)*pow(max(dot(n,H),0.),48.)*.8;
+      float s=v.x+v.y*.35-(fract(t/6.)*2.6-.6);   // slow glint every 6 s
+      c+=vec3(1.,.93,.70)*exp(-s*s*90.)*.45;
+      c*=mix(.78,1.12,dot(px.rgb,vec3(.299,.587,.114)));
+      gl_FragColor=vec4(c,px.a);
+    }`
+        })));
+
+        const fit = () => {
+          const w = box.clientWidth, h = box.clientHeight;
+          if (!w || !h) return;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        };
+        fit();
+        new ResizeObserver(fit).observe(box);
+        box.appendChild(renderer.domElement);
+
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let seen = true;
+        new IntersectionObserver(e => seen = e[0].isIntersecting).observe(box);
+        renderer.setAnimationLoop(ms => {
+          if (!seen) return;
+          uniforms.t.value = calm ? 0 : ms / 1000 * window.LOGO.SPEED;
+          renderer.render(scene, camera);
+          box.classList.add('wavy', 'metal');
+        });
+      } catch (err) {
+        console.warn('Gold shader unavailable, showing the 2D version.', err);
+      }
+    };
+    img.src = 'assets/logo.png';
+  </script>
+
+  <!-- 360° frame turntable jersey viewer (custom sequence) -->
+  <script>
+    (function () {
+      var DIR = 'assets/frames/frame_';
+      var EXT = '.jpg';          // change to '.webp' if your frames are .webp
+      var PX_PER_FRAME = 10;     // drag distance per step (lower = faster spin)
+      var AUTO_SPIN_MS = 160;    // time per step when idle
+
+      // Exact frame loop requested (bad frames excluded)
+      var ORDER = [
+        36, 35, 34, 33, 32, 31, 30, 29, 28, 27, 26, 25, 24, 23, 22, 21, 20,
+        1, 2, 3, 4, 5, 6,
+        29, 28, 27, 26, 25, 24, 23, 22, 21, 20,
+        1
+      ];
+
+      function frameUrl(num) {
+        return DIR + String(num).padStart(3, '0') + EXT;
+      }
+
+      var urls = ORDER.map(frameUrl);
+      var uniqueUrls = [];
+      urls.forEach(function (u) {
+        if (uniqueUrls.indexOf(u) === -1) uniqueUrls.push(u);
+      });
+
+      window.COMPS_FRAME_URLS = uniqueUrls; // the loading screen waits for these
+
+      var stage = document.getElementById('viewer-stage');
+      var turnImg = document.getElementById('turn-img');
+      var fallback = document.getElementById('viewer-fallback');
+      var hud = document.getElementById('viewer-hud');
+      var statusEl = document.getElementById('viewer-status');
+      var noteEl = document.getElementById('viewer-note');
+      var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      var index = 0;
+      var dragging = false;
+      var startX = 0;
+      var startIdx = 0;
+      var inView = true;
+      var spinTimer = null;
+      var resumeTimer = null;
+
+      function showFallback() {
+        turnImg.hidden = true;
+        fallback.hidden = false;
+        hud.style.display = 'none';
+        noteEl.hidden = false;
+      }
+
+      function showStep(n) {
+        index = ((n % urls.length) + urls.length) % urls.length;
+        turnImg.src = urls[index];
+      }
+
+      function stopSpin() {
+        clearInterval(spinTimer);
+        spinTimer = null;
+      }
+
+      function startSpin() {
+        if (reducedMotion || spinTimer || dragging || !inView) return;
+        spinTimer = setInterval(function () {
+          showStep(index + 1);
+        }, AUTO_SPIN_MS);
+      }
+
+      // Probe first frame in sequence; if missing, show studio photo fallback
+      var probe = new Image();
+      probe.onload = function () {
+        turnImg.hidden = false;
+        fallback.hidden = true;
+        noteEl.hidden = true;
+        showStep(0);
+
+        // Preload each unique frame once
+        var loaded = 0;
+        var total = uniqueUrls.length;
+        statusEl.textContent = '360° loading 1/' + total;
+        uniqueUrls.forEach(function (src) {
+          var im = new Image();
+          im.onload = im.onerror = function () {
+            loaded++;
+            if (loaded >= total) {
+              statusEl.textContent = '360° jersey ready';
+              startSpin();
+            } else {
+              statusEl.textContent = '360° loading ' + loaded + '/' + total;
+            }
+          };
+          im.src = src;
+        });
+
+        turnImg.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          startX = e.clientX;
+          startIdx = index;
+          stopSpin();
+          clearTimeout(resumeTimer);
+          turnImg.setPointerCapture(e.pointerId);
+        });
+
+        turnImg.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          var steps = Math.round((e.clientX - startX) / PX_PER_FRAME);
+          showStep(startIdx - steps);
+        });
+
+        function endDrag() {
+          if (!dragging) return;
+          dragging = false;
+          resumeTimer = setTimeout(startSpin, 2500);
+        }
+
+        turnImg.addEventListener('pointerup', endDrag);
+        turnImg.addEventListener('pointercancel', endDrag);
+
+        turnImg.addEventListener('dblclick', function () {
+          showStep(0);
+        });
+
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) startSpin();
+          else stopSpin();
+        }, { threshold: 0.2 }).observe(stage);
+      };
+
+      probe.onerror = showFallback;
+      probe.src = urls[0];
+    })();
+  </script>
+  <!-- Order and payment -->
+  <button type="button" id="order-pill" class="shop-submit order-pill hidden"></button>
+
+  <dialog id="order-dialog" class="od" aria-label="Your jersey order">
+    <button type="button" class="od-close" id="od-close" aria-label="Close">×</button>
+
+    <section data-step="details">
+      <h3>Your details</h3>
+      <form id="od-details">
+        <label class="shop-label">
+          <span>Full name</span>
+          <input id="od-fullname" class="shop-input" autocomplete="name" maxlength="60" required>
+        </label>
+        <label class="shop-label">
+          <span>Phone number (10 digits)</span>
+          <input id="od-phone" class="shop-input" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" required>
+        </label>
+        <p class="err" id="od-details-err" role="alert"></p>
+        <button type="submit" class="shop-submit">Review order</button>
+      </form>
+    </section>
+
+    <section data-step="summary">
+      <h3>Order summary</h3>
+      <ul class="spec-list" id="od-summary"></ul>
+      <div class="actions">
+        <button type="button" class="shop-submit" id="od-confirm">Confirm</button>
+        <button type="button" class="view-btn" id="od-edit">Edit</button>
+      </div>
+    </section>
+
+    <section data-step="pay">
+      <h3>Pay with UPI</h3>
+      <p class="od-amount" id="od-amount"></p>
+      <canvas class="od-qr" id="od-qr" role="img" aria-label="UPI payment QR code"></canvas>
+      <p class="od-upi"><strong id="od-upi-id"></strong><button type="button" class="view-btn" id="od-copy">Copy</button></p>
+      <p class="muted">Scan with any UPI app. On this phone, use the button below, or copy the UPI ID and pay the exact amount. After paying, come back here with the 12-digit UTR.</p>
+      <div class="actions">
+        <a class="shop-submit" id="od-upi-link">Pay with UPI app</a>
+        <button type="button" class="shop-submit" id="od-paid">I have paid</button>
+        <button type="button" class="view-btn" id="od-back-summary">Back</button>
+      </div>
+    </section>
+
+    <section data-step="utr">
+      <h3>Enter your UTR</h3>
+      <p class="muted">The 12-digit UPI transaction ID (also called UTR or UPI Ref No.) is in your UPI app under this payment's details.</p>
+      <form id="od-utr-form">
+        <label class="shop-label">
+          <span>Transaction ID (UTR)</span>
+          <input id="od-utr" class="shop-input" inputmode="numeric" autocomplete="off" maxlength="20" required>
+        </label>
+        <p class="err" id="od-utr-err" role="alert"></p>
+        <div class="actions">
+          <button type="submit" class="shop-submit" id="od-submit">Submit order</button>
+          <button type="button" class="view-btn" id="od-back-pay">Back to QR</button>
+          <a class="view-btn hidden" id="od-utr-help" target="_blank" rel="noopener">Contact us on WhatsApp</a>
+        </div>
+      </form>
+      <button type="button" class="edit-order-btn" id="od-discard">I haven't paid, cancel this order</button>
+    </section>
+
+    <section data-step="status">
+      <div id="od-orders" aria-live="polite"></div>
+      <p class="muted" id="od-check"></p>
+      <div class="actions">
+        <button type="button" class="view-btn" id="od-refresh">Check now</button>
+        <button type="button" class="view-btn" id="od-another">Order another jersey</button>
+      </div>
+    </section>
+  </dialog>
+
+  <!-- Order flow. The website can only submit orders and read their status. -->
+  <script>
+    (function () {
+      var PRICE = 599; // for display and the QR; the database calculates the saved amount itself
+      var DRAFT_KEY = 'comps-order-draft';
+      var LIST_KEY = 'comps-orders';
+
+      var $ = function (id) { return document.getElementById(id); };
+      var dialog = $('order-dialog');
+      var pill = $('order-pill');
+      var memory = {};
+
+      function read(key) {
+        try { var v = localStorage.getItem(key); if (v) return JSON.parse(v); } catch (e) {}
+        return memory[key] || null;
+      }
+      function write(key, value) {
+        memory[key] = value;
+        try {
+          if (value === null) localStorage.removeItem(key);
+          else localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {}
+      }
+
+      var draft = read(DRAFT_KEY);
+      var orders = read(LIST_KEY) || [];
+      var busy = false, pollTimer = null, polling = false, pollStarted = Date.now();
+
+      function saveDraft() { write(DRAFT_KEY, draft); refreshPill(); }
+      function saveOrders() { write(LIST_KEY, orders); refreshPill(); }
+
+      function configured() {
+        return [SUPABASE_URL, SUPABASE_ANON_KEY, UPI_ID, PAYEE_NAME, WHATSAPP_NUMBER]
+          .every(function (v) { return v && v.indexOf('YOUR_') !== 0; });
+      }
+
+      function newId() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        var b = crypto.getRandomValues(new Uint8Array(16));
+        b[6] = (b[6] & 15) | 64;
+        b[8] = (b[8] & 63) | 128;
+        var h = Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join('');
+        return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+      }
+
+      function rpc(name, body) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+        var headers = { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY };
+        // legacy anon keys are JWTs and also go in Authorization; publishable keys must not
+        if (SUPABASE_ANON_KEY.indexOf('eyJ') === 0) headers.Authorization = 'Bearer ' + SUPABASE_ANON_KEY;
+        return fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/rpc/' + name, {
+          method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl.signal, cache: 'no-store'
+        }).then(function (res) {
+          return res.json().then(function (data) {
+            if (res.ok) return data;
+            var err = new Error((data && data.message) || 'Request failed');
+            err.code = data && data.code;
+            throw err;
+          });
+        }).finally(function () { clearTimeout(timer); });
+      }
+
+      function waLink(text) {
+        return 'https://wa.me/' + WHATSAPP_NUMBER.replace(/\D/g, '') + '?text=' + encodeURIComponent(text);
+      }
+      function jerseyLine(j) { return j.name + ' #' + j.number + ', size ' + j.size + ', qty ' + j.qty; }
+
+      /* ---------- Screens ---------- */
+      function show(step) {
+        dialog.querySelectorAll('[data-step]').forEach(function (s) {
+          s.classList.toggle('hidden', s.dataset.step !== step);
+        });
+        if (!dialog.open) {
+          if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+          document.documentElement.classList.add('order-open');
+        }
+        dialog.scrollTop = 0;
+      }
+      function close() {
+        if (dialog.close) dialog.close(); else dialog.removeAttribute('open');
+        document.documentElement.classList.remove('order-open');
+      }
+      dialog.addEventListener('close', function () {
+        document.documentElement.classList.remove('order-open');
+        refreshPill();
+      });
+      $('od-close').addEventListener('click', close);
+
+      function goto(step) {
+        draft.step = step;
+        saveDraft();
+        if (step === 'details') {
+          $('od-fullname').value = draft.fullName || '';
+          $('od-phone').value = draft.phone || '';
+          $('od-details-err').textContent = '';
+        }
+        if (step === 'summary') renderSummary();
+        if (step === 'pay') renderPay();
+        if (step === 'utr') {
+          $('od-utr').value = draft.utr || '';
+          utrError('');
+        }
+        show(step);
+      }
+
+      function renderSummary() {
+        var j = draft.jersey;
+        var ul = $('od-summary');
+        ul.textContent = '';
+        [['Full name', draft.fullName], ['Phone', draft.phone], ['Back name', j.name], ['Number', j.number],
+         ['Size', j.size], ['Quantity', j.qty], ['Total', '₹' + PRICE * j.qty]].forEach(function (row) {
+          var li = document.createElement('li');
+          var a = document.createElement('span'), b = document.createElement('strong');
+          a.textContent = row[0];
+          b.textContent = row[1];
+          li.append(a, b);
+          ul.appendChild(li);
+        });
+      }
+
+      function upiUrl() {
+        var j = draft.jersey;
+        return 'upi://pay?pa=' + encodeURIComponent(UPI_ID).replace('%40', '@') +
+          '&pn=' + encodeURIComponent(PAYEE_NAME) +
+          '&am=' + (PRICE * j.qty).toFixed(2) + '&cu=INR' +
+          '&tn=' + encodeURIComponent('COMPS jersey ' + j.number);
+      }
+
+      function renderPay() {
+        var url = upiUrl();
+        $('od-amount').textContent = '₹' + PRICE * draft.jersey.qty;
+        $('od-upi-id').textContent = UPI_ID;
+        $('od-upi-link').href = url;
+        $('od-copy').textContent = 'Copy';
+        drawQr($('od-qr'), url);
+      }
+
+      function utrError(text, help) {
+        $('od-utr-err').textContent = text;
+        var a = $('od-utr-help');
+        a.classList.toggle('hidden', !help);
+        if (help) {
+          a.href = waLink('Hi, I need help with my COMPS jersey order.\nName: ' + draft.fullName +
+            '\nJersey: ' + jerseyLine(draft.jersey) + '\nAmount: ₹' + PRICE * draft.jersey.qty + '\nUTR: ' + (draft.utr || ''));
+        }
+      }
+
+      /* ---------- Saving ---------- */
+      function addOrder(o) {
+        orders = orders.filter(function (x) { return x.id !== o.id; });
+        orders.unshift(o);
+        saveOrders();
+      }
+
+      // If an earlier submit may have reached the database (lost connection, closed tab), find out.
+      function reconcile() {
+        if (!draft || !draft.sent) return Promise.resolve(false);
+        var sent = draft.sent;
+        return rpc('get_order_status', { p_order_id: sent.id }).then(function (res) {
+          if (!res) return false;
+          sent.status = res.status;
+          sent.amount = res.amount;
+          addOrder(sent);
+          draft = null;
+          saveDraft();
+          return true;
+        });
+      }
+
+      $('od-utr-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (busy) return;
+        var utr = $('od-utr').value.replace(/[\s-]/g, '');
+        if (!/^\d{12}$/.test(utr)) { utrError('The UTR is exactly 12 digits.'); return; }
+        var j = draft.jersey, btn = $('od-submit');
+        draft.utr = utr;
+        draft.sent = { id: draft.id, fullName: draft.fullName, phone: draft.phone, jersey: j, amount: PRICE * j.qty, utr: utr, status: 'pending' };
+        saveDraft();
+        busy = true;
+        btn.disabled = true;
+        btn.textContent = 'Saving…';
+        utrError('');
+        var current = draft;
+        rpc('submit_order', {
+          p_order_id: current.id, p_full_name: current.fullName, p_phone: current.phone,
+          p_jersey_name: j.name, p_jersey_number: j.number, p_size: j.size,
+          p_quantity: j.qty, p_transaction_id: utr
+        }).then(function (saved) {
+          if (!saved || !saved.id) throw new Error('No confirmation from the database');
+          addOrder({
+            id: saved.id, fullName: current.fullName, phone: current.phone,
+            jersey: { name: saved.jersey_name, number: saved.jersey_number, size: saved.size, qty: saved.quantity },
+            amount: saved.amount, utr: saved.transaction_id, status: saved.status
+          });
+          draft = null;
+          saveDraft();
+          showStatus();
+        }).catch(function (err) {
+          if (err.message === 'DUPLICATE_UTR') {
+            current.sent = null;
+            saveDraft();
+            utrError('This transaction ID has already been used for another order, so your order was not saved. Check the UTR in your UPI app. If it is correct, contact us.', true);
+          } else if (err.code && /^(22|23)/.test(err.code)) {
+            current.sent = null;
+            saveDraft();
+            utrError('The database did not accept these details, so your order was not saved. Please check them or contact us.', true);
+          } else {
+            utrError('We could not confirm that your order was saved. Check your internet and press Submit again. Do not pay again. Pressing Submit twice will not create two orders.', true);
+          }
+        }).finally(function () {
+          busy = false;
+          btn.disabled = false;
+          btn.textContent = 'Submit order';
+        });
+      });
+
+      /* ---------- Status ---------- */
+      var TEXT = {
+        pending: ['Your payment is being verified', 'We check automatically. You can close this page and come back on this device. Please do not pay again.'],
+        confirmed: ['Order confirmed', 'Payment received. Send us your order on WhatsApp.'],
+        rejected: ['Payment not verified', 'We could not match this UTR and amount to a payment received, so the order was rejected. If money left your account, contact us with the UTR.'],
+        missing: ['Order not found', 'We cannot find this order any more. Contact us with your UTR.']
+      };
+
+      function renderOrders() {
+        var box = $('od-orders');
+        box.textContent = '';
+        orders.forEach(function (o) {
+          var card = document.createElement('div');
+          card.className = 'order-done';
+          var t = TEXT[o.status] || TEXT.pending;
+          var h = document.createElement('h3'), p = document.createElement('p'), d = document.createElement('p');
+          h.textContent = t[0];
+          p.textContent = t[1];
+          d.className = 'muted';
+          d.textContent = jerseyLine(o.jersey) + ' · ₹' + o.amount + ' · UTR ' + o.utr + ' · Order ID ' + o.id;
+          card.append(h, p, d);
+          if (o.status !== 'pending') {
+            var a = document.createElement('a');
+            a.className = 'shop-submit';
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.textContent = o.status === 'confirmed' ? 'Send on WhatsApp' : 'Contact us on WhatsApp';
+            a.href = waLink((o.status === 'confirmed' ? 'Hi, my COMPS jersey order is confirmed.' : 'Hi, I need help with my COMPS jersey order.') +
+              '\nOrder ID: ' + o.id + '\nName: ' + o.fullName + '\nJersey: ' + jerseyLine(o.jersey) +
+              '\nAmount: ₹' + o.amount + '\nUTR: ' + o.utr);
+            card.appendChild(a);
+          }
+          box.appendChild(card);
+        });
+        var waiting = orders.some(function (o) { return o.status === 'pending'; });
+        $('od-refresh').classList.toggle('hidden', !waiting);
+        if (!waiting) $('od-check').textContent = '';
+      }
+
+      function showStatus() {
+        renderOrders();
+        show('status');
+        pollStarted = Date.now();
+        poll(true);
+      }
+
+      // Every 10 s at first, then slower. Paused while the tab is hidden.
+      function schedule() {
+        clearTimeout(pollTimer);
+        if (!orders.some(function (o) { return o.status === 'pending'; }) || document.hidden) return;
+        var age = Date.now() - pollStarted;
+        pollTimer = setTimeout(poll, age < 5 * 60000 ? 10000 : age < 30 * 60000 ? 30000 : 60000);
+      }
+
+      function poll(all) {
+        clearTimeout(pollTimer);
+        if (polling || !configured()) return;
+        var list = orders.filter(function (o) { return all === true || o.status === 'pending'; });
+        if (!list.length) return;
+        polling = true;
+        Promise.all(list.map(function (o) {
+          return rpc('get_order_status', { p_order_id: o.id }).then(function (res) {
+            var status = res ? res.status : 'missing';
+            var changed = status !== o.status;
+            o.status = status;
+            if (res) o.amount = res.amount;
+            return changed;
+          });
+        })).then(function (changes) {
+          saveOrders();
+          if (changes.indexOf(true) !== -1) renderOrders();
+          if (orders.some(function (o) { return o.status === 'pending'; })) {
+            $('od-check').textContent = 'Last checked ' + new Date().toLocaleTimeString() + '.';
+          }
+        }).catch(function () {
+          $('od-check').textContent = 'Could not check just now. We will try again.';
+        }).finally(function () {
+          polling = false;
+          schedule();
+        });
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) clearTimeout(pollTimer);
+        else poll();
+      });
+      addEventListener('online', function () { poll(); });
+
+      function refreshPill() {
+        var text = '';
+        if (draft && (draft.step === 'pay' || draft.step === 'utr')) text = 'Finish your order';
+        else if (orders.length) {
+          var s = orders[0].status;
+          text = s === 'confirmed' ? 'Order confirmed ✓' : s === 'pending' ? 'Order: verifying…' : 'Order needs attention';
+        }
+        pill.textContent = text;
+        pill.classList.toggle('hidden', !text);
+      }
+
+      pill.addEventListener('click', function () {
+        if (draft && (draft.step === 'pay' || draft.step === 'utr')) goto(draft.step);
+        else showStatus();
+      });
+
+      /* ---------- Buttons ---------- */
+      function begin(jersey) {
+        var old = draft || {};
+        var last = orders[0] || {};
+        var same = old.jersey && JSON.stringify(old.jersey) === JSON.stringify(jersey);
+        if (same && (old.step === 'pay' || old.step === 'utr')) { goto(old.step); return; }
+        if (old.step === 'utr' && !confirm('You have an unfinished order for ' + jerseyLine(old.jersey) +
+          '. If you already paid for it, press Cancel and enter its UTR. Press OK to start a new order instead.')) {
+          goto('utr');
+          return;
+        }
+        draft = {
+          id: newId(), jersey: jersey, step: 'details',
+          fullName: old.fullName || last.fullName || '', phone: old.phone || last.phone || ''
+        };
+        goto('details');
+      }
+
+      // Called by the existing "Buy now" form
+      window.COMPS_BUY = function (jersey) {
+        if (!configured()) {
+          alert('Ordering is not set up yet. Please try again later.');
+          return;
+        }
+        if (draft && draft.sent) {
+          reconcile().then(function (found) {
+            if (found) showStatus(); else begin(jersey);
+          }).catch(function () {
+            goto('utr');
+            utrError('We still need to check your earlier order. Reconnect and press Submit again.', true);
+          });
+          return;
+        }
+        begin(jersey);
+      };
+
+      $('od-details').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = $('od-fullname').value.trim().replace(/\s+/g, ' ');
+        var phone = $('od-phone').value.replace(/[\s-]/g, '').replace(/^(\+91|91(?=\d{10}$)|0(?=\d{10}$))/, '');
+        var err = name.length < 2 ? 'Enter your full name.' : !/^\d{10}$/.test(phone) ? 'Enter a 10-digit phone number.' : '';
+        $('od-details-err').textContent = err;
+        if (err) return;
+        draft.fullName = name;
+        draft.phone = phone;
+        goto('summary');
+      });
+      $('od-confirm').addEventListener('click', function () { goto('pay'); });
+      // Edit goes back to the jersey form; name and phone stay filled in for the next "Buy now"
+      $('od-edit').addEventListener('click', function () { close(); $('shop').scrollIntoView(); });
+      $('od-paid').addEventListener('click', function () { goto('utr'); });
+      $('od-back-summary').addEventListener('click', function () { goto('summary'); });
+      $('od-back-pay').addEventListener('click', function () { if (!busy) goto('pay'); });
+      $('od-discard').addEventListener('click', function () {
+        if (busy || !confirm('Cancel this order? Only do this if you have NOT paid.')) return;
+        draft = null;
+        saveDraft();
+        close();
+      });
+      $('od-copy').addEventListener('click', function () {
+        var btn = $('od-copy');
+        (navigator.clipboard ? navigator.clipboard.writeText(UPI_ID) : Promise.reject())
+          .then(function () { btn.textContent = 'Copied'; }, function () { btn.textContent = 'Select the ID to copy'; });
+      });
+      $('od-refresh').addEventListener('click', function () { poll(true); });
+      $('od-another').addEventListener('click', function () {
+        close();
+        $('shop').scrollIntoView();
+      });
+
+      /* ---------- QR code (byte mode, error correction M), built in so no extra library is needed ---------- */
+      function drawQr(canvas, text) {
+        var bytes = new TextEncoder().encode(text);
+        // per version 1..13: [data codewords, EC codewords per block, blocks]
+        var T = [[16,10,1],[28,16,1],[44,26,1],[64,18,2],[86,24,2],[108,16,4],[124,18,4],[154,22,4],[182,22,5],[216,26,5],[254,30,5],[290,22,8],[334,22,9]];
+        var ver = 0;
+        while (ver < T.length && bytes.length + (ver < 9 ? 2 : 3) > T[ver][0]) ver++;
+        var ctx = canvas.getContext('2d');
+        if (ver === T.length) { canvas.width = canvas.height = 0; return; }
+        var dataLen = T[ver][0], ecLen = T[ver][1], blocks = T[ver][2], v = ver + 1, n = 17 + 4 * v;
+
+        var bits = [];
+        function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+        put(4, 4);
+        put(bytes.length, v < 10 ? 8 : 16);
+        bytes.forEach(function (b) { put(b, 8); });
+        put(0, Math.min(4, dataLen * 8 - bits.length));
+        while (bits.length % 8) bits.push(0);
+        var data = [];
+        for (var i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+        for (var pad = 236; data.length < dataLen; pad ^= 236 ^ 17) data.push(pad);
+
+        // Reed-Solomon
+        function mul(x, y) {
+          var z = 0;
+          for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; }
+          return z;
+        }
+        var gen = [], root = 1, j, k;
+        for (i = 0; i < ecLen - 1; i++) gen.push(0);
+        gen.push(1);
+        for (i = 0; i < ecLen; i++) {
+          for (j = 0; j < ecLen; j++) { gen[j] = mul(gen[j], root); if (j + 1 < ecLen) gen[j] ^= gen[j + 1]; }
+          root = mul(root, 2);
+        }
+        var short = Math.floor(dataLen / blocks), nLong = dataLen % blocks, parts = [], ecs = [], off = 0;
+        for (i = 0; i < blocks; i++) {
+          var len = short + (i >= blocks - nLong ? 1 : 0);
+          var part = data.slice(off, off + len);
+          off += len;
+          var rem = gen.map(function () { return 0; });
+          part.forEach(function (b) {
+            var f = b ^ rem.shift();
+            rem.push(0);
+            gen.forEach(function (c, x) { rem[x] ^= mul(c, f); });
+          });
+          parts.push(part);
+          ecs.push(rem);
+        }
+        var out = [];
+        for (i = 0; i <= short; i++) parts.forEach(function (p) { if (i < p.length) out.push(p[i]); });
+        for (i = 0; i < ecLen; i++) ecs.forEach(function (e) { out.push(e[i]); });
+
+        // Matrix
+        var m = [], fn = [];
+        for (i = 0; i < n; i++) { m.push(new Array(n).fill(0)); fn.push(new Array(n).fill(false)); }
+        function set(x, y, d) { m[y][x] = d ? 1 : 0; fn[y][x] = true; }
+        for (i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+        [[3, 3], [n - 4, 3], [3, n - 4]].forEach(function (c) {
+          for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+            var d = Math.max(Math.abs(dx), Math.abs(dy)), x = c[0] + dx, y = c[1] + dy;
+            if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, d !== 2 && d !== 4);
+          }
+        });
+        var A = [[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62]][ver];
+        A.forEach(function (cy, a) {
+          A.forEach(function (cx, b) {
+            var end = A.length - 1;
+            if ((a === 0 && b === 0) || (a === 0 && b === end) || (a === end && b === 0)) return;
+            for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(cx + dx, cy + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+          });
+        });
+        function format(mask) {
+          var r = mask;
+          for (var i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+          var b = ((mask << 10) | r) ^ 0x5412;
+          function bit(i) { return (b >>> i) & 1; }
+          for (i = 0; i <= 5; i++) set(8, i, bit(i));
+          set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+          for (i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+          for (i = 0; i < 8; i++) set(n - 1 - i, 8, bit(i));
+          for (i = 8; i < 15; i++) set(8, n - 15 + i, bit(i));
+          set(8, n - 8, 1);
+        }
+        format(0);
+        if (v >= 7) {
+          var r = v;
+          for (i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25);
+          var vb = (v << 12) | r;
+          for (i = 0; i < 18; i++) {
+            var p = n - 11 + i % 3, q = Math.floor(i / 3);
+            set(p, q, (vb >>> i) & 1);
+            set(q, p, (vb >>> i) & 1);
+          }
+        }
+        var bi = 0;
+        for (var right = n - 1; right >= 1; right -= 2) {
+          if (right === 6) right = 5;
+          for (var vert = 0; vert < n; vert++) {
+            for (k = 0; k < 2; k++) {
+              var x = right - k, y = ((right + 1) & 2) === 0 ? n - 1 - vert : vert;
+              if (!fn[y][x] && bi < out.length * 8) { m[y][x] = (out[bi >>> 3] >>> (7 - (bi & 7))) & 1; bi++; }
+            }
+          }
+        }
+        var MASKS = [
+          function (x, y) { return (x + y) % 2; },
+          function (x, y) { return y % 2; },
+          function (x) { return x % 3; },
+          function (x, y) { return (x + y) % 3; },
+          function (x, y) { return (Math.floor(x / 3) + Math.floor(y / 2)) % 2; },
+          function (x, y) { return x * y % 2 + x * y % 3; },
+          function (x, y) { return (x * y % 2 + x * y % 3) % 2; },
+          function (x, y) { return ((x + y) % 2 + x * y % 3) % 2; }
+        ];
+        function flip(mask) {
+          for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (!fn[y][x] && MASKS[mask](x, y) === 0) m[y][x] ^= 1;
+        }
+        function penalty() {
+          var score = 0, dark = 0;
+          var lines = m.map(function (row) { return row.join(''); });
+          for (var x = 0; x < n; x++) lines.push(m.map(function (row) { return row[x]; }).join(''));
+          lines.forEach(function (line) {
+            (line.match(/0{5,}|1{5,}/g) || []).forEach(function (run) { score += run.length - 2; });
+            score += 40 * ((line.match(/(?=10111010000|00001011101)/g) || []).length);
+          });
+          for (var y = 0; y < n; y++) for (x = 0; x < n; x++) {
+            dark += m[y][x];
+            if (x < n - 1 && y < n - 1 && m[y][x] === m[y][x + 1] && m[y][x] === m[y + 1][x] && m[y][x] === m[y + 1][x + 1]) score += 3;
+          }
+          return score + Math.floor(Math.abs(dark * 20 - n * n * 10) / (n * n)) * 10;
+        }
+        var best = 0, bestScore = Infinity;
+        for (i = 0; i < 8; i++) {
+          flip(i); format(i);
+          var s = penalty();
+          if (s < bestScore) { best = i; bestScore = s; }
+          flip(i);
+        }
+        flip(best); format(best);
+
+        var scale = 8, quiet = 4;
+        canvas.width = canvas.height = (n + quiet * 2) * scale;
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000';
+        for (var yy = 0; yy < n; yy++) for (var xx = 0; xx < n; xx++) {
+          if (m[yy][xx]) ctx.fillRect((xx + quiet) * scale, (yy + quiet) * scale, scale, scale);
+        }
+      }
+
+      /* ---------- Coming back later ---------- */
+      refreshPill();
+      document.addEventListener('comps:ready', function () {
+        if (!configured()) return;
+        reconcile().catch(function () { return false; }).then(function () {
+          if (draft && (draft.step === 'pay' || draft.step === 'utr')) goto(draft.step);
+          else if (orders.some(function (o) { return o.status === 'pending'; })) showStatus();
+          else poll(true);
+        });
+      });
+    })();
+  </script>
+
+  <!-- Loading screen logic: the site opens only when every image is loaded and decoded -->
+  <script>
+    (function () {
+      var STALL_MS = 45000;   // a single image taking longer than this is reported
+      var PARALLEL = 5;       // images requested at the same time
+
+      var root = document.documentElement;
+      var loader = document.getElementById('loader');
+      var stage = document.getElementById('ld-stage');
+      var glow = document.getElementById('ld-glow');
+      var pctEl = document.getElementById('ld-pct');
+      var errorBox = document.getElementById('ld-error');
+      var failedList = document.getElementById('ld-failed');
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Keep keyboard focus off the hidden page
+      var siblings = Array.prototype.filter.call(document.body.children, function (el) { return el !== loader; });
+      siblings.forEach(function (el) { el.inert = true; });
+
+      var layers = Array.prototype.map.call(stage.querySelectorAll('img'), function (el) {
+        return { el: el, url: 'assets/logo/' + el.dataset.layer + '.png', ready: false };
+      });
+
+      // Every image the site uses
+      var domImgs = Array.prototype.slice.call(document.querySelectorAll('img[src]'));
+      domImgs.forEach(function (img) { img.loading = 'eager'; });
+
+      var wanted = layers.map(function (l) { return l.url; })   // logo first, so it can assemble
+        .concat(['assets/logo.png'])                            // also the CSS mask and canvas/WebGL logo
+        .concat(domImgs.map(function (i) { return i.getAttribute('src'); }))
+        .concat(Array.prototype.map.call(document.querySelectorAll('.angle-btn[data-src]'), function (b) { return b.dataset.src; }))
+        .concat(Array.prototype.map.call(document.querySelectorAll('feImage'), function (f) { return f.getAttribute('href'); }))
+        .concat(window.COMPS_FRAME_URLS || []);                 // 360° frames, from the viewer's own list
+      var urls = wanted.filter(function (u, i) { return u && wanted.indexOf(u) === i; });
+
+      var total = urls.length + domImgs.length;
+      var done = 0, failed = 0, next = 0;
+      window.COMPS_KEEP = [];   // hold references to decoded images
+
+      function watch(name, work) {
+        var settled = false, timer;
+        function fail() {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          failed++;
+          if (!Array.prototype.some.call(failedList.children, function (li) { return li.textContent === name; })) {
+            var li = document.createElement('li');
+            li.textContent = name;
+            failedList.appendChild(li);
+          }
+          errorBox.hidden = false;
+        }
+        function arm() {
+          // a background tab can delay decoding, so don't report a stall while hidden
+          timer = setTimeout(function () { if (document.hidden) arm(); else fail(); }, STALL_MS);
+        }
+        arm();
+        return work.then(function () {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          done++;
+        }, fail);
+      }
+
+      function loadUrl(url) {
+        return new Promise(function (resolve, reject) {
+          var im = new Image();
+          im.onload = function () { im.decode().then(function () { window.COMPS_KEEP.push(im); resolve(); }, reject); };
+          im.onerror = reject;
+          im.src = url;
+        });
+      }
+
+      function pump() {
+        if (next >= urls.length) return Promise.resolve();
+        var url = urls[next++];
+        var released = false;
+        return new Promise(function (resolve) {
+          function release() { if (!released) { released = true; resolve(); } }
+          setTimeout(release, STALL_MS); // a stuck request must not block the queue
+          watch(url, loadUrl(url).then(function () {
+            layers.forEach(function (l) { if (l.url === url) { l.el.src = url; l.ready = true; } });
+          })).then(release);
+        }).then(pump);
+      }
+
+      var workers = [];
+      for (var w = 0; w < PARALLEL; w++) workers.push(pump());
+
+      // Then confirm the <img> elements on the page themselves are decoded
+      Promise.all(workers).then(function () {
+        if (failed) return;
+        domImgs.forEach(function (img) { watch(img.getAttribute('src'), img.decode()); });
+      });
+
+      document.getElementById('ld-retry').addEventListener('click', function () { location.reload(); });
+
+      // Parallax on mouse move or touch
+      var aim = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+      function point(e) {
+        if (calm) return;
+        aim.x = e.clientX / innerWidth * 2 - 1;
+        aim.y = e.clientY / innerHeight * 2 - 1;
+      }
+      loader.addEventListener('pointermove', point, { passive: true });
+      loader.addEventListener('pointerdown', point, { passive: true });
+
+      function clamp(v) { return Math.max(0, Math.min(1, v)); }
+      function smooth(a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      // Same stages as the scroll version, driven by p
+      function paint(p) {
+        var comp = smooth(.50, .60, p);
+        var partsFade = 1 - smooth(.52, .60, p);
+        layers.forEach(function (l, i) {
+          var t, move = '', op, depth = 4 + i * 2;
+          var par = 'translate(' + (cur.x * depth).toFixed(2) + 'px,' + (cur.y * depth).toFixed(2) + 'px) ';
+          if (i === 0) {
+            t = smooth(.10, .20, p); op = t * partsFade; move = 'scale(' + lerp(.82, 1, t) + ')';
+          } else if (i === 1) {
+            t = smooth(.18, .30, p); op = t * partsFade; move = 'translateY(' + lerp(18, 0, t) + 'px) scale(' + lerp(.92, 1, t) + ')';
+          } else if (i <= 6) {
+            var idx = i - 2, span = .24 / 5, start = .28 + idx * span * .72;
+            t = smooth(start, Math.min(.52, start + span * 1.45), p); op = t * partsFade;
+            move = 'translate(' + ((idx % 2 ? 1 : -1) * lerp(24, 0, t)) + 'px,' + lerp(32, 0, t) + 'px) scale(' + lerp(.94, 1, t) + ')';
+          } else if (i === 7) {
+            op = comp; move = 'scale(' + lerp(.97, 1, comp) + ')';
+            par = 'translate(' + (cur.x * 8).toFixed(2) + 'px,' + (cur.y * 8).toFixed(2) + 'px) ';
+          } else {
+            var lit = l.ready && p >= (i === 8 ? .66 : .78);
+            l.el.classList.toggle('is-active', lit);
+            return;
+          }
+          l.el.style.opacity = l.ready ? op.toFixed(3) : 0;
+          l.el.style.transform = par + move;
+        });
+        stage.querySelector('.ld-star-wrap').style.transform = 'translate(' + (cur.x * 18).toFixed(2) + 'px,' + (cur.y * 18).toFixed(2) + 'px)';
+        glow.style.opacity = lerp(.35, .95, comp).toFixed(3);
+        glow.style.transform = 'translate(' + (cur.x * -14).toFixed(2) + 'px,' + (cur.y * -14).toFixed(2) + 'px) scale(' + lerp(.85, 1.12, comp).toFixed(3) + ')';
+      }
+
+      var shown = 0, last = 0, completeAt = 0;
+
+      function open() {
+        loader.classList.add('done');
+        root.classList.remove('is-loading');
+        siblings.forEach(function (el) { el.inert = false; });
+        setTimeout(function () { loader.remove(); }, 500);
+        document.dispatchEvent(new Event('comps:ready'));
+      }
+
+      function frame(ms) {
+        var dt = last ? Math.min(100, ms - last) : 16;
+        last = ms;
+        var real = done / total;
+        // follow real progress; never ahead of it, and slow enough to be seen
+        shown = calm ? real : Math.min(real, shown + dt / 1100);
+        cur.x += (aim.x - cur.x) * .08;
+        cur.y += (aim.y - cur.y) * .08;
+        pctEl.textContent = Math.floor(shown * 100 + 1e-6) + '%';
+        paint(calm ? (real >= 1 ? 1 : lerp(.08, .80, shown)) : lerp(.08, .80, shown));
+        if (done === total && shown >= 1) {
+          if (!completeAt) completeAt = ms;
+          if (calm || ms - completeAt > 700) { open(); return; }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+
+</body>
+
+</html>
