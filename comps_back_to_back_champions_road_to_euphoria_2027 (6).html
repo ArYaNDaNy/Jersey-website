@@ -16,7 +16,7 @@
     // Apply the saved theme early so the loading screen matches it.
     try {
       if (localStorage.getItem('comps-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
-    } catch (e) {}
+    } catch (e) { }
   </script>
   <title>COMPS · Back-to-back champions · Road to Euphoria 2027</title>
   <meta name="description"
@@ -360,14 +360,12 @@
       content: "";
       position: absolute;
       inset: -35%;
-      background: linear-gradient(
-        118deg,
-        transparent 38%,
-        rgba(255, 244, 210, 0.08) 44%,
-        rgba(255, 248, 224, 0.72) 50%,
-        rgba(255, 232, 168, 0.16) 56%,
-        transparent 62%
-      );
+      background: linear-gradient(118deg,
+          transparent 38%,
+          rgba(255, 244, 210, 0.08) 44%,
+          rgba(255, 248, 224, 0.72) 50%,
+          rgba(255, 232, 168, 0.16) 56%,
+          transparent 62%);
       transform: translate3d(-120%, -10%, 0);
       animation: logo-sweep 5.5s cubic-bezier(0.35, 0, 0.2, 1) infinite;
       will-change: transform;
@@ -377,9 +375,11 @@
       0% {
         transform: translate3d(-120%, -10%, 0);
       }
+
       36.36% {
         transform: translate3d(120%, 10%, 0);
       }
+
       100% {
         transform: translate3d(120%, 10%, 0);
       }
@@ -1120,6 +1120,7 @@
     }
 
     @media (max-width: 860px) {
+
       .hero-grid,
       .viewer-grid,
       .shop-grid {
@@ -1213,10 +1214,15 @@
         transition: none;
       }
     }
-    /* ===== Landing layout: fluid container, nav and columns share one edge ===== */
-    :root { --edge: min(92%, 1600px); }
 
-    .theme-toggle { right: calc((100% - var(--edge)) / 2); }
+    /* ===== Landing layout: fluid container, nav and columns share one edge ===== */
+    :root {
+      --edge: min(92%, 1600px);
+    }
+
+    .theme-toggle {
+      right: calc((100% - var(--edge)) / 2);
+    }
 
     .hero .topnav {
       width: var(--edge);
@@ -1226,7 +1232,9 @@
       gap: clamp(16px, 2.4vw, 38px);
     }
 
-    .hero .topnav b { line-height: 1; }
+    .hero .topnav b {
+      line-height: 1;
+    }
 
     .hero .hero-grid {
       flex: 1;
@@ -1238,24 +1246,56 @@
       align-content: center;
     }
 
-    .hero-copy { container-type: inline-size; }
+    .hero-copy {
+      container-type: inline-size;
+    }
 
     .hero .hero-copy h1 {
-      font-size: clamp(56px, 19vw, 132px); /* fallback without cq units */
+      font-size: clamp(56px, 19vw, 132px);
+      /* fallback without cq units */
       font-size: clamp(44px, min(17.4cqi, 22svh), 230px);
       line-height: .86;
     }
 
-    .hero h1 span, .hero h1 em { display: block; font-style: normal; white-space: nowrap; }
-    .hero h1 span { -webkit-text-stroke-width: clamp(1.5px, .16vw, 2.6px); }
+    .hero h1 span,
+    .hero h1 em {
+      display: block;
+      font-style: normal;
+      white-space: nowrap;
+    }
 
-    .hero .hero-copy .lede { font-size: clamp(18px, 1.45vw, 26px); margin-top: clamp(16px, 2.6svh, 30px); }
-    .hero .cta { margin-top: clamp(20px, 3.4svh, 38px); }
-    .hero .btn { font-size: clamp(16px, 1.1vw, 19px); padding: .9em 1.7em; }
-    .hero .stats { margin-top: clamp(22px, 4svh, 46px); padding-top: clamp(16px, 2.6svh, 28px); gap: 12px clamp(24px, 3vw, 54px); }
-    .hero .stats b { font-size: clamp(34px, 2.8vw, 50px); }
+    .hero h1 span {
+      -webkit-text-stroke-width: clamp(1.5px, .16vw, 2.6px);
+    }
 
-    .hero .logo-stage { padding: 0; min-width: 0; }
+    .hero .hero-copy .lede {
+      font-size: clamp(18px, 1.45vw, 26px);
+      margin-top: clamp(16px, 2.6svh, 30px);
+    }
+
+    .hero .cta {
+      margin-top: clamp(20px, 3.4svh, 38px);
+    }
+
+    .hero .btn {
+      font-size: clamp(16px, 1.1vw, 19px);
+      padding: .9em 1.7em;
+    }
+
+    .hero .stats {
+      margin-top: clamp(22px, 4svh, 46px);
+      padding-top: clamp(16px, 2.6svh, 28px);
+      gap: 12px clamp(24px, 3vw, 54px);
+    }
+
+    .hero .stats b {
+      font-size: clamp(34px, 2.8vw, 50px);
+    }
+
+    .hero .logo-stage {
+      padding: 0;
+      min-width: 0;
+    }
 
     /* Square box: the crest fills 82% of it, the rest is room for the wave */
     .logo-metallic {
@@ -1271,12 +1311,29 @@
       height: 82%;
     }
 
-    .logo-metallic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .logo-metallic.wavy img, .logo-metallic.wavy .logo-sheen { display: none; }
+    .logo-metallic canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .logo-metallic.wavy img,
+    .logo-metallic.wavy .logo-sheen {
+      display: none;
+    }
+
+
 
     /* ===== Medal rows (2025 and 2026) ===== */
-    .yr-col { min-width: 0; }
-    .stop:nth-child(odd) .yr-col { order: 2; }
+    .yr-col {
+      min-width: 0;
+    }
+
+    .stop:nth-child(odd) .yr-col {
+      order: 2;
+    }
 
     .medals {
       list-style: none;
@@ -1289,36 +1346,102 @@
       text-align: center;
     }
 
-    .stop:nth-child(even) .medals { margin-left: auto; }
+    .stop:nth-child(even) .medals {
+      margin-left: auto;
+    }
 
-    .medals svg { display: block; width: 100%; max-width: 128px; height: auto; margin: 0 auto 6px; overflow: visible; }
-    .medals .leaves { fill: var(--gold); }
-    .medals .stem { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; }
-    .medals .count { display: block; font: 900 42px/1 var(--d); color: var(--gold2); }
-    .medals .metal-name { display: block; font: 700 12px var(--d); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); margin-top: 3px; }
+    .medals svg {
+      display: block;
+      width: 100%;
+      max-width: 128px;
+      height: auto;
+      margin: 0 auto 6px;
+      overflow: visible;
+    }
 
-    .medals .glint { opacity: 0; transform: translateX(-60px); }
-    .medals li:hover .glint { opacity: .4; transform: translateX(60px); transition: transform .9s ease, opacity .25s; }
+    .medals .leaves {
+      fill: var(--gold);
+    }
+
+    .medals .stem {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.4;
+      stroke-linecap: round;
+    }
+
+    .medals .count {
+      display: block;
+      font: 900 42px/1 var(--d);
+      color: var(--gold2);
+    }
+
+    .medals .metal-name {
+      display: block;
+      font: 700 12px var(--d);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--mute);
+      margin-top: 3px;
+    }
+
+    .medals .glint {
+      opacity: 0;
+      transform: translateX(-60px);
+    }
+
+    .medals li:hover .glint {
+      opacity: .4;
+      transform: translateX(60px);
+      transition: transform .9s ease, opacity .25s;
+    }
 
     @media (max-width: 860px) {
-      .hero .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-      .hero .topnav { gap: 16px; }
-      .logo-metallic { width: min(100%, 520px, 80svh); }
+      .hero .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .hero .topnav {
+        gap: 16px;
+      }
+
+      .logo-metallic {
+        width: min(100%, 520px, 80svh);
+      }
     }
 
     @media (max-width: 760px) {
-      .stop .yr-col, .stop:nth-child(odd) .yr-col { order: 0; }
-      .stop:nth-child(even) .medals { margin-left: 0; }
-      .medals { margin-top: 18px; }
+
+      .stop .yr-col,
+      .stop:nth-child(odd) .yr-col {
+        order: 0;
+      }
+
+      .stop:nth-child(even) .medals {
+        margin-left: 0;
+      }
+
+      .medals {
+        margin-top: 18px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .medals li:hover .glint { opacity: 0; transition: none; }
+      .medals li:hover .glint {
+        opacity: 0;
+        transition: none;
+      }
     }
 
     /* ===== Loading screen ===== */
-    html.is-loading { overflow: hidden; }
-    html.is-loading body > *:not(#loader) { visibility: hidden; }
+    html.is-loading {
+      overflow: hidden;
+    }
+
+    html.is-loading body>*:not(#loader) {
+      visibility: hidden;
+    }
 
     #loader {
       position: fixed;
@@ -1336,9 +1459,19 @@
       transition: opacity .45s ease;
     }
 
-    #loader.done { opacity: 0; pointer-events: none; }
+    #loader.done {
+      opacity: 0;
+      pointer-events: none;
+    }
 
-    .ld-inner { margin: auto 0; display: flex; flex-direction: column; align-items: center; width: 100%; text-align: center; }
+    .ld-inner {
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      text-align: center;
+    }
 
     .ld-stage {
       position: relative;
@@ -1366,30 +1499,97 @@
       opacity: 0;
     }
 
-    .ld-stage img.ld-star { transform-origin: 50% 20%; }
-    .ld-star-wrap { position: absolute; inset: 0; }
-    .ld-star.is-active { animation: ld-pop .68s cubic-bezier(.22, 1, .36, 1) forwards; }
-
-    @keyframes ld-pop {
-      0% { opacity: 0; transform: scale(.15) rotate(-18deg); }
-      55% { opacity: 1; transform: scale(1.22) rotate(4deg); filter: drop-shadow(0 0 28px rgba(230, 200, 120, .95)); }
-      78% { opacity: 1; transform: scale(.95) rotate(-1deg); }
-      100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 12px rgba(201, 162, 74, .48)); }
+    .ld-stage img.ld-star {
+      transform-origin: 50% 20%;
     }
 
-    .ld-text { margin: 26px 0 0; font: 700 15px var(--d); letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
-    .ld-pct { margin: 4px 0 0; font: 900 46px/1 var(--d); color: var(--gold2); font-variant-numeric: tabular-nums; }
-    .ld-error { margin-top: 18px; max-width: 460px; width: 100%; border: 1px solid var(--line); padding: 18px; background: var(--surface); }
-    .ld-error p { margin: 0 0 8px; }
-    .ld-error ul { margin: 0 0 14px; padding: 0; list-style: none; font: 14px/1.5 monospace; color: var(--gold2); overflow-wrap: anywhere; max-height: 30vh; overflow: auto; }
+    .ld-star-wrap {
+      position: absolute;
+      inset: 0;
+    }
+
+    .ld-star.is-active {
+      animation: ld-pop .68s cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+
+    @keyframes ld-pop {
+      0% {
+        opacity: 0;
+        transform: scale(.15) rotate(-18deg);
+      }
+
+      55% {
+        opacity: 1;
+        transform: scale(1.22) rotate(4deg);
+        filter: drop-shadow(0 0 28px rgba(230, 200, 120, .95));
+      }
+
+      78% {
+        opacity: 1;
+        transform: scale(.95) rotate(-1deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px rgba(201, 162, 74, .48));
+      }
+    }
+
+    .ld-text {
+      margin: 26px 0 0;
+      font: 700 15px var(--d);
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .ld-pct {
+      margin: 4px 0 0;
+      font: 900 46px/1 var(--d);
+      color: var(--gold2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ld-error {
+      margin-top: 18px;
+      max-width: 460px;
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 18px;
+      background: var(--surface);
+    }
+
+    .ld-error p {
+      margin: 0 0 8px;
+    }
+
+    .ld-error ul {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      font: 14px/1.5 monospace;
+      color: var(--gold2);
+      overflow-wrap: anywhere;
+      max-height: 30vh;
+      overflow: auto;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      #loader { transition: none; }
-      .ld-star.is-active { animation: none; opacity: 1 !important; }
+      #loader {
+        transition: none;
+      }
+
+      .ld-star.is-active {
+        animation: none;
+        opacity: 1 !important;
+      }
     }
 
     /* ===== Order and payment ===== */
-    html.order-open { overflow: hidden; }
+    html.order-open {
+      overflow: hidden;
+    }
 
     .od {
       width: min(94vw, 460px);
@@ -1404,23 +1604,109 @@
       color: var(--paper);
     }
 
-    .od::backdrop { background: rgba(0, 0, 0, .7); }
-    .od h3 { font-size: 30px; text-transform: uppercase; margin: 0 0 14px; }
-    .od p { margin: 0 0 14px; }
-    .od form { display: flex; flex-direction: column; gap: 16px; }
-    .od .muted { color: var(--mute); font-size: 16px; line-height: 1.5; }
-    .od .err { color: var(--paper); border-left: 3px solid #d9534f; padding-left: 12px; font-size: 16px; }
-    .od .err:empty { display: none; }
-    .od .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .od form .actions { margin-top: 0; }
-    .od a.shop-submit, .od a.view-btn { display: inline-block; text-decoration: none; text-align: center; }
-    .od button:disabled { opacity: .55; cursor: wait; }
-    .od-close { float: right; background: none; border: 0; color: var(--mute); font-size: 28px; line-height: 1; cursor: pointer; padding: 0 0 8px 12px; }
-    .od .spec-list { margin-bottom: 4px; }
-    .od-qr { display: block; width: min(100%, 260px); height: auto; margin: 0 auto 12px; border-radius: 6px; background: #fff; image-rendering: pixelated; }
-    .od-amount { font: 900 40px/1 var(--d); color: var(--gold2); text-align: center; }
-    .od-upi { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; overflow-wrap: anywhere; }
-    .od .order-done { margin-top: 14px; }
+    .od::backdrop {
+      background: rgba(0, 0, 0, .7);
+    }
+
+    .od h3 {
+      font-size: 30px;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+
+    .od p {
+      margin: 0 0 14px;
+    }
+
+    .od form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .od .muted {
+      color: var(--mute);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .od .err {
+      color: var(--paper);
+      border-left: 3px solid #d9534f;
+      padding-left: 12px;
+      font-size: 16px;
+    }
+
+    .od .err:empty {
+      display: none;
+    }
+
+    .od .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .od form .actions {
+      margin-top: 0;
+    }
+
+    .od a.shop-submit,
+    .od a.view-btn {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .od button:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
+    .od-close {
+      float: right;
+      background: none;
+      border: 0;
+      color: var(--mute);
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 0 8px 12px;
+    }
+
+    .od .spec-list {
+      margin-bottom: 4px;
+    }
+
+    .od-qr {
+      display: block;
+      width: min(100%, 260px);
+      height: auto;
+      margin: 0 auto 12px;
+      border-radius: 6px;
+      background: #fff;
+      image-rendering: pixelated;
+    }
+
+    .od-amount {
+      font: 900 40px/1 var(--d);
+      color: var(--gold2);
+      text-align: center;
+    }
+
+    .od-upi {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .od .order-done {
+      margin-top: 14px;
+    }
 
     .order-pill {
       position: fixed;
@@ -1432,7 +1718,11 @@
     }
 
     /* the UPI app button is for phones; computers use the QR */
-    @media (hover: hover) and (pointer: fine) { .od #od-upi-link { display: none; } }
+    @media (hover: hover) and (pointer: fine) {
+      .od #od-upi-link {
+        display: none;
+      }
+    }
   </style>
 </head>
 
@@ -1465,7 +1755,21 @@
       </div>
     </div>
   </div>
-  <noscript><style>#loader { display: none } html.is-loading { overflow: auto } html.is-loading body > * { visibility: visible !important }</style></noscript>
+  <noscript>
+    <style>
+      #loader {
+        display: none
+      }
+
+      html.is-loading {
+        overflow: auto
+      }
+
+      html.is-loading body>* {
+        visibility: visible !important
+      }
+    </style>
+  </noscript>
   <div id="prog"></div>
   <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme">Light</button>
 
@@ -1481,7 +1785,8 @@
       <div class="hero-copy">
         <p class="kicker">DBIT · Computer Engineering · Euphoria</p>
         <h1><em>Back-to-back</em><span>Champions</span></h1>
-        <p class="lede">Two Euphoria titles in a row. Follow the road from 2025 to 2026, then meet the kit we carry into 2027.</p>
+        <p class="lede">Two Euphoria titles in a row. Follow the road from 2025 to 2026, then meet the kit we carry into
+          2027.</p>
         <div class="cta">
           <a class="btn solid" href="#shop">Get the jersey</a>
           <a class="btn" href="#journey">Our journey</a>
@@ -1504,8 +1809,12 @@
 
     <div class="ticker" aria-hidden="true">
       <div>
-        <span>Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · </span>
-        <span>Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · </span>
+        <span>Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria
+          2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 ·
+        </span>
+        <span>Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria
+          2025 · Euphoria 2026 · Road to 2027 · Back-to-back champions · Euphoria 2025 · Euphoria 2026 · Road to 2027 ·
+        </span>
       </div>
     </div>
   </header>
@@ -1529,11 +1838,16 @@
             <div class="chips"><b>Sports</b><b>Arts and culture</b><b>Overall champions</b></div>
           </div>
           <div class="wins">
-            <div class="ph big" tabindex="0" data-cap="Trophy moment"><span><b>Trophy moment</b>Photo to be added</span></div>
-            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
-            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
-            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
-            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph big" tabindex="0" data-cap="Trophy moment"><span><b>Trophy moment</b>Photo to be added</span>
+            </div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be
+                added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be
+                added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be
+                added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be
+                added</span></div>
           </div>
         </article>
 
@@ -1550,11 +1864,16 @@
             <div class="chips"><b>Sports</b><b>Arts and culture</b><b>Back-to-back champions</b></div>
           </div>
           <div class="wins">
-            <div class="ph big" tabindex="0" data-cap="Trophy moment"><span><b>Trophy moment</b>Photo to be added</span></div>
-            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
-            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
-            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
-            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be added</span></div>
+            <div class="ph big" tabindex="0" data-cap="Trophy moment"><span><b>Trophy moment</b>Photo to be added</span>
+            </div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be
+                added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be
+                added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be
+                added</span></div>
+            <div class="ph" tabindex="0" data-cap="Sport or event · Position"><span><b>Sport or event</b>Photo to be
+                added</span></div>
           </div>
         </article>
 
@@ -1579,7 +1898,8 @@
 
     <!-- Full-bleed reveal video section -->
     <section class="cine" id="cine" aria-label="The 2027 jersey reveal">
-      <video id="film" src="assets/reveal.mp4" muted loop playsinline preload="auto" aria-label="2027 COMPS jersey reveal film"></video>
+      <video id="film" src="assets/reveal.mp4" muted loop playsinline preload="auto"
+        aria-label="2027 COMPS jersey reveal film"></video>
     </section>
 
     <!-- Interactive 360° jersey section -->
@@ -1605,7 +1925,8 @@
         <div class="viewer-copy fade">
           <p class="kicker">View jersey · 2027 edition</p>
           <h2>The 2027 kit</h2>
-          <p>White damask jersey with gold raglan piping, black and gold ribbed V-neck collar and cuffs, and the embroidered DBIT COMPS shield.</p>
+          <p>White damask jersey with gold raglan piping, black and gold ribbed V-neck collar and cuffs, and the
+            embroidered DBIT COMPS shield.</p>
           <ul class="spec-list">
             <li><span>Base</span><strong>White floral damask</strong></li>
             <li><span>Trim</span><strong>Black &amp; gold V-neck collar and cuffs</strong></li>
@@ -1615,7 +1936,9 @@
             <li><span>Price</span><strong>₹599</strong></li>
           </ul>
           <div class="viewer-note" id="viewer-note" hidden>
-            Place your frames in <code>assets/frames/</code> (<code>frame_001.jpg</code>–<code>frame_006.jpg</code> and <code>frame_020.jpg</code>–<code>frame_036.jpg</code>) to enable the 360° spin. Showing real studio photos until then.
+            Place your frames in <code>assets/frames/</code> (<code>frame_001.jpg</code>–<code>frame_006.jpg</code> and
+            <code>frame_020.jpg</code>–<code>frame_036.jpg</code>) to enable the 360° spin. Showing real studio photos
+            until then.
           </div>
         </div>
       </div>
@@ -1627,12 +1950,18 @@
         <h2 class="fade">The kit, up close</h2>
         <p class="sub fade">Front, back, crest and the details that make it ours.</p>
         <div class="gal fade" id="gal">
-          <figure class="g1" tabindex="0" data-cap="Front"><img src="assets/angled_hd.png" alt="COMPS 2027 jersey angled front studio shot" loading="lazy"></figure>
-          <figure class="g2" tabindex="0" data-cap="Back"><img src="assets/back_hd.png" alt="COMPS 2027 jersey back studio shot" loading="lazy"></figure>
-          <figure class="g3" tabindex="0" data-cap="The crest"><img src="assets/crest_hd.png" alt="Embroidered DBIT COMPS shield crest with two stars" loading="lazy"></figure>
-          <figure class="g4" tabindex="0" data-cap="The collar"><img src="assets/collar_hd.png" alt="Black and gold ribbed V-neck collar and gold piping" loading="lazy"></figure>
-          <figure class="g5" tabindex="0" data-cap="Back print detail"><img src="assets/back_closeup_hd.png" alt="Gold crown and gold-outlined embroidered name and number" loading="lazy"></figure>
-          <figure class="g6" tabindex="0" data-cap="Front flat"><img src="assets/jersey-front.png" alt="COMPS 2027 jersey front view" loading="lazy"></figure>
+          <figure class="g1" tabindex="0" data-cap="Front"><img src="assets/angled_hd.png"
+              alt="COMPS 2027 jersey angled front studio shot" loading="lazy"></figure>
+          <figure class="g2" tabindex="0" data-cap="Back"><img src="assets/back_hd.png"
+              alt="COMPS 2027 jersey back studio shot" loading="lazy"></figure>
+          <figure class="g3" tabindex="0" data-cap="The crest"><img src="assets/crest_hd.png"
+              alt="Embroidered DBIT COMPS shield crest with two stars" loading="lazy"></figure>
+          <figure class="g4" tabindex="0" data-cap="The collar"><img src="assets/collar_hd.png"
+              alt="Black and gold ribbed V-neck collar and gold piping" loading="lazy"></figure>
+          <figure class="g5" tabindex="0" data-cap="Back print detail"><img src="assets/back_closeup_hd.png"
+              alt="Gold crown and gold-outlined embroidered name and number" loading="lazy"></figure>
+          <figure class="g6" tabindex="0" data-cap="Front flat"><img src="assets/jersey-front.png"
+              alt="COMPS 2027 jersey front view" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -1647,30 +1976,33 @@
               <defs>
                 <!-- Subtle displacement + luminance shading so print follows the real jersey folds -->
                 <filter id="fabric-print" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-                  <feImage id="fabric-map" href="assets/jersey-back.png" x="0" y="0" width="855" height="1184" preserveAspectRatio="none" result="garment"/>
-                  <feColorMatrix in="garment" type="matrix"
-                    values="0.333 0.333 0.333 0 0
+                  <feImage id="fabric-map" href="assets/jersey-back.png" x="0" y="0" width="855" height="1184"
+                    preserveAspectRatio="none" result="garment" />
+                  <feColorMatrix in="garment" type="matrix" values="0.333 0.333 0.333 0 0
                             0.333 0.333 0.333 0 0
                             0.333 0.333 0.333 0 0
-                            0     0     0     1 0" result="luma"/>
-                  <feGaussianBlur in="luma" stdDeviation="2.5" result="smoothLuma"/>
-                  <feDisplacementMap in="SourceGraphic" in2="smoothLuma" scale="6" xChannelSelector="R" yChannelSelector="G" result="warped"/>
+                            0     0     0     1 0" result="luma" />
+                  <feGaussianBlur in="luma" stdDeviation="2.5" result="smoothLuma" />
+                  <feDisplacementMap in="SourceGraphic" in2="smoothLuma" scale="6" xChannelSelector="R"
+                    yChannelSelector="G" result="warped" />
                   <feComponentTransfer in="luma" result="shade">
-                    <feFuncR type="linear" slope="0.55" intercept="0.48"/>
-                    <feFuncG type="linear" slope="0.55" intercept="0.48"/>
-                    <feFuncB type="linear" slope="0.55" intercept="0.48"/>
+                    <feFuncR type="linear" slope="0.55" intercept="0.48" />
+                    <feFuncG type="linear" slope="0.55" intercept="0.48" />
+                    <feFuncB type="linear" slope="0.55" intercept="0.48" />
                   </feComponentTransfer>
-                  <feBlend in="warped" in2="shade" mode="multiply"/>
+                  <feBlend in="warped" in2="shade" mode="multiply" />
                 </filter>
               </defs>
 
               <g id="g-back" class="kit-print-group">
-                <text id="t-name" class="kit-text kit-ghost" x="419" y="321" font-size="99" stroke-width="6.5">YOUR NAME</text>
+                <text id="t-name" class="kit-text kit-ghost" x="419" y="321" font-size="99" stroke-width="6.5">YOUR
+                  NAME</text>
                 <text id="t-num" class="kit-text kit-ghost" x="422" y="720" font-size="422" stroke-width="21">00</text>
               </g>
 
               <g id="g-front" class="kit-print-group" style="display:none">
-                <text id="t-fnum" class="kit-text kit-ghost" x="819" y="1145" font-size="275" stroke-width="11">00</text>
+                <text id="t-fnum" class="kit-text kit-ghost" x="819" y="1145" font-size="275"
+                  stroke-width="11">00</text>
               </g>
             </svg>
           </div>
@@ -1778,7 +2110,7 @@
       new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            film.play().catch(function () {});
+            film.play().catch(function () { });
           } else {
             film.pause();
           }
@@ -1947,7 +2279,7 @@
 
       var NS = 'http://www.w3.org/2000/svg';
       var METAL = {
-        gold:   { label: 'Gold',   rank: 1, c: ['#fff3c4', '#d8ad49', '#8a661c'], ink: '#5c4310' },
+        gold: { label: 'Gold', rank: 1, c: ['#fff3c4', '#d8ad49', '#8a661c'], ink: '#5c4310' },
         silver: { label: 'Silver', rank: 2, c: ['#ffffff', '#c3c7cc', '#6f757d'], ink: '#454a51' },
         bronze: { label: 'Bronze', rank: 3, c: ['#f7cfa6', '#b97a45', '#6e4020'], ink: '#4e2b12' }
       };
@@ -2286,7 +2618,8 @@
         </label>
         <label class="shop-label">
           <span>Phone number (10 digits)</span>
-          <input id="od-phone" class="shop-input" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" required>
+          <input id="od-phone" class="shop-input" type="tel" inputmode="numeric" autocomplete="tel-national"
+            maxlength="16" required>
         </label>
         <p class="err" id="od-details-err" role="alert"></p>
         <button type="submit" class="shop-submit">Review order</button>
@@ -2306,8 +2639,10 @@
       <h3>Pay with UPI</h3>
       <p class="od-amount" id="od-amount"></p>
       <canvas class="od-qr" id="od-qr" role="img" aria-label="UPI payment QR code"></canvas>
-      <p class="od-upi"><strong id="od-upi-id"></strong><button type="button" class="view-btn" id="od-copy">Copy</button></p>
-      <p class="muted">Scan with any UPI app. On this phone, use the button below, or copy the UPI ID and pay the exact amount. After paying, come back here with the 12-digit UTR.</p>
+      <p class="od-upi"><strong id="od-upi-id"></strong><button type="button" class="view-btn"
+          id="od-copy">Copy</button></p>
+      <p class="muted">Scan with any UPI app. On this phone, use the button below, or copy the UPI ID and pay the exact
+        amount. After paying, come back here with the 12-digit UTR.</p>
       <div class="actions">
         <a class="shop-submit" id="od-upi-link">Pay with UPI app</a>
         <button type="button" class="shop-submit" id="od-paid">I have paid</button>
@@ -2317,7 +2652,8 @@
 
     <section data-step="utr">
       <h3>Enter your UTR</h3>
-      <p class="muted">The 12-digit UPI transaction ID (also called UTR or UPI Ref No.) is in your UPI app under this payment's details.</p>
+      <p class="muted">The 12-digit UPI transaction ID (also called UTR or UPI Ref No.) is in your UPI app under this
+        payment's details.</p>
       <form id="od-utr-form">
         <label class="shop-label">
           <span>Transaction ID (UTR)</span>
@@ -2356,7 +2692,7 @@
       var memory = {};
 
       function read(key) {
-        try { var v = localStorage.getItem(key); if (v) return JSON.parse(v); } catch (e) {}
+        try { var v = localStorage.getItem(key); if (v) return JSON.parse(v); } catch (e) { }
         return memory[key] || null;
       }
       function write(key, value) {
@@ -2364,7 +2700,7 @@
         try {
           if (value === null) localStorage.removeItem(key);
           else localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) {}
+        } catch (e) { }
       }
 
       var draft = read(DRAFT_KEY);
@@ -2454,7 +2790,7 @@
         var ul = $('od-summary');
         ul.textContent = '';
         [['Full name', draft.fullName], ['Phone', draft.phone], ['Back name', j.name], ['Number', j.number],
-         ['Size', j.size], ['Quantity', j.qty], ['Total', '₹' + PRICE * j.qty]].forEach(function (row) {
+        ['Size', j.size], ['Quantity', j.qty], ['Total', '₹' + PRICE * j.qty]].forEach(function (row) {
           var li = document.createElement('li');
           var a = document.createElement('span'), b = document.createElement('strong');
           a.textContent = row[0];
@@ -2738,7 +3074,7 @@
       function drawQr(canvas, text) {
         var bytes = new TextEncoder().encode(text);
         // per version 1..13: [data codewords, EC codewords per block, blocks]
-        var T = [[16,10,1],[28,16,1],[44,26,1],[64,18,2],[86,24,2],[108,16,4],[124,18,4],[154,22,4],[182,22,5],[216,26,5],[254,30,5],[290,22,8],[334,22,9]];
+        var T = [[16, 10, 1], [28, 16, 1], [44, 26, 1], [64, 18, 2], [86, 24, 2], [108, 16, 4], [124, 18, 4], [154, 22, 4], [182, 22, 5], [216, 26, 5], [254, 30, 5], [290, 22, 8], [334, 22, 9]];
         var ver = 0;
         while (ver < T.length && bytes.length + (ver < 9 ? 2 : 3) > T[ver][0]) ver++;
         var ctx = canvas.getContext('2d');
@@ -2798,7 +3134,7 @@
             if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, d !== 2 && d !== 4);
           }
         });
-        var A = [[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62]][ver];
+        var A = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58], [6, 34, 62]][ver];
         A.forEach(function (cy, a) {
           A.forEach(function (cx, b) {
             var end = A.length - 1;
