@@ -328,7 +328,12 @@
     }
 
     [data-theme="light"] .logo-metallic {
-      filter: drop-shadow(0 22px 42px rgba(23, 19, 13, .18));
+      filter: contrast(1.22) saturate(1.18) brightness(0.84) drop-shadow(0 2px 6px rgba(23, 19, 13, .35)) drop-shadow(0 22px 42px rgba(23, 19, 13, .22));
+      filter: drop-shadow(0 2px 6px rgba(23, 19, 13, .28)) drop-shadow(0 20px 38px rgba(23, 19, 13, .18));
+    }
+
+    [data-theme="light"] .logo-sheen::before {
+      opacity: .2;
     }
 
     .logo-metallic img {
@@ -437,7 +442,7 @@
       position: relative;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 80px;
+      gap: 48px 112px;
       margin: 0 0 18vh;
     }
 
@@ -880,18 +885,19 @@
     .shop-preview {
       position: relative;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       margin: 0 auto;
+      padding: 18px;
       border: 1px solid var(--line);
       border-radius: 6px;
       overflow: hidden;
-      background: #f8f6f2;
+      /* background: #f8f6f2; */
       aspect-ratio: 855 / 1184;
       box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
     }
 
     [data-theme="light"] .shop-preview {
-      background: #fff;
+      /* background: #fff; */
       box-shadow: 0 18px 42px rgba(23, 19, 13, .12);
     }
 
@@ -904,19 +910,28 @@
 
     .shop-preview svg {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: 18px;
+      width: calc(100% - 36px);
+      height: calc(100% - 36px);
       pointer-events: none;
     }
 
+    @font-face {
+      font-family: "Jersey M54";
+      src: url("jersey_m54/Jersey M54.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     .kit-text {
-      font-family: "Roboto Slab", Georgia, serif;
+      font-family: "Jersey M54", "Roboto Slab", Georgia, serif;
       font-weight: 900;
+      font-weight: 400;
       fill: #141414;
       stroke: #c8a464;
       paint-order: stroke fill;
-      stroke-linejoin: round;
+      stroke-linejoin: miter;
       text-anchor: middle;
       transition: opacity .2s ease;
     }
@@ -1324,15 +1339,28 @@
       display: none;
     }
 
-
-
     /* ===== Medal rows (2025 and 2026) ===== */
     .yr-col {
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
     }
 
     .stop:nth-child(odd) .yr-col {
       order: 2;
+      align-items: flex-start;
+    }
+
+    .yr-col .yr {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .stop:nth-child(odd) .yr-col .yr {
+      order: 0;
+      text-align: center;
     }
 
     .medals {
@@ -1342,12 +1370,13 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
+      width: 100%;
       max-width: 420px;
       text-align: center;
     }
 
     .stop:nth-child(even) .medals {
-      margin-left: auto;
+      margin-left: 0;
     }
 
     .medals svg {
@@ -1416,6 +1445,7 @@
       .stop .yr-col,
       .stop:nth-child(odd) .yr-col {
         order: 0;
+        align-items: flex-start;
       }
 
       .stop:nth-child(even) .medals {
@@ -1958,10 +1988,11 @@
               alt="Embroidered DBIT COMPS shield crest with two stars" loading="lazy"></figure>
           <figure class="g4" tabindex="0" data-cap="The collar"><img src="assets/collar_hd.png"
               alt="Black and gold ribbed V-neck collar and gold piping" loading="lazy"></figure>
+          <figure class="g6" tabindex="0" data-cap="The sleeve"><img src="assets/sleeve.png"
+              alt="COMPS 2027 jersey sleeve" loading="lazy"></figure>
           <figure class="g5" tabindex="0" data-cap="Back print detail"><img src="assets/back_closeup_hd.png"
               alt="Gold crown and gold-outlined embroidered name and number" loading="lazy"></figure>
-          <figure class="g6" tabindex="0" data-cap="Front flat"><img src="assets/jersey-front.png"
-              alt="COMPS 2027 jersey front view" loading="lazy"></figure>
+
         </div>
       </div>
     </section>
@@ -2019,11 +2050,11 @@
           <form id="order-form" class="shop-form">
             <label class="shop-label">
               <span>Name on back (max 12)</span>
-              <input id="input-name" maxlength="12" required class="shop-input upper" placeholder="SHARMA">
+              <input id="input-name" maxlength="12" required class="shop-input upper" placeholder="JOAQUIN">
             </label>
             <label class="shop-label">
               <span>Number (0–99)</span>
-              <input id="input-number" inputmode="numeric" required class="shop-input" placeholder="10">
+              <input id="input-number" inputmode="numeric" required class="shop-input" placeholder="9">
             </label>
             <div>
               <span class="shop-label"><span>Size</span></span>
@@ -2043,7 +2074,7 @@
               <button id="qty-inc" type="button" class="qty-btn">+</button>
             </div>
             <div class="shop-total-row">
-              <span id="total-price" class="total-price">₹599</span>
+              <span id="total-price" class="total-price">₹300</span>
               <button type="submit" class="shop-submit">Buy now</button>
             </div>
           </form>
@@ -2195,7 +2226,6 @@
       function setView(v) {
         state.view = v;
         var d = SIZE[v];
-        previewBox.style.aspectRatio = d[0] + ' / ' + d[1];
         previewImg.src = IMG[v];
         previewImg.alt = 'Jersey ' + v + ' preview';
         previewImg.width = d[0];
@@ -2232,7 +2262,7 @@
       setView('back');
       renderKit();
       if (document.fonts) {
-        document.fonts.load('900 100px "Roboto Slab"').then(renderKit);
+        document.fonts.load('100px "Jersey M54"').then(renderKit);
       }
 
       var sizeBtns = document.querySelectorAll('.size-btn');
@@ -2398,7 +2428,8 @@
         camera.position.z = 7;
         const tex = new THREE.CanvasTexture(src);
         tex.anisotropy = 8;
-        const uniforms = { t: { value: 0 }, m: { value: tex }, sway: { value: window.LOGO.SWAY } };
+        // const uniforms = { t: { value: 0 }, m: { value: tex }, sway: { value: window.LOGO.SWAY } };
+        const uniforms = { t: { value: 0 }, m: { value: tex }, sway: { value: window.LOGO.SWAY }, light: { value: 0 } };
         scene.add(new THREE.Mesh(new THREE.PlaneGeometry(4, 4, 96, 96), new THREE.ShaderMaterial({
           transparent: true,
           uniforms,
@@ -2413,34 +2444,36 @@
       tilt=cos(ph)*u*sway;
       gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
     }`,
-          fragmentShader: `uniform sampler2D m;uniform float t;varying vec2 v;varying float tilt;
-    // height of the metal: soft edge of the shape plus its inner artwork
-    float h(vec2 p){vec4 c=texture2D(m,p);return c.a*(.65+.35*dot(c.rgb,vec3(.299,.587,.114)));}
+          fragmentShader: `uniform sampler2D m; uniform float t; uniform float light; varying vec2 v; varying float tilt;
+          // height of the metal: soft edge of the shape plus its inner artwork
+          float h(vec2 p) {vec4 c = texture2D(m, p); return c.a * (.65 + .35 * dot(c.rgb, vec3(.299, .587, .114))); }
     void main(){
-      vec4 px=texture2D(m,v);
-      if(px.a<.05)discard;
-      vec2 gr=vec2(0.);
-      for(int i=0;i<12;i++){
-        float a=float(i)*.5236;
-        vec2 d=vec2(cos(a),sin(a));
-        gr+=d*(h(v+d*.006)+h(v+d*.014));
-      }
-      vec3 n=normalize(vec3(-gr*.42+vec2(tilt*.18,0.),1.));
+          vec4 px=texture2D(m, v);
+          if(px.a < .05)discard;
+      vec2 gr = vec2(0.);
+        for (int i = 0; i < 12; i++) {
+        float a = float(i) * .5236;
+        vec2 d = vec2(cos(a), sin(a));
+          gr += d * (h(v + d * .006) + h(v + d * .014));
+        }
+      vec3 n = normalize(vec3(-gr * .42 + vec2(tilt * .18, 0.), 1.));
       // reflection of a studio with light and dark strips
-      float r=(v.y-.5)*1.5+(v.x-.5)*.7+n.y*.9-n.x*.55+tilt*.12;
-      vec3 c=vec3(.30,.19,.04);
-      c=mix(c,vec3(.80,.58,.19),smoothstep(-.55,-.15,r));
-      c=mix(c,vec3(1.,.87,.50),smoothstep(-.12,.02,r));
-      c=mix(c,vec3(.42,.27,.06),smoothstep(.06,.13,r));
-      c=mix(c,vec3(.93,.72,.30),smoothstep(.22,.5,r));
-      c=mix(c,vec3(1.,.95,.74),smoothstep(.52,.72,r));
-      vec3 H=normalize(vec3(-.45,.6,.9));
-      c+=vec3(1.,.96,.82)*pow(max(dot(n,H),0.),48.)*.8;
-      float s=v.x+v.y*.35-(fract(t/6.)*2.6-.6);   // slow glint every 6 s
-      c+=vec3(1.,.93,.70)*exp(-s*s*90.)*.45;
-      c*=mix(.78,1.12,dot(px.rgb,vec3(.299,.587,.114)));
-      gl_FragColor=vec4(c,px.a);
-    }`
+      float r = (v.y - .5) * 1.5 + (v.x - .5) * .7 + n.y * .9 - n.x * .55 + tilt * .12;
+      vec3 c = vec3(.30, .19, .04);
+        c = mix(c, vec3(.80, .58, .19), smoothstep(-.55, -.15, r));
+        c = mix(c, vec3(1., .87, .50), smoothstep(-.12, .02, r));
+        c = mix(c, vec3(.42, .27, .06), smoothstep(.06, .13, r));
+        c = mix(c, vec3(.93, .72, .30), smoothstep(.22, .5, r));
+        c = mix(c, vec3(1., .95, .74), smoothstep(.52, .72, r));
+      float specScale = mix(1., .12, light);
+      vec3 H = normalize(vec3(-.45, .6, .9));
+        c += vec3(1., .96, .82) * pow(max(dot(n, H), 0.), 48.) * .8 * specScale;
+      float s = v.x + v.y * .35 - (fract(t / 6.) * 2.6 - .6);   // slow glint every 6 s
+        c += vec3(1., .93, .70) * exp(-s * s * 90.) * .45 * specScale;
+        c *= mix(.78, 1.12, dot(px.rgb, vec3(.299, .587, .114)));
+        c = mix(c, c * vec3(.58, .45, .26), light);
+        gl_FragColor = vec4(c, px.a);
+      }`
         })));
 
         const fit = () => {
@@ -2460,6 +2493,7 @@
         renderer.setAnimationLoop(ms => {
           if (!seen) return;
           uniforms.t.value = calm ? 0 : ms / 1000 * window.LOGO.SPEED;
+          uniforms.light.value = document.documentElement.getAttribute('data-theme') === 'light' ? 1 : 0;
           renderer.render(scene, camera);
           box.classList.add('wavy', 'metal');
         });
