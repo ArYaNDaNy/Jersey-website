@@ -1855,6 +1855,106 @@
       .shots-row { grid-template-columns: 1fr 1fr; gap: 10px; }
     }
 
+    /* ===== Logo: cheap static shadow instead of filtering a moving canvas ===== */
+    .logo-metallic, [data-theme="light"] .logo-metallic { filter: none; }
+    .logo-metallic::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 3%; height: 7%; z-index: -1;
+      border-radius: 50%; background: radial-gradient(closest-side, rgba(201, 162, 74, .35), transparent); }
+    [data-theme="light"] .logo-metallic::after { background: radial-gradient(closest-side, rgba(23, 19, 13, .3), transparent); }
+    [data-theme="light"] .logo-sheen { mix-blend-mode: multiply; }
+    [data-theme="light"] .logo-sheen::before { background: linear-gradient(118deg, transparent 38%, rgba(60, 38, 0, .4) 50%, transparent 62%); }
+    #prog { will-change: width; }
+
+    /* ===== Photos show a soft placeholder while loading ===== */
+    .ph:has(img), .shot, .gal figure { background-color: color-mix(in oklab, var(--gold) 12%, var(--surface)); }
+
+    /* ===== Touch and phones ===== */
+    button, a, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    .dial { touch-action: none; }
+    @media (hover: none) {
+      .btn:hover, .shot:hover { transform: none; }
+      .gal figure:hover img { transform: none; }
+      .ph:has(img)::after { opacity: 1; transform: none; font-size: 14px; padding: 24px 8px 7px; }
+      .theme-toggle { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--ink); }
+      .view-btn, .size-btn, .qty-btn, .theme-toggle { min-height: 44px; min-width: 44px; }
+    }
+    @media (max-width: 600px) {
+      .hero .topnav { flex-wrap: wrap; row-gap: 4px; padding-right: 0; }
+      .hero .topnav b { flex: 0 0 100%; padding: 8px 0; }
+      .hero .topnav a, .hero .topnav a:nth-of-type(n+3) { display: inline-block; padding: 10px 0; }
+      .wrap { padding: 0 16px; }
+      .dial { width: min(68vw, 250px); }
+      .shop-submit[type="submit"] { padding: 14px 22px; }
+    }
+    @media (max-width: 860px) and (orientation: portrait) {
+      .cine { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+    }
+
+
+    /* ===== Loader: brighter crest, faint crest "shadow" behind it, shine sweep ===== */
+    .ld-stage { width: min(78vw, 420px, 52vh); isolation: isolate; }
+    .ld-stage img { filter: brightness(1.14) saturate(1.12); }
+    .ld-glow { opacity: .6; z-index: -2; }
+    .ld-stage img.ld-ghost, .ld-stage img.ld-halo { z-index: -1; opacity: 0; transition: opacity .5s ease; }
+    .ld-stage img.ld-ghost.on { opacity: .24; }
+    .ld-stage img.ld-halo { transform: scale(1.07); filter: blur(22px) brightness(1.25); }
+    .ld-stage img.ld-halo.on { opacity: .42; }
+    .ld-shine { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0;
+      -webkit-mask: var(--crest) center / contain no-repeat; mask: var(--crest) center / contain no-repeat; }
+    .ld-shine.on { opacity: 1; }
+    .ld-shine::before { content: ""; position: absolute; inset: -35%;
+      background: linear-gradient(115deg, transparent 42%, rgba(255, 250, 225, .85) 50%, transparent 58%);
+      transform: translateX(-100%); animation: ld-shine 1.8s ease-in-out infinite; }
+    @keyframes ld-shine { 0% { transform: translateX(-100%); } 70%, 100% { transform: translateX(100%); } }
+    [data-theme="light"] .ld-stage img { filter: brightness(.86) saturate(1.3) drop-shadow(0 2px 3px rgba(60, 38, 0, .45)); }
+    [data-theme="light"] .ld-stage img.ld-ghost.on { opacity: .2; }
+    [data-theme="light"] .ld-stage img.ld-halo { filter: blur(20px) brightness(.5); }
+    [data-theme="light"] .ld-stage img.ld-halo.on { opacity: .22; }
+    @media (prefers-reduced-motion: reduce) { .ld-shine { display: none; } }
+
+    /* ===== Size guide ===== */
+    .size-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .size-head > span { font: 700 14px var(--d); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+    .size-guide-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; cursor: pointer;
+      background: transparent; color: var(--gold2); border: 1px solid var(--gold); border-radius: 99px;
+      font: 700 14px var(--d); letter-spacing: .08em; text-transform: uppercase; }
+    .size-guide-btn:hover { background: color-mix(in oklab, var(--gold) 16%, transparent); }
+    .size-hint { margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: var(--mute); }
+    .form-err { margin: 0; border-left: 3px solid #d9534f; padding-left: 12px; font-size: 16px; }
+    .form-err:empty { display: none; }
+    .od.sg { width: min(94vw, 760px); }
+    .sg h3 { margin: 0 48px 0 0; }
+    .sg .sg-sub { margin: 4px 0 16px; color: var(--mute); font-size: 16px; }
+    .sg table { width: 100%; border-collapse: collapse; text-align: center; font-size: 16px; line-height: 1.3;
+      font-variant-numeric: tabular-nums; border: 1px solid var(--line); }
+    .sg th, .sg td { border: 1px solid var(--line); padding: 8px 6px; }
+    .sg thead th { background: var(--surface); color: var(--gold2); font: 700 13px var(--d); letter-spacing: .08em; text-transform: uppercase; }
+    .sg thead small { display: block; color: var(--mute); font-size: 11px; letter-spacing: .04em; }
+    .sg td span { display: inline-block; white-space: nowrap; }
+    .sg tbody th { padding: 0; width: 18%; }
+    .sg tbody th button, .sg tbody th b { display: block; width: 100%; min-height: 44px; border: 0; background: none;
+      font: 900 18px/44px var(--d); color: var(--paper); padding: 0; }
+    .sg tbody th button { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold); }
+    .sg tbody th small { display: block; font: 400 11px/1.2 var(--b); color: var(--mute); padding: 0 2px 4px; }
+    .sg tr.is-picked { background: color-mix(in oklab, var(--gold) 24%, transparent); }
+    .sg-how { display: grid; grid-template-columns: 210px 1fr; gap: 20px; align-items: center; margin-top: 20px; }
+    .sg-how svg { width: 100%; height: auto; max-width: 260px; margin: 0 auto; fill: none; stroke: var(--paper); stroke-width: 2; }
+    .sg-how svg .m { stroke: var(--gold2); }
+    .sg-how svg text { fill: var(--gold2); stroke: none; font: 700 11px var(--d); letter-spacing: .04em; text-anchor: middle; }
+    .sg-how h4 { margin: 0 0 8px; font: 900 22px var(--d); text-transform: uppercase; }
+    .sg-how ul { margin: 0; padding-left: 18px; font-size: 16px; line-height: 1.5; }
+    .sg-how li { margin-bottom: 6px; }
+    @media (max-width: 520px) {
+      .size-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+      .size-btn { width: auto; }
+    }
+    @media (max-width: 560px) {
+      .od.sg { padding: 20px 14px calc(20px + env(safe-area-inset-bottom, 0px)); }
+      .sg table { font-size: 14px; }
+      .sg th, .sg td { padding: 6px 3px; }
+      .sg thead th { font-size: 11px; letter-spacing: .03em; }
+      .sg-how { grid-template-columns: 1fr; }
+    }
+
   </style>
 </head>
 
@@ -1877,6 +1977,7 @@
           <img class="ld-star" data-layer="star-1" alt="">
           <img class="ld-star" data-layer="star-2" alt="">
         </div>
+        <div class="ld-shine" id="ld-shine"></div>
       </div>
       <p class="ld-text">Loading the champions...</p>
       <p class="ld-pct" id="ld-pct">0%</p>
@@ -2030,7 +2131,7 @@
 
     <!-- Full-bleed reveal video section -->
     <section class="cine" id="cine" aria-label="The 2027 jersey reveal">
-      <video id="film" src="assets/reveal.mp4" muted loop playsinline preload="auto"
+      <video id="film" src="assets/reveal.mp4" muted loop playsinline preload="metadata"
         aria-label="2027 COMPS jersey reveal film"></video>
     </section>
 
@@ -2041,7 +2142,7 @@
         <div class="viewer-grid">
         <div class="viewer-col">
         <div class="viewer-stage" id="viewer-stage">
-          <img id="turn-img" class="turn-img" alt="COMPS 2027 jersey 360-degree view" draggable="false" hidden>
+          <canvas id="turn-img" class="turn-img" role="img" aria-label="COMPS 2027 jersey 360-degree view" hidden></canvas>
           <div class="viewer-fallback" id="viewer-fallback" hidden>
             <img id="fallback-img" src="assets/angled_hd.png" alt="COMPS 2027 jersey studio view">
             <div class="viewer-angles" role="tablist" aria-label="Studio angles">
@@ -2143,7 +2244,8 @@
               <input id="input-number" inputmode="numeric" required class="shop-input" placeholder="9">
             </label>
             <div>
-              <span class="shop-label"><span>Size</span></span>
+              <div class="size-head"><span>Size</span>
+                <button type="button" class="size-guide-btn" id="size-open" aria-haspopup="dialog">📏 Size guide</button></div>
               <div id="size-buttons" class="size-row">
                 <button type="button" data-size="XS" class="size-btn">XS</button>
                 <button type="button" data-size="S" class="size-btn">S</button>
@@ -2152,6 +2254,7 @@
                 <button type="button" data-size="XL" class="size-btn">XL</button>
                 <button type="button" data-size="XXL" class="size-btn">XXL</button>
               </div>
+              <p class="size-hint" id="size-hint" aria-live="polite"></p>
             </div>
             <div class="qty-row">
               <span class="qty-label">Qty</span>
@@ -2163,6 +2266,7 @@
               <span id="total-price" class="total-price">₹300</span>
               <button type="submit" class="shop-submit">Buy now</button>
             </div>
+            <p class="form-err" id="form-err" role="alert"></p>
           </form>
         </div>
       </div>
@@ -2175,6 +2279,48 @@
       Department of Computer Engineering · Don Bosco Institute of Technology, Kurla
     </div>
   </footer>
+
+  <dialog id="size-dialog" class="od sg" aria-labelledby="sg-title">
+    <button type="button" class="od-close" id="size-close" aria-label="Close size guide">×</button>
+    <h3 id="sg-title">Standard size chart</h3>
+    <p class="sg-sub">Men’s / Unisex Regular Fit · tap a size to choose it</p>
+    <table>
+      <thead><tr><th scope="col">Size</th><th scope="col">Chest width<small>(Pit-to-pit)</small></th>
+        <th scope="col">Full chest</th><th scope="col">Length<small>(Shoulder to hem)</small></th></tr></thead>
+      <tbody>
+          <tr data-row="S"><th scope="row"><button type="button" data-pick="S" aria-label="Choose size S">S</button></th>
+            <td><span>19 in</span> <span>/ 48 cm</span></td><td>38 in</td><td><span>26 in</span> <span>/ 66 cm</span></td></tr>
+          <tr data-row="M"><th scope="row"><button type="button" data-pick="M" aria-label="Choose size M">M</button></th>
+            <td><span>20 in</span> <span>/ 51 cm</span></td><td>40 in</td><td><span>27 in</span> <span>/ 69 cm</span></td></tr>
+          <tr data-row="L"><th scope="row"><button type="button" data-pick="L" aria-label="Choose size L">L</button></th>
+            <td><span>21 in</span> <span>/ 53 cm</span></td><td>42 in</td><td><span>28 in</span> <span>/ 71 cm</span></td></tr>
+          <tr data-row="XL"><th scope="row"><button type="button" data-pick="XL" aria-label="Choose size XL">XL</button></th>
+            <td><span>22 in</span> <span>/ 56 cm</span></td><td>44 in</td><td><span>29 in</span> <span>/ 74 cm</span></td></tr>
+          <tr data-row="XXL"><th scope="row"><button type="button" data-pick="XXL" aria-label="Choose size XXL">XXL</button></th>
+            <td><span>23 in</span> <span>/ 58 cm</span></td><td>46 in</td><td><span>30 in</span> <span>/ 76 cm</span></td></tr>
+          <tr data-row="XXXL"><th scope="row"><b>XXXL</b><small>not on order form</small></th>
+            <td><span>24 in</span> <span>/ 61 cm</span></td><td>48 in</td><td><span>31 in</span> <span>/ 79 cm</span></td></tr>
+      </tbody>
+    </table>
+    <div class="sg-how">
+      <svg viewBox="0 0 260 240" role="img" aria-label="Chest width is measured armpit to armpit, length from shoulder to hem">
+        <path d="M95 14 L50 32 L6 72 L34 108 L54 98 L54 226 L206 226 L206 98 L226 108 L254 72 L210 32 L165 14 C158 48 102 48 95 14 Z" />
+        <path class="m" d="M58 104 H202 M68 96 L58 104 L68 112 M192 96 L202 104 L192 112" />
+        <path class="m" d="M178 22 V220 M170 32 L178 22 L186 32 M170 210 L178 220 L186 210" />
+        <text x="116" y="92">CHEST WIDTH</text><text x="116" y="128">(ARMPIT TO ARMPIT)</text>
+        <text transform="translate(198 168) rotate(-90)">LENGTH</text>
+      </svg>
+      <div>
+        <h4>How to measure</h4>
+        <ul>
+          <li><b>Chest width:</b> Measure flat across the chest, 1 inch below the armpit from side to side.</li>
+          <li><b>Length:</b> Measure from the highest point of the shoulder straight down to the hem.</li>
+          <li><b>Note:</b> All measurements are in inches. Standard tolerance of +/- 0.5 inches may apply.</li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
 
   <script>
     (function () {
@@ -2189,7 +2335,12 @@
         var p = (innerHeight * 0.6 - r.top) / r.height;
         rail.style.height = Math.max(0, Math.min(1, p)) * 100 + '%';
       }
-      addEventListener('scroll', onScroll, { passive: true });
+      var ticking = false;
+      addEventListener('scroll', function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () { ticking = false; onScroll(); });
+      }, { passive: true });
       onScroll();
 
       var fadeObserver = new IntersectionObserver(function (entries) {
@@ -2224,6 +2375,9 @@
       var cine = document.getElementById('cine');
       film.muted = true;
       film.playsInline = true;
+      new IntersectionObserver(function (entries, obs) {
+        if (entries[0].isIntersecting) { film.preload = 'auto'; obs.disconnect(); }
+      }, { rootMargin: '900px 0px' }).observe(cine);
       new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -2245,12 +2399,13 @@
           themeBtn.textContent = 'Light';
         }
       }
-      var savedTheme = localStorage.getItem('comps-theme');
+      var savedTheme = null;
+      try { savedTheme = localStorage.getItem('comps-theme'); } catch (e) { } // blocked storage must not stop the shop
       if (savedTheme === 'light') applyTheme('light');
       themeBtn.addEventListener('click', function () {
         var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         applyTheme(next);
-        localStorage.setItem('comps-theme', next);
+        try { localStorage.setItem('comps-theme', next); } catch (e) { }
       });
 
       // Fallback studio angle switcher
@@ -2352,13 +2507,45 @@
       }
 
       var sizeBtns = document.querySelectorAll('.size-btn');
-      sizeBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.size = btn.dataset.size;
-          sizeBtns.forEach(function (b) {
-            b.classList.toggle('active', b.dataset.size === state.size);
-          });
+      var sizeDialog = document.getElementById('size-dialog');
+      var sizeHint = document.getElementById('size-hint');
+      function setSize(size) {
+        state.size = size;
+        sizeBtns.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.size === size);
+          b.setAttribute('aria-pressed', String(b.dataset.size === size));
         });
+        var picked = null;
+        sizeDialog.querySelectorAll('[data-row]').forEach(function (r) {
+          var on = r.dataset.row === size;
+          r.classList.toggle('is-picked', on);
+          if (on) picked = r;
+        });
+        sizeHint.textContent = picked
+          ? size + ': chest width ' + picked.cells[1].textContent.trim() + ', length ' + picked.cells[3].textContent.trim()
+          : size + ' is not on the size chart.';
+      }
+      sizeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () { setSize(btn.dataset.size); });
+      });
+      setSize(state.size);
+
+      function closeSize() {
+        if (sizeDialog.close) sizeDialog.close(); else sizeDialog.removeAttribute('open');
+        document.documentElement.classList.remove('order-open');
+      }
+      document.getElementById('size-open').addEventListener('click', function () {
+        if (sizeDialog.showModal) sizeDialog.showModal(); else sizeDialog.setAttribute('open', '');
+        document.documentElement.classList.add('order-open');
+        sizeDialog.scrollTop = 0;
+      });
+      document.getElementById('size-close').addEventListener('click', closeSize);
+      sizeDialog.addEventListener('close', function () { document.documentElement.classList.remove('order-open'); });
+      sizeDialog.addEventListener('click', function (e) {
+        var pickBtn = e.target.closest('[data-pick]');
+        if (pickBtn) { setSize(pickBtn.dataset.pick); closeSize(); return; }
+        var r = sizeDialog.getBoundingClientRect(); // a tap on the dark backdrop closes it
+        if (e.target === sizeDialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) closeSize();
       });
 
       var qtyVal = document.getElementById('qty-val');
@@ -2378,7 +2565,10 @@
       var orderForm = document.getElementById('order-form');
       orderForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (state.name.trim() && state.number) {
+        var err = document.getElementById('form-err');
+        err.textContent = !/[a-zA-Z]/.test(state.name) ? 'Enter the name for the back of the jersey.'
+          : !state.number ? 'Enter a number from 0 to 99.' : '';
+        if (!err.textContent) {
           window.COMPS_BUY({ name: state.name.trim().toUpperCase(), number: state.number, size: state.size, qty: state.qty });
         }
       });
@@ -2476,13 +2666,14 @@
           }
           // polished gold bands, then a slow glint
           g.globalCompositeOperation = 'source-atop';
+          var day = document.documentElement.getAttribute('data-theme') === 'light';
           var m = g.createLinearGradient(x0, y0, x0 + w * .55, y0 + h);
           [[0, '#fff0bd'], [.18, '#c99a35'], [.34, '#6b4a0e'], [.5, '#f4d578'], [.56, '#fff8de'], [.7, '#b98b2a'], [.85, '#5f400b'], [1, '#e3bd5c']]
-            .forEach(function (p) { m.addColorStop(p[0], p[1]); });
+            .forEach(function (p, n) { m.addColorStop(p[0], day ? (n % 2 ? '#a97f24' : '#b8902f') : p[1]); });
           g.globalAlpha = .8; g.fillStyle = m; g.fillRect(0, 0, S, S); g.globalAlpha = 1;
           var gx = ((t / 6) % 1) * S * 2.4 - S * .7;
           var sh = g.createLinearGradient(gx, 0, gx + S * .28, S * .12);
-          sh.addColorStop(0, 'rgba(255,250,230,0)'); sh.addColorStop(.5, 'rgba(255,250,230,.75)'); sh.addColorStop(1, 'rgba(255,250,230,0)');
+          sh.addColorStop(0, 'rgba(255,250,230,0)'); sh.addColorStop(.5, day ? 'rgba(60,38,0,.45)' : 'rgba(255,250,230,.75)'); sh.addColorStop(1, 'rgba(255,250,230,0)');
           g.fillStyle = sh; g.fillRect(0, 0, S, S);
           if (!calm) requestAnimationFrame(draw);
         }
@@ -2508,7 +2699,7 @@
         g.getImageData(0, 0, 1, 1); // throws on file://, so the 2D version stays
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
         camera.position.z = 7;
@@ -2516,7 +2707,7 @@
         tex.anisotropy = 8;
         // const uniforms = { t: { value: 0 }, m: { value: tex }, sway: { value: window.LOGO.SWAY } };
         const uniforms = { t: { value: 0 }, m: { value: tex }, sway: { value: window.LOGO.SWAY }, light: { value: 0 } };
-        scene.add(new THREE.Mesh(new THREE.PlaneGeometry(4, 4, 96, 96), new THREE.ShaderMaterial({
+        scene.add(new THREE.Mesh(new THREE.PlaneGeometry(4, 4, 48, 48), new THREE.ShaderMaterial({
           transparent: true,
           uniforms,
           vertexShader: `uniform float t;uniform float sway;varying vec2 v;varying float tilt;
@@ -2557,7 +2748,12 @@
       float s = v.x + v.y * .35 - (fract(t / 6.) * 2.6 - .6);   // slow glint every 6 s
         c += vec3(1., .93, .70) * exp(-s * s * 90.) * .45 * specScale;
         c *= mix(.78, 1.12, dot(px.rgb, vec3(.299, .587, .114)));
-        c = mix(c, c * vec3(.58, .45, .26), light);
+        // light theme: even gold, with a soft shadow gliding across instead of a glint
+        vec3 day = mix(vec3(.50, .34, .07), vec3(.80, .60, .19), smoothstep(-.8, .8, r));
+        day *= .82 + .26 * max(dot(n, H), 0.);
+        day *= mix(.86, 1.08, dot(px.rgb, vec3(.299, .587, .114)));
+        day *= 1. - .42 * exp(-s * s * 28.);
+        c = mix(c, day, light);
         gl_FragColor = vec4(c, px.a);
       }`
         })));
@@ -2632,6 +2828,21 @@
       var inView = true;
       var spinTimer = null;
       var resumeTimer = null;
+      var frames = [];          // decoded images, one per step
+      var ready = false;        // true once every frame is loaded
+      var ctx = turnImg.getContext('2d');
+
+      // A canvas keeps the old picture until the new one is drawn, so it never flashes empty
+      function draw() {
+        var im = frames[index];
+        if (!im || !im.naturalWidth) return;
+        if (turnImg.width !== im.naturalWidth || turnImg.height !== im.naturalHeight) {
+          turnImg.width = im.naturalWidth;
+          turnImg.height = im.naturalHeight;
+        }
+        ctx.clearRect(0, 0, turnImg.width, turnImg.height);
+        ctx.drawImage(im, 0, 0);
+      }
 
       function showFallback() {
         turnImg.hidden = true;
@@ -2642,7 +2853,7 @@
 
       function showStep(n) {
         index = ((n % urls.length) + urls.length) % urls.length;
-        turnImg.src = urls[index];
+        draw();
         setDial(index);
       }
 
@@ -2660,7 +2871,7 @@
       }
 
       function startSpin() {
-        if (reducedMotion || spinTimer || dragging || !inView) return;
+        if (!ready || reducedMotion || spinTimer || dragging || !inView) return;
         clearTimeout(resumeTimer);
         if (stage.classList.contains('show-photo')) return;
         spinTimer = setInterval(function () {
@@ -2710,23 +2921,34 @@
           resumeTimer = setTimeout(startSpin, 2500);
         });
 
-        // Preload each unique frame once
-        var loaded = 0;
-        var total = uniqueUrls.length;
-        statusEl.textContent = '360° loading 1/' + total;
-        uniqueUrls.forEach(function (src) {
-          var im = new Image();
-          im.onload = im.onerror = function () {
+        // Load and decode every frame first (6 at a time), then start the spin
+        var loaded = 0, next = 0;
+        var total = urls.length;
+        statusEl.textContent = '360° loading 0/' + total;
+        function one() {
+          if (next >= total) return;
+          var n = next++, im = new Image();
+          function done(ok) {
+            if (ok) { frames[n] = im; if (n === index) draw(); }
             loaded++;
             if (loaded >= total) {
+              ready = true;
               statusEl.textContent = '360° jersey ready';
+              draw();
               startSpin();
             } else {
               statusEl.textContent = '360° loading ' + loaded + '/' + total;
             }
+            one();
+          }
+          im.onload = function () {
+            if (im.decode) im.decode().then(function () { done(true); }, function () { done(true); });
+            else done(true);
           };
-          im.src = src;
-        });
+          im.onerror = function () { done(false); };
+          im.src = urls[n];
+        }
+        for (var w = 0; w < 6; w++) one();
 
         turnImg.addEventListener('pointerdown', function (e) {
           dragging = true;
@@ -3173,7 +3395,7 @@
         if (draft && (draft.step === 'pay' || draft.step === 'utr')) text = 'Finish your order';
         else if (orders.length) {
           var s = orders[0].status;
-          text = s === 'confirmed' ? 'Order confirmed ✓' : s === 'pending' ? 'Order: verifying…' : 'Order needs attention';
+          text = s === 'confirmed' ? 'Order confirmed ✓' : s === 'pending' ? 'Check order status' : 'Order needs attention';
         }
         pill.textContent = text;
         pill.classList.toggle('hidden', !text);
@@ -3407,12 +3629,12 @@
 
       /* ---------- Coming back later ---------- */
       refreshPill();
+      // Never opens a popup by itself: the button at the bottom shows what is waiting
       document.addEventListener('comps:ready', function () {
         if (!configured()) return;
         reconcile().catch(function () { return false; }).then(function () {
-          if (draft && (draft.step === 'pay' || draft.step === 'utr')) goto(draft.step);
-          else if (orders.some(function (o) { return o.status === 'pending'; })) showStatus();
-          else poll(true);
+          refreshPill();
+          poll(true);
         });
       });
     })();
@@ -3437,20 +3659,48 @@
       var siblings = Array.prototype.filter.call(document.body.children, function (el) { return el !== loader; });
       siblings.forEach(function (el) { el.inert = true; });
 
-      var layers = Array.prototype.map.call(stage.querySelectorAll('img'), function (el) {
+      var layers = Array.prototype.map.call(stage.querySelectorAll('img[data-layer]'), function (el) {
         return { el: el, url: 'assets/logo/' + el.dataset.layer + '.png', ready: false };
       });
 
+      // Removes black backgrounds and black shadows from the loader art: the darker a pixel, the more see-through
+      function cutout(im) {
+        try {
+          var k = Math.min(1, 900 / (im.naturalWidth || 900));
+          var c = document.createElement('canvas');
+          c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+          var g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(im, 0, 0, c.width, c.height);
+          var d = g.getImageData(0, 0, c.width, c.height), a = d.data;
+          for (var i = 0; i < a.length; i += 4) {
+            var t = (Math.max(a[i], a[i + 1], a[i + 2]) - 28) / 72;
+            if (t < 1) a[i + 3] = t <= 0 ? 0 : a[i + 3] * t;
+          }
+          g.putImageData(d, 0, 0);
+          return c.toDataURL();
+        } catch (e) { return im.src; } // opened as a local file: keep the original art
+      }
+
+      // Faint crest behind the pieces, so the full shape shows from the first moment
+      var crest = new Image();
+      crest.onload = function () {
+        var url = cutout(crest);
+        ['ld-halo', 'ld-ghost'].forEach(function (cls) {
+          var el = new Image();
+          el.className = cls; el.alt = ''; el.src = url;
+          stage.appendChild(el);
+          requestAnimationFrame(function () { el.classList.add('on'); });
+        });
+        stage.style.setProperty('--crest', 'url("' + url + '")');
+      };
+      crest.src = 'assets/logo.png';
+
       // Every image the site uses
-      var domImgs = Array.prototype.slice.call(document.querySelectorAll('img[src]'));
-      domImgs.forEach(function (img) { img.loading = 'eager'; });
+      var domImgs = Array.prototype.slice.call(document.querySelectorAll('.logo-stage img'));
 
       var wanted = layers.map(function (l) { return l.url; })   // logo first, so it can assemble
         .concat(['assets/logo.png'])                            // also the CSS mask and canvas/WebGL logo
-        .concat(domImgs.map(function (i) { return i.getAttribute('src'); }))
-        .concat(Array.prototype.map.call(document.querySelectorAll('.angle-btn[data-src]'), function (b) { return b.dataset.src; }))
-        .concat(Array.prototype.map.call(document.querySelectorAll('feImage'), function (f) { return f.getAttribute('href'); }))
-        .concat(window.COMPS_FRAME_URLS || []);                 // 360° frames, from the viewer's own list
+        .concat(domImgs.map(function (i) { return i.getAttribute('src'); }));
       var urls = wanted.filter(function (u, i) { return u && wanted.indexOf(u) === i; });
 
       var total = urls.length + domImgs.length;
@@ -3487,7 +3737,7 @@
       function loadUrl(url) {
         return new Promise(function (resolve, reject) {
           var im = new Image();
-          im.onload = function () { im.decode().then(function () { window.COMPS_KEEP.push(im); resolve(); }, reject); };
+          im.onload = function () { im.decode().then(function () { window.COMPS_KEEP.push(im); resolve(im); }, reject); };
           im.onerror = reject;
           im.src = url;
         });
@@ -3500,8 +3750,11 @@
         return new Promise(function (resolve) {
           function release() { if (!released) { released = true; resolve(); } }
           setTimeout(release, STALL_MS); // a stuck request must not block the queue
-          watch(url, loadUrl(url).then(function () {
-            layers.forEach(function (l) { if (l.url === url) { l.el.src = url; l.ready = true; } });
+          watch(url, loadUrl(url).then(function (im) {
+            var match = layers.filter(function (l) { return l.url === url; });
+            if (!match.length) return;
+            var src = cutout(im);
+            match.forEach(function (l) { l.el.src = src; l.ready = true; });
           })).then(release);
         }).then(pump);
       }
@@ -3558,7 +3811,8 @@
           l.el.style.transform = par + move;
         });
         stage.querySelector('.ld-star-wrap').style.transform = 'translate(' + (cur.x * 18).toFixed(2) + 'px,' + (cur.y * 18).toFixed(2) + 'px)';
-        glow.style.opacity = lerp(.35, .95, comp).toFixed(3);
+        document.getElementById('ld-shine').classList.toggle('on', comp > .6);
+        glow.style.opacity = lerp(.6, 1, comp).toFixed(3);
         glow.style.transform = 'translate(' + (cur.x * -14).toFixed(2) + 'px,' + (cur.y * -14).toFixed(2) + 'px) scale(' + lerp(.85, 1.12, comp).toFixed(3) + ')';
       }
 
@@ -3569,6 +3823,18 @@
         root.classList.remove('is-loading');
         siblings.forEach(function (el) { el.inert = false; });
         setTimeout(function () { loader.remove(); }, 500);
+        // everything else loads right after the page opens; a failed photo gets one retry
+        Array.prototype.forEach.call(document.querySelectorAll('img[src]'), function (img) {
+          function retry() {
+            if (img.dataset.retried) return;
+            img.dataset.retried = '1';
+            setTimeout(function () { img.src = img.getAttribute('src'); }, 1500);
+          }
+          img.addEventListener('error', retry);
+          img.decoding = 'async';
+          img.loading = 'eager';
+          if (img.complete && !img.naturalWidth) retry();
+        });
         document.dispatchEvent(new Event('comps:ready'));
       }
 
