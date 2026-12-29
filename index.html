@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <!-- ╔════════════════════════════════════════════════════════════╗
-       ║  FILLED IN BY build.js FROM .env OR VERCEL SETTINGS        ║
+       ║  EDIT THESE FIVE VALUES BEFORE GOING LIVE                  ║
        ╚════════════════════════════════════════════════════════════╝ -->
   <script>
     const SUPABASE_URL = 'YOUR_SUPABASE_URL';
     const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
     const UPI_ID = 'YOUR_UPI_ID';
     const PAYEE_NAME = 'YOUR_PAYEE_NAME';
-    const WHATSAPP_NUMBER = 'YOUR_WHATSAPP_NUMBER';
+    const WHATSAPP_NUMBER = 'YOUR_WHATSAPP_NUMBER';    // with country code, digits only: 919876543210
 
     // Apply the saved theme early so the loading screen matches it.
     try {
@@ -904,6 +904,13 @@
       align-items: start;
     }
 
+    /* Desktop: details on the left, jersey on the right */
+    @media (min-width: 861px) {
+      .shop-grid>div:first-child {
+        order: 2;
+      }
+    }
+
     .shop-preview {
       position: relative;
       width: 100%;
@@ -1707,9 +1714,6 @@
       margin-bottom: 4px;
     }
 
-    .od .spec-list strong { min-width: 0; overflow-wrap: anywhere; }
-    .od .order-done p { overflow-wrap: anywhere; }
-
     .od-qr {
       display: block;
       width: min(100%, 260px);
@@ -1754,231 +1758,889 @@
         display: none;
       }
     }
+
     /* ===== Angle tuner: radio dial under the 360 viewer ===== */
-    .viewer-col { min-width: 0; }
-    .tuner { margin-top: 14px; padding: 10px 18px 8px; border: 1px solid var(--line); border-radius: 6px;
-      background: radial-gradient(ellipse at 50% 120%, rgba(201, 162, 74, .18), transparent 70%), var(--surface); }
-    .tuner[hidden] { display: none; }
-    .tuner-head { display: flex; justify-content: space-between; align-items: baseline;
-      font: 700 12px var(--d); letter-spacing: .2em; text-transform: uppercase; color: var(--mute); }
-    .tuner-head output { font: 900 24px var(--d); letter-spacing: .04em; color: var(--gold2); font-variant-numeric: tabular-nums; }
-    .tuner-dial { position: relative; height: 46px; margin: 4px 11px 0; }
-    .tuner-dial::before { content: ""; position: absolute; inset: 8px -1px 8px 0;
+    .viewer-col {
+      min-width: 0;
+    }
+
+    .tuner {
+      margin-top: 14px;
+      padding: 10px 18px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: radial-gradient(ellipse at 50% 120%, rgba(201, 162, 74, .18), transparent 70%), var(--surface);
+    }
+
+    .tuner[hidden] {
+      display: none;
+    }
+
+    .tuner-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font: 700 12px var(--d);
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .tuner-head output {
+      font: 900 24px var(--d);
+      letter-spacing: .04em;
+      color: var(--gold2);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tuner-dial {
+      position: relative;
+      height: 46px;
+      margin: 4px 11px 0;
+    }
+
+    .tuner-dial::before {
+      content: "";
+      position: absolute;
+      inset: 8px -1px 8px 0;
       background:
         linear-gradient(90deg, var(--gold2) 1px, transparent 1px) 0 50% / calc((100% - 1px) / 4) 100% repeat-x,
         linear-gradient(90deg, var(--gold2) 1px, transparent 1px) 100% 50% / 1px 100% no-repeat,
-        linear-gradient(90deg, var(--mute) 1px, transparent 1px) 0 50% / calc((100% - 1px) / 24) 46% repeat-x; }
-    .tuner-dial i { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; pointer-events: none;
-      background: var(--gold2); box-shadow: 0 0 12px 2px rgba(230, 200, 120, .65); }
-    .tuner-dial i::after { content: ""; position: absolute; left: -6px; bottom: -2px; width: 14px; height: 14px;
-      border-radius: 50%; background: var(--ink); border: 2px solid var(--gold2); box-sizing: border-box; }
-    .tuner-dial input { position: absolute; top: 0; left: -11px; width: calc(100% + 22px); height: 100%; margin: 0;
-      opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
-    .tuner-dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 46px; }
-    .tuner-dial input::-moz-range-thumb { width: 22px; height: 46px; border: 0; }
-    .tuner-dial:has(input:focus-visible) { outline: 2px solid var(--gold2); outline-offset: 4px; }
-    .tuner-marks { display: flex; margin-top: 4px; justify-content: space-between; font: 700 11px var(--d);
-      letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+        linear-gradient(90deg, var(--mute) 1px, transparent 1px) 0 50% / calc((100% - 1px) / 24) 46% repeat-x;
+    }
+
+    .tuner-dial i {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      margin-left: -1px;
+      pointer-events: none;
+      background: var(--gold2);
+      box-shadow: 0 0 12px 2px rgba(230, 200, 120, .65);
+    }
+
+    .tuner-dial i::after {
+      content: "";
+      position: absolute;
+      left: -6px;
+      bottom: -2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--gold2);
+      box-sizing: border-box;
+    }
+
+    .tuner-dial input {
+      position: absolute;
+      top: 0;
+      left: -11px;
+      width: calc(100% + 22px);
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .tuner-dial input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 46px;
+    }
+
+    .tuner-dial input::-moz-range-thumb {
+      width: 22px;
+      height: 46px;
+      border: 0;
+    }
+
+    .tuner-dial:has(input:focus-visible) {
+      outline: 2px solid var(--gold2);
+      outline-offset: 4px;
+    }
+
+    .tuner-marks {
+      display: flex;
+      margin-top: 4px;
+      justify-content: space-between;
+      font: 700 11px var(--d);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
 
     /* ===== Event photos ===== */
-    .ph:has(img) { padding: 0; border-style: solid; }
-    .ph img { position: absolute; inset: 0; }
+    .ph:has(img) {
+      padding: 0;
+      border-style: solid;
+    }
+
+    .ph img {
+      position: absolute;
+      inset: 0;
+    }
 
     /* ===== Kit: viewer and close-ups in one section ===== */
-    .kit-more { margin-top: 72px; }
-    .kit-more h3 { font-size: clamp(32px, 4vw, 48px); }
-    .kit-more p { margin: 8px 0 18px; color: var(--mute); }
+    .kit-more {
+      margin-top: 72px;
+    }
+
+    .kit-more h3 {
+      font-size: clamp(32px, 4vw, 48px);
+    }
+
+    .kit-more p {
+      margin: 8px 0 18px;
+      color: var(--mute);
+    }
 
     /* ===== Payment polish ===== */
-    .od-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; list-style: none; padding: 0;
-      margin: 0 44px 22px 0; font: 700 11px var(--d); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-    .od-steps.hidden { display: none; }
-    .od-steps li { border-top: 3px solid var(--line); padding-top: 6px; }
-    .od-steps li.done, .od-steps li[aria-current] { border-color: var(--gold2); color: var(--gold2); }
-    .od-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; }
-    .od button.shop-submit, .od a.shop-submit, .od button.view-btn, .od a.view-btn { min-height: 48px; border-radius: 6px; }
-    .od .actions { flex-direction: column; }
-    .od .actions > * { width: 100%; }
-    .od .actions > .hidden { display: none; }
-    .od a.shop-submit, .od a.view-btn { display: flex; align-items: center; justify-content: center; }
-    .od .shop-input { border-radius: 6px; font-family: var(--b); font-weight: 500; font-size: 20px; }
-    .od #od-utr { letter-spacing: .12em; font-variant-numeric: tabular-nums; }
-    .od .od-count { margin: -10px 0 0; font-size: 14px; }
-    .od-upi { justify-content: space-between; border: 1px dashed var(--line); border-radius: 6px; padding: 8px 8px 8px 14px; }
-    .od-upi button.view-btn { min-height: 40px; }
-    .od #od-summary li:last-child strong { font: 900 28px var(--d); color: var(--gold2); }
-    .od .order-done { border-left: 4px solid var(--gold2); border-radius: 6px; }
-    .od .order-done.is-confirmed { border-left-color: #3fa66a; }
-    .od .order-done.is-rejected, .od .order-done.is-missing { border-left-color: #d9534f; }
-    .od .order-done .shop-submit { margin-top: 14px; }
-    .od-desk { display: none; }
-    @media (hover: hover) and (pointer: fine) {
-      .od-touch { display: none; }
-      .od-desk { display: inline; }
+    .od-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+      margin: 0 44px 22px 0;
+      font: 700 11px var(--d);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mute);
     }
-    @media not all and (hover: hover) and (pointer: fine) { .od .od-qr { width: 190px; } }
+
+    .od-steps.hidden {
+      display: none;
+    }
+
+    .od-steps li {
+      border-top: 3px solid var(--line);
+      padding-top: 6px;
+    }
+
+    .od-steps li.done,
+    .od-steps li[aria-current] {
+      border-color: var(--gold2);
+      color: var(--gold2);
+    }
+
+    .od-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+    }
+
+    .od button.shop-submit,
+    .od a.shop-submit,
+    .od button.view-btn,
+    .od a.view-btn {
+      min-height: 48px;
+      border-radius: 6px;
+    }
+
+    .od .actions {
+      flex-direction: column;
+    }
+
+    .od .actions>* {
+      width: 100%;
+    }
+
+    .od .actions>.hidden {
+      display: none;
+    }
+
+    .od a.shop-submit,
+    .od a.view-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .od .shop-input {
+      border-radius: 6px;
+      font-family: var(--b);
+      font-weight: 500;
+      font-size: 20px;
+    }
+
+    .od #od-utr {
+      letter-spacing: .12em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .od .od-count {
+      margin: -10px 0 0;
+      font-size: 14px;
+    }
+
+    .od-upi {
+      justify-content: space-between;
+      border: 1px dashed var(--line);
+      border-radius: 6px;
+      padding: 8px 8px 8px 14px;
+    }
+
+    .od-upi button.view-btn {
+      min-height: 40px;
+    }
+
+    .od #od-summary li:last-child strong {
+      font: 900 28px var(--d);
+      color: var(--gold2);
+    }
+
+    .od .order-done {
+      border-left: 4px solid var(--gold2);
+      border-radius: 6px;
+    }
+
+    .od .order-done.is-confirmed {
+      border-left-color: #3fa66a;
+    }
+
+    .od .order-done.is-rejected,
+    .od .order-done.is-missing {
+      border-left-color: #d9534f;
+    }
+
+    .od .order-done .shop-submit {
+      margin-top: 14px;
+    }
+
+    .od-desk {
+      display: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .od-touch {
+        display: none;
+      }
+
+      .od-desk {
+        display: inline;
+      }
+    }
+
+    @media not all and (hover: hover) and (pointer: fine) {
+      .od .od-qr {
+        width: 190px;
+      }
+    }
+
     /* phones: the UPI app button is the main action; "I've paid" comes second */
     @media not all and (hover: hover) and (pointer: fine) {
-      .od #od-paid { background: transparent; color: var(--paper); border-color: var(--gold2); }
+      .od #od-paid {
+        background: transparent;
+        color: var(--paper);
+        border-color: var(--gold2);
+      }
     }
+
     @media (max-width: 520px) {
-      .od { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: 16px 16px 0 0;
-        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+      .od {
+        width: 100%;
+        max-width: 100%;
+        margin: auto 0 0;
+        border-radius: 16px 16px 0 0;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      }
     }
 
     /* ===== The 2027 Kit: bento grid matching studio layout ===== */
-    .kit-title { font-size: clamp(46px, 8vw, 92px); text-align: center; text-transform: uppercase; margin-bottom: 36px; }
-    .viewer-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
-    .viewer-col { display: flex; flex-direction: column; }
-    .viewer-stage { max-height: none; flex: 1 1 auto; }
-    .kit-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--surface); }
-    .kit-photo[hidden], .viewer-stage.show-photo .viewer-hud { display: none; }
-    .shots-side { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; min-height: 0; }
-    .shots-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .shot { position: relative; padding: 0; width: 100%; height: 100%; overflow: hidden; cursor: pointer; background: var(--surface);
-      border: 1px solid var(--line); border-radius: 6px; transition: border-color .2s, box-shadow .2s, transform .2s; }
-    .shot::after { content: attr(data-cap); position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px 12px;
-      font: 700 20px/1.1 var(--d); letter-spacing: .04em; text-align: left; color: var(--gold2);
-      background: linear-gradient(0deg, rgba(7, 6, 5, .92), transparent); opacity: 0; transform: translateY(8px);
-      transition: opacity .3s, transform .3s; pointer-events: none; }
-    .shot:hover::after, .shot:focus::after { opacity: 1; transform: none; }
-    .shots-side .shot { aspect-ratio: 16 / 10; }
-    .shots-row .shot { aspect-ratio: 16 / 10; }
-    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .shot:hover { transform: translateY(-2px); border-color: var(--gold2); }
-    .shot[aria-pressed="true"] { border-color: var(--gold2); box-shadow: 0 0 0 2px var(--gold2); }
-    .shot:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-    .shot-spin[hidden] { display: none; }
-    .kit-disclaimer { grid-column: 1 / -1; margin: 4px 0 0; text-align: center; font-size: 14px; color: var(--mute); letter-spacing: .02em; }
+    .kit-title {
+      font-size: clamp(46px, 8vw, 92px);
+      text-align: center;
+      text-transform: uppercase;
+      margin-bottom: 36px;
+    }
+
+    .viewer-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .viewer-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewer-stage {
+      max-height: none;
+      flex: 1 1 auto;
+    }
+
+    .kit-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: var(--surface);
+    }
+
+    .kit-photo[hidden],
+    .viewer-stage.show-photo .viewer-hud {
+      display: none;
+    }
+
+    .shots-side {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .shots-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .shot {
+      position: relative;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+
+    .shot::after {
+      content: attr(data-cap);
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 34px 14px 12px;
+      font: 700 20px/1.1 var(--d);
+      letter-spacing: .04em;
+      text-align: left;
+      color: var(--gold2);
+      background: linear-gradient(0deg, rgba(7, 6, 5, .92), transparent);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .3s, transform .3s;
+      pointer-events: none;
+    }
+
+    .shot:hover::after,
+    .shot:focus::after {
+      opacity: 1;
+      transform: none;
+    }
+
+    .shots-side .shot {
+      aspect-ratio: 16 / 10;
+    }
+
+    .shots-row .shot {
+      aspect-ratio: 16 / 10;
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shot:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold2);
+    }
+
+    .shot[aria-pressed="true"] {
+      border-color: var(--gold2);
+      box-shadow: 0 0 0 2px var(--gold2);
+    }
+
+    .shot:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 3px;
+    }
+
+    .shot-spin[hidden] {
+      display: none;
+    }
+
+    .kit-disclaimer {
+      grid-column: 1 / -1;
+      margin: 4px 0 0;
+      text-align: center;
+      font-size: 14px;
+      color: var(--mute);
+      letter-spacing: .02em;
+    }
+
     @media (max-width: 860px) {
-      .viewer-grid { grid-template-columns: minmax(0, 1fr); }
-      .shots-side { grid-template-rows: auto; grid-template-columns: 1fr 1fr; gap: 10px; }
-      .shots-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .viewer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .shots-side {
+        grid-template-rows: auto;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .shots-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
     }
 
     /* ===== Logo: cheap static shadow instead of filtering a moving canvas ===== */
-    .logo-metallic, [data-theme="light"] .logo-metallic { filter: none; }
-    .logo-metallic::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 3%; height: 7%; z-index: -1;
-      border-radius: 50%; background: radial-gradient(closest-side, rgba(201, 162, 74, .35), transparent); }
-    [data-theme="light"] .logo-metallic::after { background: radial-gradient(closest-side, rgba(23, 19, 13, .3), transparent); }
-    [data-theme="light"] .logo-sheen { mix-blend-mode: multiply; }
-    [data-theme="light"] .logo-sheen::before { background: linear-gradient(118deg, transparent 38%, rgba(60, 38, 0, .4) 50%, transparent 62%); }
-    #prog { will-change: width; }
+    .logo-metallic,
+    [data-theme="light"] .logo-metallic {
+      filter: none;
+    }
+
+    .logo-metallic::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 3%;
+      height: 7%;
+      z-index: -1;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(201, 162, 74, .35), transparent);
+    }
+
+    [data-theme="light"] .logo-metallic::after {
+      background: radial-gradient(closest-side, rgba(23, 19, 13, .3), transparent);
+    }
+
+    [data-theme="light"] .logo-sheen {
+      mix-blend-mode: multiply;
+    }
+
+    [data-theme="light"] .logo-sheen::before {
+      background: linear-gradient(118deg, transparent 38%, rgba(60, 38, 0, .4) 50%, transparent 62%);
+    }
+
+    #prog {
+      will-change: width;
+    }
 
     /* ===== Photos show a soft placeholder while loading ===== */
-    .ph:has(img), .shot, .gal figure { background-color: color-mix(in oklab, var(--gold) 12%, var(--surface)); }
+    .ph:has(img),
+    .shot,
+    .gal figure {
+      background-color: color-mix(in oklab, var(--gold) 12%, var(--surface));
+    }
 
     /* ===== Touch and phones ===== */
-    button, a, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-    .dial { touch-action: none; }
+    button,
+    a,
+    input {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .dial {
+      touch-action: none;
+    }
+
     @media (hover: none) {
-      .btn:hover, .shot:hover { transform: none; }
-      .gal figure:hover img { transform: none; }
-      .ph:has(img)::after { opacity: 1; transform: none; font-size: 14px; padding: 24px 8px 7px; }
-      .theme-toggle { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--ink); }
-      .view-btn, .size-btn, .qty-btn, .theme-toggle { min-height: 44px; min-width: 44px; }
+
+      .btn:hover,
+      .shot:hover {
+        transform: none;
+      }
+
+      .gal figure:hover img {
+        transform: none;
+      }
+
+      .ph:has(img)::after {
+        opacity: 1;
+        transform: none;
+        font-size: 14px;
+        padding: 24px 8px 7px;
+      }
+
+      .theme-toggle {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--ink);
+      }
+
+      .view-btn,
+      .size-btn,
+      .qty-btn,
+      .theme-toggle {
+        min-height: 44px;
+        min-width: 44px;
+      }
     }
+
     @media (max-width: 600px) {
-      .hero .topnav { flex-wrap: wrap; row-gap: 4px; padding-right: 0; }
-      .hero .topnav b { flex: 0 0 100%; padding: 8px 0; }
-      .hero .topnav a, .hero .topnav a:nth-of-type(n+3) { display: inline-block; padding: 10px 0; }
-      .wrap { padding: 0 16px; }
-      .dial { width: min(68vw, 250px); }
-      .shop-submit[type="submit"] { padding: 14px 22px; }
+      .hero .topnav {
+        flex-wrap: wrap;
+        row-gap: 4px;
+        padding-right: 0;
+      }
+
+      .hero .topnav b {
+        flex: 0 0 100%;
+        padding: 8px 0;
+      }
+
+      .hero .topnav a,
+      .hero .topnav a:nth-of-type(n+3) {
+        display: inline-block;
+        padding: 10px 0;
+      }
+
+      .wrap {
+        padding: 0 16px;
+      }
+
+      .dial {
+        width: min(68vw, 250px);
+      }
+
+      .shop-submit[type="submit"] {
+        padding: 14px 22px;
+      }
     }
+
     @media (max-width: 860px) and (orientation: portrait) {
-      .cine { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+      .cine {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+      }
     }
 
 
     /* ===== Loader: brighter crest, faint crest "shadow" behind it, shine sweep ===== */
-    .ld-stage { width: min(78vw, 420px, 52vh); isolation: isolate; }
-    .ld-stage img { filter: brightness(1.14) saturate(1.12); }
-    .ld-glow { opacity: .6; z-index: -2; }
-    .ld-stage img.ld-ghost, .ld-stage img.ld-halo { z-index: -1; opacity: 0; transition: opacity .5s ease; }
-    .ld-stage img.ld-ghost.on { opacity: .24; }
-    .ld-stage img.ld-halo { transform: scale(1.07); filter: blur(22px) brightness(1.25); }
-    .ld-stage img.ld-halo.on { opacity: .42; }
-    .ld-shine { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0;
-      -webkit-mask: var(--crest) center / contain no-repeat; mask: var(--crest) center / contain no-repeat; }
-    .ld-shine.on { opacity: 1; }
-    .ld-shine::before { content: ""; position: absolute; inset: -35%;
+    .ld-stage {
+      width: min(78vw, 420px, 52vh);
+      isolation: isolate;
+    }
+
+    .ld-stage img {
+      filter: brightness(1.14) saturate(1.12);
+    }
+
+    .ld-glow {
+      opacity: .6;
+      z-index: -2;
+    }
+
+    .ld-stage img.ld-ghost,
+    .ld-stage img.ld-halo {
+      z-index: -1;
+      opacity: 0;
+      transition: opacity .5s ease;
+    }
+
+    .ld-stage img.ld-ghost.on {
+      opacity: .24;
+    }
+
+    .ld-stage img.ld-halo {
+      transform: scale(1.07);
+      filter: blur(22px) brightness(1.25);
+    }
+
+    .ld-stage img.ld-halo.on {
+      opacity: .42;
+    }
+
+    .ld-shine {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0;
+      -webkit-mask: var(--crest) center / contain no-repeat;
+      mask: var(--crest) center / contain no-repeat;
+    }
+
+    .ld-shine.on {
+      opacity: 1;
+    }
+
+    .ld-shine::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
       background: linear-gradient(115deg, transparent 42%, rgba(255, 250, 225, .85) 50%, transparent 58%);
-      transform: translateX(-100%); animation: ld-shine 1.8s ease-in-out infinite; }
-    @keyframes ld-shine { 0% { transform: translateX(-100%); } 70%, 100% { transform: translateX(100%); } }
-    [data-theme="light"] .ld-stage img { filter: brightness(.86) saturate(1.3) drop-shadow(0 2px 3px rgba(60, 38, 0, .45)); }
-    [data-theme="light"] .ld-stage img.ld-ghost.on { opacity: .2; }
-    [data-theme="light"] .ld-stage img.ld-halo { filter: blur(20px) brightness(.5); }
-    [data-theme="light"] .ld-stage img.ld-halo.on { opacity: .22; }
-    @media (prefers-reduced-motion: reduce) { .ld-shine { display: none; } }
+      transform: translateX(-100%);
+      animation: ld-shine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes ld-shine {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      70%,
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    [data-theme="light"] .ld-stage img {
+      filter: brightness(.86) saturate(1.3) drop-shadow(0 2px 3px rgba(60, 38, 0, .45));
+    }
+
+    [data-theme="light"] .ld-stage img.ld-ghost.on {
+      opacity: .2;
+    }
+
+    [data-theme="light"] .ld-stage img.ld-halo {
+      filter: blur(20px) brightness(.5);
+    }
+
+    [data-theme="light"] .ld-stage img.ld-halo.on {
+      opacity: .22;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ld-shine {
+        display: none;
+      }
+    }
 
     /* ===== Size guide ===== */
-    .size-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-    .size-head > span { font: 700 14px var(--d); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-    .size-guide-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; cursor: pointer;
-      background: transparent; color: var(--gold2); border: 1px solid var(--gold); border-radius: 99px;
-      font: 700 14px var(--d); letter-spacing: .08em; text-transform: uppercase; }
-    .size-guide-btn:hover { background: color-mix(in oklab, var(--gold) 16%, transparent); }
-    .size-hint { margin: 10px 0 0; font-size: 15px; line-height: 1.4; color: var(--mute); }
-    .form-err { margin: 0; border-left: 3px solid #d9534f; padding-left: 12px; font-size: 16px; }
-    .form-err:empty { display: none; }
-    .od.sg { width: min(94vw, 760px); }
-    .sg h3 { margin: 0 48px 0 0; }
-    .sg .sg-sub { margin: 4px 0 16px; color: var(--mute); font-size: 16px; }
-    .sg table { width: 100%; border-collapse: collapse; text-align: center; font-size: 16px; line-height: 1.3;
-      font-variant-numeric: tabular-nums; border: 1px solid var(--line); }
-    .sg th, .sg td { border: 1px solid var(--line); padding: 8px 6px; }
-    .sg thead th { background: var(--surface); color: var(--gold2); font: 700 13px var(--d); letter-spacing: .08em; text-transform: uppercase; }
-    .sg thead small { display: block; color: var(--mute); font-size: 11px; letter-spacing: .04em; }
-    .sg td span { display: inline-block; white-space: nowrap; }
-    .sg tbody th { padding: 0; width: 18%; }
-    .sg tbody th button, .sg tbody th b { display: block; width: 100%; min-height: 44px; border: 0; background: none;
-      font: 900 18px/44px var(--d); color: var(--paper); padding: 0; }
-    .sg tbody th button { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--gold); }
-    .sg tbody th small { display: block; font: 400 11px/1.2 var(--b); color: var(--mute); padding: 0 2px 4px; }
-    .sg tr.is-picked { background: color-mix(in oklab, var(--gold) 24%, transparent); }
-    .sg-how { display: grid; grid-template-columns: 210px 1fr; gap: 20px; align-items: center; margin-top: 20px; }
-    .sg-how svg { width: 100%; height: auto; max-width: 260px; margin: 0 auto; fill: none; stroke: var(--paper); stroke-width: 2; }
-    .sg-how svg .m { stroke: var(--gold2); }
-    .sg-how svg text { fill: var(--gold2); stroke: none; font: 700 11px var(--d); letter-spacing: .04em; text-anchor: middle; }
-    .sg-how h4 { margin: 0 0 8px; font: 900 22px var(--d); text-transform: uppercase; }
-    .sg-how ul { margin: 0; padding-left: 18px; font-size: 16px; line-height: 1.5; }
-    .sg-how li { margin-bottom: 6px; }
+    .size-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .size-head>span {
+      font: 700 14px var(--d);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .size-guide-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 16px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--gold2);
+      border: 1px solid var(--gold);
+      border-radius: 99px;
+      font: 700 14px var(--d);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .size-guide-btn:hover {
+      background: color-mix(in oklab, var(--gold) 16%, transparent);
+    }
+
+    .size-hint {
+      margin: 10px 0 0;
+      font-size: 15px;
+      line-height: 1.4;
+      color: var(--mute);
+    }
+
+    .form-err {
+      margin: 0;
+      border-left: 3px solid #d9534f;
+      padding-left: 12px;
+      font-size: 16px;
+    }
+
+    .form-err:empty {
+      display: none;
+    }
+
+    .od.sg {
+      width: min(94vw, 760px);
+    }
+
+    .sg h3 {
+      margin: 0 48px 0 0;
+    }
+
+    .sg .sg-sub {
+      margin: 4px 0 16px;
+      color: var(--mute);
+      font-size: 16px;
+    }
+
+    .sg table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--line);
+    }
+
+    .sg th,
+    .sg td {
+      border: 1px solid var(--line);
+      padding: 8px 6px;
+    }
+
+    .sg thead th {
+      background: var(--surface);
+      color: var(--gold2);
+      font: 700 13px var(--d);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .sg thead small {
+      display: block;
+      color: var(--mute);
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+
+    .sg td span {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .sg tbody th {
+      padding: 0;
+      width: 18%;
+    }
+
+    .sg tbody th button,
+    .sg tbody th b {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      background: none;
+      font: 900 18px/44px var(--d);
+      color: var(--paper);
+      padding: 0;
+    }
+
+    .sg tbody th button {
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--gold);
+    }
+
+    .sg tbody th small {
+      display: block;
+      font: 400 11px/1.2 var(--b);
+      color: var(--mute);
+      padding: 0 2px 4px;
+    }
+
+    .sg tr.is-picked {
+      background: color-mix(in oklab, var(--gold) 24%, transparent);
+    }
+
+    .sg-how {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .sg-how svg {
+      width: 100%;
+      height: auto;
+      max-width: 260px;
+      margin: 0 auto;
+      fill: none;
+      stroke: var(--paper);
+      stroke-width: 2;
+    }
+
+    .sg-how svg .m {
+      stroke: var(--gold2);
+    }
+
+    .sg-how svg text {
+      fill: var(--gold2);
+      stroke: none;
+      font: 700 11px var(--d);
+      letter-spacing: .04em;
+      text-anchor: middle;
+    }
+
+    .sg-how h4 {
+      margin: 0 0 8px;
+      font: 900 22px var(--d);
+      text-transform: uppercase;
+    }
+
+    .sg-how ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .sg-how li {
+      margin-bottom: 6px;
+    }
+
     @media (max-width: 520px) {
-      .size-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
-      .size-btn { width: auto; }
+      .size-row {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .size-btn {
+        width: auto;
+      }
     }
+
     @media (max-width: 560px) {
-      .od.sg { padding: 20px 14px calc(20px + env(safe-area-inset-bottom, 0px)); }
-      .sg table { font-size: 14px; }
-      .sg th, .sg td { padding: 6px 3px; }
-      .sg thead th { font-size: 11px; letter-spacing: .03em; }
-      .sg-how { grid-template-columns: 1fr; }
-    }
+      .od.sg {
+        padding: 20px 14px calc(20px + env(safe-area-inset-bottom, 0px));
+      }
 
-    /* ===== Journey on phones: rail lined up with the dots, more room to breathe ===== */
-    @media (max-width: 760px) {
-      .journey { padding: 72px 0 48px; }
-      .journey .rail { left: 20px; }
-      .stop { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-left: 28px; margin-bottom: 112px; }
-      .stop:last-child { margin-bottom: 0; }
-      .stop::before { left: -4px; }
-      .stop .yr-col .yr, .stop:nth-child(odd) .yr-col .yr { max-width: none; text-align: left; font-size: 96px; }
-      .medals { max-width: none; margin-top: 24px; gap: 8px; padding: 18px 8px 16px; border: 1px solid var(--line);
-        border-radius: 12px; background: color-mix(in oklab, var(--surface) 80%, transparent); }
-      .medals .count { font-size: 34px; margin-top: 4px; }
-      .stop h3 { font-size: 38px; line-height: 1.02; margin-bottom: 18px; }
-      .stop p { margin-bottom: 18px; line-height: 1.75; }
-      .chips { gap: 10px; margin-top: 26px; }
-      .chips b { padding: 8px 14px; }
-      .wins { gap: 12px; margin-top: 12px; }
-      .ph { border-radius: 10px; }
-      .ph.big { min-height: 0; aspect-ratio: 4 / 3; }
-    }
-    @media (max-width: 600px) {
-      .stop::before { left: 4px; }
-    }
+      .sg table {
+        font-size: 14px;
+      }
 
+      .sg th,
+      .sg td {
+        padding: 6px 3px;
+      }
+
+      .sg thead th {
+        font-size: 11px;
+        letter-spacing: .03em;
+      }
+
+      .sg-how {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -2084,20 +2746,20 @@
           </div>
           <div>
             <h3>2025: where it began</h3>
-            <p>COMPS walked into Euphoria 2025 as one department among many and walked out with the trophy. First-place
-              finishes came on the field, on the court and on the stage, all from students of the same corridor.</p>
-            <p>These are the moments that made it happen.</p>
+            <p>Winning Euphoria 2025 for the very first time was nothing short of surreal. The joy, the cheers, the
+              tears and the pride of making history together made that night unforgettable. Even today, reminiscing
+              about that victory feels like reliving a beautiful dream.</p>
             <div class="chips"><b>Sports</b><b>Arts and culture</b><b>Overall champions</b></div>
           </div>
           <div class="wins">
             <div class="ph big" tabindex="0" data-cap="Overall Champions · Euphoria 2025"><img
-                src="assets/main photo 25.JPG" alt="COMPS Euphoria 2025 trophy moment" loading="lazy" /></div>
-            <div class="ph" tabindex="0" data-cap="Debate · Gold"><img src="assets/debate 25.JPG"
-                alt="Debate Gold — Euphoria 2025" loading="lazy" /></div>
+                src="assets/main photo 1 25.JPG" alt="COMPS Euphoria 2025 trophy moment" loading="lazy" /></div>
+            <div class="ph" tabindex="0" data-cap="Winning Moment"><img src="assets/photo 1 25.jpg"
+                alt="Winning Moment — Euphoria 2025" loading="lazy" /></div>
             <div class="ph" tabindex="0" data-cap="Discus Throw (Girls) · Gold"><img src="assets/discuss throw 25.JPG"
                 alt="Discus Throw Girls Gold — Euphoria 2025" loading="lazy" /></div>
-            <div class="ph" tabindex="0" data-cap="Relay (Boys) 4x100 · Gold"><img src="assets/relay 25.JPG"
-                alt="Relay Boys 4x100 Gold — Euphoria 2025" loading="lazy" /></div>
+            <div class="ph" tabindex="0" data-cap="Football · Gold"><img src="assets/football 25.JPG"
+                alt="Field Football Gold — Euphoria 2025" loading="lazy" /></div>
             <div class="ph" tabindex="0" data-cap="Group Dance · Silver"><img src="assets/group dance 25.JPG"
                 alt="Group Dance Silver — Euphoria 2025" loading="lazy" /></div>
           </div>
@@ -2117,15 +2779,16 @@
           </div>
           <div class="wins">
             <div class="ph big" tabindex="0" data-cap="Overall Champions · Euphoria 2026"><img
-                src="assets/main photo 26.jpg" alt="COMPS Euphoria 2026 trophy moment" loading="lazy" /></div>
-            <div class="ph" tabindex="0" data-cap="Debate · Gold"><img src="assets/debate 25.JPG"
-                alt="Debate Gold — Euphoria 2026" loading="lazy" /></div>
-            <div class="ph" tabindex="0" data-cap="Discus Throw (Girls) · Gold"><img src="assets/discuss throw 25.JPG"
-                alt="Discus Throw Girls Gold — Euphoria 2026" loading="lazy" /></div>
-            <div class="ph" tabindex="0" data-cap="Relay (Boys) 4x100 · Gold"><img src="assets/relay 25.JPG"
-                alt="Relay Boys 4x100 Gold — Euphoria 2026" loading="lazy" /></div>
-            <div class="ph" tabindex="0" data-cap="Group Dance · Gold"><img src="assets/group dance 26.jpg"
+                src="assets/main photo 26.JPG" alt="COMPS Euphoria 2026 trophy moment" loading="lazy" /></div>
+            <div class="ph" tabindex="0" data-cap="Fashion Show · Gold"><img src="assets/fashion 26.jpg"
+                alt="Fashion Show Gold — Euphoria 2026" loading="lazy" /></div>
+            <div class="ph" tabindex="0" data-cap="Volleyball(Girls) · Gold"><img src="assets/volleyball.jpg"
+                alt="Volleyball Girls Gold — Euphoria 2026" loading="lazy" /></div>
+            <div class="ph" tabindex="0" data-cap="Group Dance · Gold"><img src="assets/group dance 26.JPG"
                 alt="Group Dance Gold — Euphoria 2026" loading="lazy" /></div>
+            <div class="ph" tabindex="0" data-cap="Basketball (Boys) · Bronze"><img src="assets/basket 26.jpg"
+                alt="Basketball Boys Bronze — Euphoria 2026" loading="lazy" /></div>
+
           </div>
         </article>
 
@@ -2159,43 +2822,57 @@
       <div class="wrap">
         <h2 class="kit-title">The 2027 Kit</h2>
         <div class="viewer-grid">
-        <div class="viewer-col">
-        <div class="viewer-stage" id="viewer-stage">
-          <canvas id="turn-img" class="turn-img" role="img" aria-label="COMPS 2027 jersey 360-degree view" hidden></canvas>
-          <div class="viewer-fallback" id="viewer-fallback" hidden>
-            <img id="fallback-img" src="assets/angled_hd.png" alt="COMPS 2027 jersey studio view">
-            <div class="viewer-angles" role="tablist" aria-label="Studio angles">
-              <button type="button" class="angle-btn active" data-src="assets/angled_hd.png">Angled</button>
-              <button type="button" class="angle-btn" data-src="assets/back_hd.png">Back</button>
-              <button type="button" class="angle-btn" data-src="assets/jersey-front.png">Front</button>
-              <button type="button" class="angle-btn" data-src="assets/jersey-back.png">Clean back</button>
+          <div class="viewer-col">
+            <div class="viewer-stage" id="viewer-stage">
+              <canvas id="turn-img" class="turn-img" role="img" aria-label="COMPS 2027 jersey 360-degree view"
+                hidden></canvas>
+              <div class="viewer-fallback" id="viewer-fallback" hidden>
+                <img id="fallback-img" src="assets/angled_hd.png" alt="COMPS 2027 jersey studio view">
+                <div class="viewer-angles" role="tablist" aria-label="Studio angles">
+                  <button type="button" class="angle-btn active" data-src="assets/angled_hd.png">Angled</button>
+                  <button type="button" class="angle-btn" data-src="assets/back_hd.png">Back</button>
+                  <button type="button" class="angle-btn" data-src="assets/jersey-front.png">Front</button>
+                  <button type="button" class="angle-btn" data-src="assets/jersey-back.png">Clean back</button>
+                </div>
+              </div>
+              <img id="kit-photo" class="kit-photo" alt="" hidden>
+              <div class="viewer-hud" id="viewer-hud">
+                <span class="viewer-pill" id="viewer-status">Loading 360° view</span>
+              </div>
+            </div>
+
+            <div class="tuner" id="tuner" hidden>
+              <div class="tuner-head"><span>Tune the angle</span><output id="tuner-out" for="tuner-range">0°</output>
+              </div>
+              <div class="tuner-dial">
+                <i id="tuner-needle"></i>
+                <input type="range" id="tuner-range" min="0" max="72" step="1" value="0"
+                  aria-label="Jersey viewing angle">
+              </div>
+              <div class="tuner-marks" aria-hidden="true">
+                <span>Front</span><span>Side</span><span>Back</span><span>Side</span><span>Front</span>
+              </div>
             </div>
           </div>
-          <img id="kit-photo" class="kit-photo" alt="" hidden>
-          <div class="viewer-hud" id="viewer-hud">
-            <span class="viewer-pill" id="viewer-status">Loading 360° view</span>
-          </div>
-        </div>
-
-        <div class="tuner" id="tuner" hidden>
-          <div class="tuner-head"><span>Tune the angle</span><output id="tuner-out" for="tuner-range">0°</output></div>
-          <div class="tuner-dial">
-            <i id="tuner-needle"></i>
-            <input type="range" id="tuner-range" min="0" max="72" step="1" value="0" aria-label="Jersey viewing angle">
-          </div>
-          <div class="tuner-marks" aria-hidden="true"><span>Front</span><span>Side</span><span>Back</span><span>Side</span><span>Front</span></div>
-        </div>
-        </div>
           <button type="button" class="shot shot-spin" aria-pressed="true" hidden>360°</button>
           <div class="shots-side">
-            <button type="button" class="shot" data-cap="Front" aria-label="Front" aria-pressed="false"><img src="assets/angled_hd.png" alt="COMPS 2027 jersey angled front studio shot" loading="lazy"></button>
-            <button type="button" class="shot" data-cap="Back" aria-label="Back" aria-pressed="false"><img src="assets/back_hd.png" alt="COMPS 2027 jersey back studio shot" loading="lazy"></button>
+            <button type="button" class="shot" data-cap="Front" aria-label="Front" aria-pressed="false"><img
+                src="assets/angled_hd.png" alt="COMPS 2027 jersey angled front studio shot" loading="lazy"></button>
+            <button type="button" class="shot" data-cap="Back" aria-label="Back" aria-pressed="false"><img
+                src="assets/back_hd.png" alt="COMPS 2027 jersey back studio shot" loading="lazy"></button>
           </div>
           <div class="shots-row">
-            <button type="button" class="shot" data-cap="The crest" aria-label="The crest" aria-pressed="false"><img src="assets/crest_hd.png" alt="Embroidered DBIT COMPS shield crest with two stars" loading="lazy"></button>
-            <button type="button" class="shot" data-cap="The collar" aria-label="The collar" aria-pressed="false"><img src="assets/collar_hd.png" alt="Black and gold ribbed V-neck collar and gold piping" loading="lazy"></button>
-            <button type="button" class="shot" data-cap="The sleeve" aria-label="The sleeve" aria-pressed="false"><img src="assets/sleeve.png" alt="COMPS 2027 jersey sleeve" loading="lazy"></button>
-            <button type="button" class="shot" data-cap="Back print detail" aria-label="Back print detail" aria-pressed="false"><img src="assets/back_closeup_hd.png" alt="Gold crown and gold-outlined embroidered name and number" loading="lazy"></button>
+            <button type="button" class="shot" data-cap="The crest" aria-label="The crest" aria-pressed="false"><img
+                src="assets/crest_hd.png" alt="Embroidered DBIT COMPS shield crest with two stars"
+                loading="lazy"></button>
+            <button type="button" class="shot" data-cap="The collar" aria-label="The collar" aria-pressed="false"><img
+                src="assets/collar_hd.png" alt="Black and gold ribbed V-neck collar and gold piping"
+                loading="lazy"></button>
+            <button type="button" class="shot" data-cap="The sleeve" aria-label="The sleeve" aria-pressed="false"><img
+                src="assets/sleeve.png" alt="COMPS 2027 jersey sleeve" loading="lazy"></button>
+            <button type="button" class="shot" data-cap="Back print detail" aria-label="Back print detail"
+              aria-pressed="false"><img src="assets/back_closeup_hd.png"
+                alt="Gold crown and gold-outlined embroidered name and number" loading="lazy"></button>
           </div>
           <p class="kit-disclaimer">Note: All jersey designs will be plain printed, not embroidered.</p>
           <div class="viewer-note" id="viewer-note" hidden></div>
@@ -2255,23 +2932,25 @@
 
           <form id="order-form" class="shop-form">
             <label class="shop-label">
-              <span>Name on back (max 20)</span>
-              <input id="input-name" maxlength="20" required class="shop-input upper" placeholder="JOAQUIN">
+              <span>Name on back (max 12)</span>
+              <input id="input-name" maxlength="12" required class="shop-input upper" placeholder="JOAQUIN">
             </label>
             <label class="shop-label">
-              <span>Number (0–999)</span>
+              <span>Number (0–99)</span>
               <input id="input-number" inputmode="numeric" required class="shop-input" placeholder="9">
             </label>
             <div>
               <div class="size-head"><span>Size</span>
-                <button type="button" class="size-guide-btn" id="size-open" aria-haspopup="dialog">📏 Size guide</button></div>
+                <button type="button" class="size-guide-btn" id="size-open" aria-haspopup="dialog">📏 Size
+                  guide</button>
+              </div>
               <div id="size-buttons" class="size-row">
+                <button type="button" data-size="XS" class="size-btn">XS</button>
                 <button type="button" data-size="S" class="size-btn">S</button>
                 <button type="button" data-size="M" class="size-btn active">M</button>
                 <button type="button" data-size="L" class="size-btn">L</button>
                 <button type="button" data-size="XL" class="size-btn">XL</button>
                 <button type="button" data-size="XXL" class="size-btn">XXL</button>
-                <button type="button" data-size="XXXL" class="size-btn">XXXL</button>
               </div>
               <p class="size-hint" id="size-hint" aria-live="polite"></p>
             </div>
@@ -2304,26 +2983,58 @@
     <h3 id="sg-title">Standard size chart</h3>
     <p class="sg-sub">Men’s / Unisex Regular Fit · tap a size to choose it</p>
     <table>
-      <thead><tr><th scope="col">Size</th><th scope="col">Chest width<small>(Pit-to-pit)</small></th>
-        <th scope="col">Full chest</th><th scope="col">Length<small>(Shoulder to hem)</small></th></tr></thead>
+      <thead>
+        <tr>
+          <th scope="col">Size</th>
+          <th scope="col">Chest width<small>(Pit-to-pit)</small></th>
+          <th scope="col">Full chest</th>
+          <th scope="col">Length<small>(Shoulder to hem)</small></th>
+        </tr>
+      </thead>
       <tbody>
-          <tr data-row="S"><th scope="row"><button type="button" data-pick="S" aria-label="Choose size S">S</button></th>
-            <td><span>19 in</span> <span>/ 48 cm</span></td><td>38 in</td><td><span>26 in</span> <span>/ 66 cm</span></td></tr>
-          <tr data-row="M"><th scope="row"><button type="button" data-pick="M" aria-label="Choose size M">M</button></th>
-            <td><span>20 in</span> <span>/ 51 cm</span></td><td>40 in</td><td><span>27 in</span> <span>/ 69 cm</span></td></tr>
-          <tr data-row="L"><th scope="row"><button type="button" data-pick="L" aria-label="Choose size L">L</button></th>
-            <td><span>21 in</span> <span>/ 53 cm</span></td><td>42 in</td><td><span>28 in</span> <span>/ 71 cm</span></td></tr>
-          <tr data-row="XL"><th scope="row"><button type="button" data-pick="XL" aria-label="Choose size XL">XL</button></th>
-            <td><span>22 in</span> <span>/ 56 cm</span></td><td>44 in</td><td><span>29 in</span> <span>/ 74 cm</span></td></tr>
-          <tr data-row="XXL"><th scope="row"><button type="button" data-pick="XXL" aria-label="Choose size XXL">XXL</button></th>
-            <td><span>23 in</span> <span>/ 58 cm</span></td><td>46 in</td><td><span>30 in</span> <span>/ 76 cm</span></td></tr>
-          <tr data-row="XXXL"><th scope="row"><button type="button" data-pick="XXXL" aria-label="Choose size XXXL">XXXL</button></th>
-            <td><span>24 in</span> <span>/ 61 cm</span></td><td>48 in</td><td><span>31 in</span> <span>/ 79 cm</span></td></tr>
+        <tr data-row="S">
+          <th scope="row"><button type="button" data-pick="S" aria-label="Choose size S">S</button></th>
+          <td><span>19 in</span> <span>/ 48 cm</span></td>
+          <td>38 in</td>
+          <td><span>26 in</span> <span>/ 66 cm</span></td>
+        </tr>
+        <tr data-row="M">
+          <th scope="row"><button type="button" data-pick="M" aria-label="Choose size M">M</button></th>
+          <td><span>20 in</span> <span>/ 51 cm</span></td>
+          <td>40 in</td>
+          <td><span>27 in</span> <span>/ 69 cm</span></td>
+        </tr>
+        <tr data-row="L">
+          <th scope="row"><button type="button" data-pick="L" aria-label="Choose size L">L</button></th>
+          <td><span>21 in</span> <span>/ 53 cm</span></td>
+          <td>42 in</td>
+          <td><span>28 in</span> <span>/ 71 cm</span></td>
+        </tr>
+        <tr data-row="XL">
+          <th scope="row"><button type="button" data-pick="XL" aria-label="Choose size XL">XL</button></th>
+          <td><span>22 in</span> <span>/ 56 cm</span></td>
+          <td>44 in</td>
+          <td><span>29 in</span> <span>/ 74 cm</span></td>
+        </tr>
+        <tr data-row="XXL">
+          <th scope="row"><button type="button" data-pick="XXL" aria-label="Choose size XXL">XXL</button></th>
+          <td><span>23 in</span> <span>/ 58 cm</span></td>
+          <td>46 in</td>
+          <td><span>30 in</span> <span>/ 76 cm</span></td>
+        </tr>
+        <tr data-row="XXXL">
+          <th scope="row"><b>XXXL</b><small>not on order form</small></th>
+          <td><span>24 in</span> <span>/ 61 cm</span></td>
+          <td>48 in</td>
+          <td><span>31 in</span> <span>/ 79 cm</span></td>
+        </tr>
       </tbody>
     </table>
     <div class="sg-how">
-      <svg viewBox="0 0 260 240" role="img" aria-label="Chest width is measured armpit to armpit, length from shoulder to hem">
-        <path d="M95 14 L50 32 L6 72 L34 108 L54 98 L54 226 L206 226 L206 98 L226 108 L254 72 L210 32 L165 14 C158 48 102 48 95 14 Z" />
+      <svg viewBox="0 0 260 240" role="img"
+        aria-label="Chest width is measured armpit to armpit, length from shoulder to hem">
+        <path
+          d="M95 14 L50 32 L6 72 L34 108 L54 98 L54 226 L206 226 L206 98 L226 108 L254 72 L210 32 L165 14 C158 48 102 48 95 14 Z" />
         <path class="m" d="M58 104 H202 M68 96 L58 104 L68 112 M192 96 L202 104 L192 112" />
         <path class="m" d="M178 22 V220 M170 32 L178 22 L186 32 M170 210 L178 220 L186 210" />
         <text x="116" y="92">CHEST WIDTH</text><text x="116" y="128">(ARMPIT TO ARMPIT)</text>
@@ -2499,7 +3210,6 @@
         viewBtns.forEach(function (b) {
           b.classList.toggle('active', b.dataset.view === v);
         });
-        renderKit();
       }
 
       viewBtns.forEach(function (btn) {
@@ -2515,7 +3225,7 @@
       });
 
       inputNumber.addEventListener('input', function () {
-        inputNumber.value = inputNumber.value.replace(/\D/g, '').slice(0, 3);
+        inputNumber.value = inputNumber.value.replace(/\D/g, '').slice(0, 2);
         state.number = inputNumber.value;
         renderKit();
       });
@@ -2587,7 +3297,7 @@
         e.preventDefault();
         var err = document.getElementById('form-err');
         err.textContent = !/[a-zA-Z]/.test(state.name) ? 'Enter the name for the back of the jersey.'
-          : !state.number ? 'Enter a number from 0 to 999.' : '';
+          : !state.number ? 'Enter a number from 0 to 99.' : '';
         if (!err.textContent) {
           window.COMPS_BUY({ name: state.name.trim().toUpperCase(), number: state.number, size: state.size, qty: state.qty });
         }
@@ -3016,7 +3726,10 @@
     <button type="button" class="od-close" id="od-close" aria-label="Close">×</button>
 
     <ol class="od-steps" id="od-steps" aria-label="Order progress">
-      <li>Details</li><li>Review</li><li>Pay</li><li>Confirm</li>
+      <li>Details</li>
+      <li>Review</li>
+      <li>Pay</li>
+      <li>Confirm</li>
     </ol>
 
     <section data-step="details">
@@ -3052,8 +3765,9 @@
       <canvas class="od-qr" id="od-qr" role="img" aria-label="UPI payment QR code"></canvas>
       <p class="od-upi"><strong id="od-upi-id"></strong><button type="button" class="view-btn"
           id="od-copy">Copy</button></p>
-      <p class="muted"><span class="od-touch">Tap <b>Pay with UPI app</b>, or copy the UPI ID and pay the exact amount.</span><span
-          class="od-desk">Scan the code with any UPI app on your phone.</span> Then come back and enter the 12-digit UTR.</p>
+      <p class="muted"><span class="od-touch">Tap <b>Pay with UPI app</b>, or copy the UPI ID and pay the exact
+          amount.</span><span class="od-desk">Scan the code with any UPI app on your phone.</span> Then come back and
+        enter the 12-digit UTR.</p>
       <div class="actions">
         <a class="shop-submit" id="od-upi-link">Pay with UPI app</a>
         <button type="button" class="shop-submit" id="od-paid">I’ve paid, enter UTR</button>
