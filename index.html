@@ -17,6 +17,28 @@
     try {
       if (localStorage.getItem('comps-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light');
     } catch (e) { }
+
+    // If the site cannot load, show "Retrying..." and reload, again and again until it works.
+    window.COMPS_RETRY = function () {
+      if (window.COMPS_RETRYING) return;
+      window.COMPS_RETRYING = true;
+      var n = 0;
+      try { n = Number(sessionStorage.getItem('comps-retry')) || 0; sessionStorage.setItem('comps-retry', n + 1); } catch (e) { n = 2; }
+      var text = document.querySelector('.ld-text'), pct = document.getElementById('ld-pct');
+      if (text) text.textContent = 'Retrying...';
+      if (pct) pct.style.visibility = 'hidden';
+      setTimeout(function reload() {
+        // reloading with no internet would show the browser's error page, so wait for it to return
+        if (navigator.onLine === false) addEventListener('online', reload, { once: true });
+        else location.reload();
+      }, Math.min(30000, 2000 * Math.pow(2, n)));
+    };
+    // Safety net: nothing at all has loaded for 40 seconds (also covers a broken or missing script)
+    window.COMPS_BEAT = Date.now();
+    var watchdog = setInterval(function () {
+      if (!document.documentElement.classList.contains('is-loading')) clearInterval(watchdog);
+      else if (!document.hidden && Date.now() - window.COMPS_BEAT > 40000) window.COMPS_RETRY();
+    }, 2000);
   </script>
   <title>COMPS · Back-to-back champions · Road to Euphoria 2027</title>
   <meta name="description"
@@ -1581,30 +1603,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .ld-error {
-      margin-top: 18px;
-      max-width: 460px;
-      width: 100%;
-      border: 1px solid var(--line);
-      padding: 18px;
-      background: var(--surface);
-    }
-
-    .ld-error p {
-      margin: 0 0 8px;
-    }
-
-    .ld-error ul {
-      margin: 0 0 14px;
-      padding: 0;
-      list-style: none;
-      font: 14px/1.5 monospace;
-      color: var(--gold2);
-      overflow-wrap: anywhere;
-      max-height: 30vh;
-      overflow: auto;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       #loader {
         transition: none;
@@ -1981,11 +1979,6 @@
       </div>
       <p class="ld-text">Loading the champions...</p>
       <p class="ld-pct" id="ld-pct">0%</p>
-      <div class="ld-error" id="ld-error" role="alert" hidden>
-        <p>These files failed to load or are taking too long:</p>
-        <ul id="ld-failed"></ul>
-        <button type="button" class="shop-submit" id="ld-retry">Retry</button>
-      </div>
     </div>
   </div>
   <noscript>
@@ -2098,14 +2091,14 @@
           </div>
           <div class="wins">
             <div class="ph big" tabindex="0" data-cap="Overall Champions · Euphoria 2026"><img
-                src="assets/main photo 26.JPG" alt="COMPS Euphoria 2026 trophy moment" loading="lazy" /></div>
+                src="assets/main photo 26.jpg" alt="COMPS Euphoria 2026 trophy moment" loading="lazy" /></div>
             <div class="ph" tabindex="0" data-cap="Debate · Gold"><img src="assets/debate 25.JPG"
                 alt="Debate Gold — Euphoria 2026" loading="lazy" /></div>
             <div class="ph" tabindex="0" data-cap="Discus Throw (Girls) · Gold"><img src="assets/discuss throw 25.JPG"
                 alt="Discus Throw Girls Gold — Euphoria 2026" loading="lazy" /></div>
             <div class="ph" tabindex="0" data-cap="Relay (Boys) 4x100 · Gold"><img src="assets/relay 25.JPG"
                 alt="Relay Boys 4x100 Gold — Euphoria 2026" loading="lazy" /></div>
-            <div class="ph" tabindex="0" data-cap="Group Dance · Gold"><img src="assets/group dance 26.JPG"
+            <div class="ph" tabindex="0" data-cap="Group Dance · Gold"><img src="assets/group dance 26.jpg"
                 alt="Group Dance Gold — Euphoria 2026" loading="lazy" /></div>
           </div>
         </article>
@@ -3640,10 +3633,31 @@
     })();
   </script>
 
+  <!-- Event photos: if one is missing, try the other file endings; if none exist, keep a clean tile -->
+  <script>
+    (function () {
+      var ENDINGS = ['.jpg', '.jpeg', '.JPG', '.JPEG', '.png', '.PNG', '.webp'];
+      Array.prototype.forEach.call(document.querySelectorAll('.ph img'), function (img) {
+        var base = img.getAttribute('src').replace(/\.[a-z]+$/i, ''), i = 0;
+        function next() {
+          while (i < ENDINGS.length && base + ENDINGS[i] === img.getAttribute('src')) i++;
+          if (i < ENDINGS.length) { img.src = base + ENDINGS[i++]; return; }
+          img.removeEventListener('error', next);
+          var tile = img.parentNode, label = document.createElement('b');
+          label.textContent = tile.getAttribute('data-cap');
+          img.remove();
+          tile.appendChild(label);
+        }
+        img.addEventListener('error', next);
+        if (img.complete && img.getAttribute('src') && !img.naturalWidth && img.loading !== 'lazy') next();
+      });
+    })();
+  </script>
+
   <!-- Loading screen logic: the site opens only when every image is loaded and decoded -->
   <script>
     (function () {
-      var STALL_MS = 45000;   // a single image taking longer than this is reported
+      var STALL_MS = 30000;   // a single image taking longer than this triggers a retry
       var PARALLEL = 5;       // images requested at the same time
 
       var root = document.documentElement;
@@ -3651,8 +3665,6 @@
       var stage = document.getElementById('ld-stage');
       var glow = document.getElementById('ld-glow');
       var pctEl = document.getElementById('ld-pct');
-      var errorBox = document.getElementById('ld-error');
-      var failedList = document.getElementById('ld-failed');
       var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       // Keep keyboard focus off the hidden page
@@ -3705,21 +3717,17 @@
 
       var total = urls.length + domImgs.length;
       var done = 0, failed = 0, next = 0;
+      window.COMPS_BEAT = Date.now();
       window.COMPS_KEEP = [];   // hold references to decoded images
 
-      function watch(name, work) {
+      function watch(work) {
         var settled = false, timer;
         function fail() {
           if (settled) return;
           settled = true;
           clearTimeout(timer);
           failed++;
-          if (!Array.prototype.some.call(failedList.children, function (li) { return li.textContent === name; })) {
-            var li = document.createElement('li');
-            li.textContent = name;
-            failedList.appendChild(li);
-          }
-          errorBox.hidden = false;
+          window.COMPS_RETRY();
         }
         function arm() {
           // a background tab can delay decoding, so don't report a stall while hidden
@@ -3731,6 +3739,7 @@
           settled = true;
           clearTimeout(timer);
           done++;
+          window.COMPS_BEAT = Date.now();
         }, fail);
       }
 
@@ -3750,7 +3759,7 @@
         return new Promise(function (resolve) {
           function release() { if (!released) { released = true; resolve(); } }
           setTimeout(release, STALL_MS); // a stuck request must not block the queue
-          watch(url, loadUrl(url).then(function (im) {
+          watch(loadUrl(url).then(function (im) {
             var match = layers.filter(function (l) { return l.url === url; });
             if (!match.length) return;
             var src = cutout(im);
@@ -3765,10 +3774,8 @@
       // Then confirm the <img> elements on the page themselves are decoded
       Promise.all(workers).then(function () {
         if (failed) return;
-        domImgs.forEach(function (img) { watch(img.getAttribute('src'), img.decode()); });
+        domImgs.forEach(function (img) { watch(img.decode()); });
       });
-
-      document.getElementById('ld-retry').addEventListener('click', function () { location.reload(); });
 
       // Parallax on mouse move or touch
       var aim = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
@@ -3819,6 +3826,7 @@
       var shown = 0, last = 0, completeAt = 0;
 
       function open() {
+        try { sessionStorage.removeItem('comps-retry'); } catch (e) { }
         loader.classList.add('done');
         root.classList.remove('is-loading');
         siblings.forEach(function (el) { el.inert = false; });
