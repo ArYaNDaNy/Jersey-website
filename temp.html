@@ -1825,24 +1825,34 @@
         padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
     }
 
-    /* ===== The 2027 Kit: viewer with photo tiles beside it ===== */
+    /* ===== The 2027 Kit: bento grid matching studio layout ===== */
     .kit-title { font-size: clamp(46px, 8vw, 92px); text-align: center; text-transform: uppercase; margin-bottom: 36px; }
-    .viewer-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-    .viewer-stage { max-height: none; }
+    .viewer-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+    .viewer-col { display: flex; flex-direction: column; }
+    .viewer-stage { max-height: none; flex: 1 1 auto; }
     .kit-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--surface); }
     .kit-photo[hidden], .viewer-stage.show-photo .viewer-hud { display: none; }
-    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .shot { padding: 0; aspect-ratio: 4 / 3; overflow: hidden; cursor: pointer; background: var(--surface);
+    .shots-side { display: grid; grid-template-rows: 1fr 1fr; gap: 14px; min-height: 0; }
+    .shots-row { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .shot { position: relative; padding: 0; width: 100%; height: 100%; overflow: hidden; cursor: pointer; background: var(--surface);
       border: 1px solid var(--line); border-radius: 6px; transition: border-color .2s, box-shadow .2s, transform .2s; }
-    .shot img { width: 100%; height: 100%; object-fit: cover; }
+    .shot::after { content: attr(data-cap); position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px 12px;
+      font: 700 20px/1.1 var(--d); letter-spacing: .04em; text-align: left; color: var(--gold2);
+      background: linear-gradient(0deg, rgba(7, 6, 5, .92), transparent); opacity: 0; transform: translateY(8px);
+      transition: opacity .3s, transform .3s; pointer-events: none; }
+    .shot:hover::after, .shot:focus::after { opacity: 1; transform: none; }
+    .shots-side .shot { aspect-ratio: 16 / 10; }
+    .shots-row .shot { aspect-ratio: 16 / 10; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .shot:hover { transform: translateY(-2px); border-color: var(--gold2); }
     .shot[aria-pressed="true"] { border-color: var(--gold2); box-shadow: 0 0 0 2px var(--gold2); }
     .shot:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
-    .shot-spin { grid-column: 1 / -1; aspect-ratio: auto; height: 64px; color: var(--gold2); font: 900 30px var(--d); letter-spacing: .14em; }
+    .shot-spin[hidden] { display: none; }
+    .kit-disclaimer { grid-column: 1 / -1; margin: 4px 0 0; text-align: center; font-size: 14px; color: var(--mute); letter-spacing: .02em; }
     @media (max-width: 860px) {
       .viewer-grid { grid-template-columns: minmax(0, 1fr); }
-      .shots { display: flex; overflow-x: auto; padding: 4px; scroll-snap-type: x mandatory; }
-      .shot, .shot-spin { flex: 0 0 96px; width: 96px; height: 76px; aspect-ratio: auto; scroll-snap-align: start; }
+      .shots-side { grid-template-rows: auto; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .shots-row { grid-template-columns: 1fr 1fr; gap: 10px; }
     }
 
   </style>
@@ -2056,15 +2066,18 @@
           <div class="tuner-marks" aria-hidden="true"><span>Front</span><span>Side</span><span>Back</span><span>Side</span><span>Front</span></div>
         </div>
         </div>
-          <div class="shots">
-            <button type="button" class="shot shot-spin" aria-pressed="true">Kit up close</button>
-            <button type="button" class="shot" aria-label="Front" aria-pressed="false"><img src="assets/angled_hd.png" alt="COMPS 2027 jersey angled front studio shot" loading="lazy"></button>
-            <button type="button" class="shot" aria-label="Back" aria-pressed="false"><img src="assets/back_hd.png" alt="COMPS 2027 jersey back studio shot" loading="lazy"></button>
-            <button type="button" class="shot" aria-label="The crest" aria-pressed="false"><img src="assets/crest_hd.png" alt="Embroidered DBIT COMPS shield crest with two stars" loading="lazy"></button>
-            <button type="button" class="shot" aria-label="The collar" aria-pressed="false"><img src="assets/collar_hd.png" alt="Black and gold ribbed V-neck collar and gold piping" loading="lazy"></button>
-            <button type="button" class="shot" aria-label="The sleeve" aria-pressed="false"><img src="assets/sleeve.png" alt="COMPS 2027 jersey sleeve" loading="lazy"></button>
-            <button type="button" class="shot" aria-label="Back print detail" aria-pressed="false"><img src="assets/back_closeup_hd.png" alt="Gold crown and gold-outlined embroidered name and number" loading="lazy"></button>
+          <button type="button" class="shot shot-spin" aria-pressed="true" hidden>360°</button>
+          <div class="shots-side">
+            <button type="button" class="shot" data-cap="Front" aria-label="Front" aria-pressed="false"><img src="assets/angled_hd.png" alt="COMPS 2027 jersey angled front studio shot" loading="lazy"></button>
+            <button type="button" class="shot" data-cap="Back" aria-label="Back" aria-pressed="false"><img src="assets/back_hd.png" alt="COMPS 2027 jersey back studio shot" loading="lazy"></button>
           </div>
+          <div class="shots-row">
+            <button type="button" class="shot" data-cap="The crest" aria-label="The crest" aria-pressed="false"><img src="assets/crest_hd.png" alt="Embroidered DBIT COMPS shield crest with two stars" loading="lazy"></button>
+            <button type="button" class="shot" data-cap="The collar" aria-label="The collar" aria-pressed="false"><img src="assets/collar_hd.png" alt="Black and gold ribbed V-neck collar and gold piping" loading="lazy"></button>
+            <button type="button" class="shot" data-cap="The sleeve" aria-label="The sleeve" aria-pressed="false"><img src="assets/sleeve.png" alt="COMPS 2027 jersey sleeve" loading="lazy"></button>
+            <button type="button" class="shot" data-cap="Back print detail" aria-label="Back print detail" aria-pressed="false"><img src="assets/back_closeup_hd.png" alt="Gold crown and gold-outlined embroidered name and number" loading="lazy"></button>
+          </div>
+          <p class="kit-disclaimer">Note: All jersey designs will be plain printed, not embroidered.</p>
           <div class="viewer-note" id="viewer-note" hidden></div>
         </div>
       </div>
@@ -2666,7 +2679,15 @@
         shotBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
         if (img) { stopSpin(); clearTimeout(resumeTimer); } else startSpin();
       }
-      shotBtns.forEach(function (b) { b.addEventListener('click', function () { pick(b); }); });
+      shotBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b !== shotBtns[0] && b.getAttribute('aria-pressed') === 'true') {
+            pick(shotBtns[0]);
+          } else {
+            pick(b);
+          }
+        });
+      });
       document.getElementById('tuner-range').addEventListener('pointerdown', function () { pick(shotBtns[0]); });
       document.getElementById('tuner-range').addEventListener('keydown', function () { pick(shotBtns[0]); });
 
