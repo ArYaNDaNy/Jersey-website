@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <!-- ╔════════════════════════════════════════════════════════════╗
-       ║  EDIT THESE FIVE VALUES BEFORE GOING LIVE                  ║
+       ║  FILLED IN BY build.js FROM .env OR VERCEL SETTINGS        ║
        ╚════════════════════════════════════════════════════════════╝ -->
   <script>
-    const SUPABASE_URL = 'https://vxaaafcfdvdrvhrfgylw.supabase.co';           // https://abcdefgh.supabase.co
-    const SUPABASE_ANON_KEY = 'sb_publishable_tVFtcyS1d0YVMtyWc-oxFA_jldYHzYf'; // publishable (sb_publishable_...) or legacy anon key. NEVER a secret/service_role key
-    const UPI_ID = 'jishnu@sbi';                       // name@bank
-    const PAYEE_NAME = 'jishnu';               // name shown in the UPI app
-    const WHATSAPP_NUMBER = '+918828464545';     // with country code, digits only: 919876543210
+    const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const UPI_ID = 'YOUR_UPI_ID';
+    const PAYEE_NAME = 'YOUR_PAYEE_NAME';
+    const WHATSAPP_NUMBER = 'YOUR_WHATSAPP_NUMBER';
 
     // Apply the saved theme early so the loading screen matches it.
     try {
@@ -1707,6 +1707,9 @@
       margin-bottom: 4px;
     }
 
+    .od .spec-list strong { min-width: 0; overflow-wrap: anywhere; }
+    .od .order-done p { overflow-wrap: anywhere; }
+
     .od-qr {
       display: block;
       width: min(100%, 260px);
@@ -1953,6 +1956,29 @@
       .sg-how { grid-template-columns: 1fr; }
     }
 
+    /* ===== Journey on phones: rail lined up with the dots, more room to breathe ===== */
+    @media (max-width: 760px) {
+      .journey { padding: 72px 0 48px; }
+      .journey .rail { left: 20px; }
+      .stop { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-left: 28px; margin-bottom: 112px; }
+      .stop:last-child { margin-bottom: 0; }
+      .stop::before { left: -4px; }
+      .stop .yr-col .yr, .stop:nth-child(odd) .yr-col .yr { max-width: none; text-align: left; font-size: 96px; }
+      .medals { max-width: none; margin-top: 24px; gap: 8px; padding: 18px 8px 16px; border: 1px solid var(--line);
+        border-radius: 12px; background: color-mix(in oklab, var(--surface) 80%, transparent); }
+      .medals .count { font-size: 34px; margin-top: 4px; }
+      .stop h3 { font-size: 38px; line-height: 1.02; margin-bottom: 18px; }
+      .stop p { margin-bottom: 18px; line-height: 1.75; }
+      .chips { gap: 10px; margin-top: 26px; }
+      .chips b { padding: 8px 14px; }
+      .wins { gap: 12px; margin-top: 12px; }
+      .ph { border-radius: 10px; }
+      .ph.big { min-height: 0; aspect-ratio: 4 / 3; }
+    }
+    @media (max-width: 600px) {
+      .stop::before { left: 4px; }
+    }
+
   </style>
 </head>
 
@@ -2091,14 +2117,14 @@
           </div>
           <div class="wins">
             <div class="ph big" tabindex="0" data-cap="Overall Champions · Euphoria 2026"><img
-                src="assets/main photo 26.JPG" alt="COMPS Euphoria 2026 trophy moment" loading="lazy" /></div>
+                src="assets/main photo 26.jpg" alt="COMPS Euphoria 2026 trophy moment" loading="lazy" /></div>
             <div class="ph" tabindex="0" data-cap="Debate · Gold"><img src="assets/debate 25.JPG"
                 alt="Debate Gold — Euphoria 2026" loading="lazy" /></div>
             <div class="ph" tabindex="0" data-cap="Discus Throw (Girls) · Gold"><img src="assets/discuss throw 25.JPG"
                 alt="Discus Throw Girls Gold — Euphoria 2026" loading="lazy" /></div>
             <div class="ph" tabindex="0" data-cap="Relay (Boys) 4x100 · Gold"><img src="assets/relay 25.JPG"
                 alt="Relay Boys 4x100 Gold — Euphoria 2026" loading="lazy" /></div>
-            <div class="ph" tabindex="0" data-cap="Group Dance · Gold"><img src="assets/group dance 26.JPG"
+            <div class="ph" tabindex="0" data-cap="Group Dance · Gold"><img src="assets/group dance 26.jpg"
                 alt="Group Dance Gold — Euphoria 2026" loading="lazy" /></div>
           </div>
         </article>
@@ -2229,23 +2255,23 @@
 
           <form id="order-form" class="shop-form">
             <label class="shop-label">
-              <span>Name on back (max 12)</span>
-              <input id="input-name" maxlength="12" required class="shop-input upper" placeholder="JOAQUIN">
+              <span>Name on back (max 20)</span>
+              <input id="input-name" maxlength="20" required class="shop-input upper" placeholder="JOAQUIN">
             </label>
             <label class="shop-label">
-              <span>Number (0–99)</span>
+              <span>Number (0–999)</span>
               <input id="input-number" inputmode="numeric" required class="shop-input" placeholder="9">
             </label>
             <div>
               <div class="size-head"><span>Size</span>
                 <button type="button" class="size-guide-btn" id="size-open" aria-haspopup="dialog">📏 Size guide</button></div>
               <div id="size-buttons" class="size-row">
-                <button type="button" data-size="XS" class="size-btn">XS</button>
                 <button type="button" data-size="S" class="size-btn">S</button>
                 <button type="button" data-size="M" class="size-btn active">M</button>
                 <button type="button" data-size="L" class="size-btn">L</button>
                 <button type="button" data-size="XL" class="size-btn">XL</button>
                 <button type="button" data-size="XXL" class="size-btn">XXL</button>
+                <button type="button" data-size="XXXL" class="size-btn">XXXL</button>
               </div>
               <p class="size-hint" id="size-hint" aria-live="polite"></p>
             </div>
@@ -2291,7 +2317,7 @@
             <td><span>22 in</span> <span>/ 56 cm</span></td><td>44 in</td><td><span>29 in</span> <span>/ 74 cm</span></td></tr>
           <tr data-row="XXL"><th scope="row"><button type="button" data-pick="XXL" aria-label="Choose size XXL">XXL</button></th>
             <td><span>23 in</span> <span>/ 58 cm</span></td><td>46 in</td><td><span>30 in</span> <span>/ 76 cm</span></td></tr>
-          <tr data-row="XXXL"><th scope="row"><b>XXXL</b><small>not on order form</small></th>
+          <tr data-row="XXXL"><th scope="row"><button type="button" data-pick="XXXL" aria-label="Choose size XXXL">XXXL</button></th>
             <td><span>24 in</span> <span>/ 61 cm</span></td><td>48 in</td><td><span>31 in</span> <span>/ 79 cm</span></td></tr>
       </tbody>
     </table>
@@ -2473,6 +2499,7 @@
         viewBtns.forEach(function (b) {
           b.classList.toggle('active', b.dataset.view === v);
         });
+        renderKit();
       }
 
       viewBtns.forEach(function (btn) {
@@ -2488,7 +2515,7 @@
       });
 
       inputNumber.addEventListener('input', function () {
-        inputNumber.value = inputNumber.value.replace(/\D/g, '').slice(0, 2);
+        inputNumber.value = inputNumber.value.replace(/\D/g, '').slice(0, 3);
         state.number = inputNumber.value;
         renderKit();
       });
@@ -2560,7 +2587,7 @@
         e.preventDefault();
         var err = document.getElementById('form-err');
         err.textContent = !/[a-zA-Z]/.test(state.name) ? 'Enter the name for the back of the jersey.'
-          : !state.number ? 'Enter a number from 0 to 99.' : '';
+          : !state.number ? 'Enter a number from 0 to 999.' : '';
         if (!err.textContent) {
           window.COMPS_BUY({ name: state.name.trim().toUpperCase(), number: state.number, size: state.size, qty: state.qty });
         }
