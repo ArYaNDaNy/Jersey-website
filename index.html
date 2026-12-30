@@ -2678,6 +2678,12 @@
     .kit-text { stroke-miterlimit: 2; text-rendering: geometricPrecision; }
     .size-row .size-btn[data-size="XXXL"] { width: 64px; }
 
+    /* ===== Own UPI QR picture ===== */
+    .od .od-qr.hidden, .od .od-qr-note.hidden { display: none; }
+    .od .od-qr-own { image-rendering: auto; padding: 8px; }
+    .od .od-qr-note { text-align: center; font-weight: 600; color: var(--gold2); }
+    @media not all and (hover: hover) and (pointer: fine) { .od .od-qr-own { width: 230px; } }
+
   </style>
 </head>
 
@@ -2936,7 +2942,7 @@
               </g>
 
               <g id="g-front" class="kit-print-group" style="display:none">
-                <text id="t-fnum" class="kit-text kit-ghost" x="819" y="1145" font-size="275"
+                <text id="t-fnum" class="kit-text kit-ghost" x="785" y="1139" font-size="270"
                   stroke-width="11">00</text>
               </g>
             </svg>
@@ -3210,12 +3216,21 @@
         return el;
       }
 
+      function fitNumber(id, num, base, sw, spacing, maxW) {
+        if (num.length < 3) return fit(id, num || '00', base, sw, spacing, maxW);
+        var el = fit(id, '00', base, sw, spacing, maxW); // same size as two digits
+        el.textContent = num;
+        el.setAttribute('textLength', Math.min(el.getComputedTextLength(), maxW * 1.15));
+        el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+        return el;
+      }
+
       function renderKit() {
         var name = state.name.trim().toUpperCase();
         var num = state.number;
         fit('t-name', name || 'YOUR NAME', 99, 6.5, 3.5, 492).classList.toggle('kit-ghost', !name);
-        fit('t-num', num || '00', 422, 21, 8, 394).classList.toggle('kit-ghost', !num);
-        fit('t-fnum', num || '00', 275, 11, 7, 260).classList.toggle('kit-ghost', !num);
+        fitNumber('t-num', num, 422, 21, 8, 394).classList.toggle('kit-ghost', !num);
+        fitNumber('t-fnum', num, 275, 11, 7, 260).classList.toggle('kit-ghost', !num);
       }
 
       var photos = {};
@@ -3806,6 +3821,8 @@
       <h3>Pay with UPI</h3>
       <p class="od-amount" id="od-amount"></p>
       <canvas class="od-qr" id="od-qr" role="img" aria-label="UPI payment QR code"></canvas>
+      <img class="od-qr od-qr-own hidden" id="od-qr-img" alt="UPI payment QR code">
+      <p class="od-qr-note hidden" id="od-qr-note"></p>
       <p class="od-upi"><strong id="od-upi-id"></strong><button type="button" class="view-btn"
           id="od-copy">Copy</button></p>
       <p class="muted"><span class="od-touch">Tap <b>Pay with UPI app</b>, or copy the UPI ID and pay the exact
@@ -4005,13 +4022,23 @@
           '&tn=' + encodeURIComponent('COMPS jersey ' + j.number);
       }
 
+      var ownQr = new Image();
+      ownQr.src = 'assets/upi-qr.png';
+
       function renderPay() {
         var url = upiUrl();
         $('od-amount').textContent = '₹' + PRICE * draft.jersey.qty;
         $('od-upi-id').textContent = UPI_ID;
         $('od-upi-link').href = url;
         $('od-copy').textContent = 'Copy';
-        drawQr($('od-qr'), url);
+        var own = ownQr.complete && ownQr.naturalWidth > 0;
+        $('od-qr').classList.toggle('hidden', own);
+        $('od-qr-img').classList.toggle('hidden', !own);
+        $('od-qr-note').classList.toggle('hidden', !own);
+        if (own) {
+          $('od-qr-img').src = ownQr.src;
+          $('od-qr-note').textContent = 'After scanning, enter exactly ₹' + PRICE * draft.jersey.qty + '.';
+        } else drawQr($('od-qr'), url);
       }
 
       function utrError(text, help) {
