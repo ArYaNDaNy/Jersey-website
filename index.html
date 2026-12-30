@@ -2759,6 +2759,66 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
     }
 
+
+    /* ===== Footer contact ===== */
+    footer {
+      /* room so the floating order button never covers the email links */
+      padding-bottom: calc(max(8vh, 96px) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .contact {
+      margin-top: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact h2 {
+      font-size: 22px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold2);
+      margin-bottom: 16px;
+    }
+
+    .contact ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .contact a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 8px 22px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--paper);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: border-color .2s, color .2s;
+    }
+
+    .contact a:hover,
+    .contact a:focus-visible {
+      border-color: var(--gold2);
+      color: var(--gold2);
+    }
+
+    @media (max-width: 600px) {
+      .contact ul {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 340px;
+        margin: 0 auto;
+      }
+    }
+
   </style>
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -3077,6 +3137,13 @@
     <div class="wrap">
       <strong>See you at Euphoria 2027</strong>
       Department of Computer Engineering · Don Bosco Institute of Technology, Kurla
+      <div class="contact">
+        <h2>Contact us for any queries</h2>
+        <ul>
+          <li><a href="mailto:jishnunair005@gmail.com?subject=COMPS%20jersey%20query">jishnunair005@gmail.com</a></li>
+          <li><a href="mailto:aryandany15@gmail.com?subject=COMPS%20jersey%20query">aryandany15@gmail.com</a></li>
+        </ul>
+      </div>
     </div>
   </footer>
 
@@ -3936,7 +4003,7 @@
       <div id="od-orders" aria-live="polite"></div>
       <p class="muted" id="od-check"></p>
       <div class="actions">
-        <button type="button" class="view-btn" id="od-refresh">Check now</button>
+        <button type="button" class="shop-submit" id="od-refresh">Check order status</button>
         <button type="button" class="view-btn" id="od-another">Order another jersey</button>
       </div>
     </section>
@@ -4200,7 +4267,7 @@
       /* ---------- Status ---------- */
       var TEXT = {
         pending: ['Your payment is being verified', 'We check automatically. You can close this page and come back on this device. Please do not pay again.'],
-        confirmed: ['Order confirmed', 'Payment received. Send us your order on WhatsApp.'],
+        confirmed: ['Order confirmed', 'Payment received and your jersey order is placed. You can check your order status here any time on this device.'],
         rejected: ['Payment not verified', 'We could not match this UTR and amount to a payment received, so the order was rejected. If money left your account, contact us with the UTR.'],
         missing: ['Order not found', 'We cannot find this order any more. Contact us with your UTR.']
       };
@@ -4218,22 +4285,20 @@
           d.className = 'muted';
           d.textContent = jerseyLine(o.jersey) + ' · ₹' + o.amount + ' · UTR ' + o.utr + ' · Order ID ' + o.id;
           card.append(h, p, d);
-          if (o.status !== 'pending') {
+          if (o.status === 'rejected' || o.status === 'missing') {
             var a = document.createElement('a');
             a.className = 'shop-submit';
             a.target = '_blank';
             a.rel = 'noopener';
-            a.textContent = o.status === 'confirmed' ? 'Send on WhatsApp' : 'Contact us on WhatsApp';
-            a.href = waLink((o.status === 'confirmed' ? 'Hi, my COMPS jersey order is confirmed.' : 'Hi, I need help with my COMPS jersey order.') +
+            a.textContent = 'Contact us on WhatsApp';
+            a.href = waLink('Hi, I need help with my COMPS jersey order.' +
               '\nOrder ID: ' + o.id + '\nName: ' + o.fullName + '\nJersey: ' + jerseyLine(o.jersey) +
               '\nAmount: ₹' + o.amount + '\nUTR: ' + o.utr);
             card.appendChild(a);
           }
           box.appendChild(card);
         });
-        var waiting = orders.some(function (o) { return o.status === 'pending'; });
-        $('od-refresh').classList.toggle('hidden', !waiting);
-        if (!waiting) $('od-check').textContent = '';
+        $('od-refresh').classList.toggle('hidden', !orders.length);
       }
 
       function showStatus() {
@@ -4268,13 +4333,13 @@
         })).then(function (changes) {
           saveOrders();
           if (changes.indexOf(true) !== -1) renderOrders();
-          if (orders.some(function (o) { return o.status === 'pending'; })) {
-            $('od-check').textContent = 'Last checked ' + new Date().toLocaleTimeString() + '.';
-          }
+          $('od-check').textContent = 'Last checked ' + new Date().toLocaleTimeString() + '.';
         }).catch(function () {
           $('od-check').textContent = 'Could not check just now. We will try again.';
         }).finally(function () {
           polling = false;
+          $('od-refresh').disabled = false;
+          $('od-refresh').textContent = 'Check order status';
           schedule();
         });
       }
@@ -4290,7 +4355,7 @@
         if (draft && (draft.step === 'pay' || draft.step === 'utr')) text = 'Finish your order';
         else if (orders.length) {
           var s = orders[0].status;
-          text = s === 'confirmed' ? 'Order confirmed ✓' : s === 'pending' ? 'Check order status' : 'Order needs attention';
+          text = s === 'confirmed' || s === 'pending' ? 'Check order status' : 'Order needs attention';
         }
         pill.textContent = text;
         pill.classList.toggle('hidden', !text);
@@ -4365,7 +4430,12 @@
         (navigator.clipboard ? navigator.clipboard.writeText(UPI_ID) : Promise.reject())
           .then(function () { btn.textContent = 'Copied'; }, function () { btn.textContent = 'Select the ID to copy'; });
       });
-      $('od-refresh').addEventListener('click', function () { poll(true); });
+      $('od-refresh').addEventListener('click', function () {
+        if (!configured()) return;
+        this.disabled = true;
+        this.textContent = 'Checking…';
+        poll(true);
+      });
       $('od-another').addEventListener('click', function () {
         close();
         $('shop').scrollIntoView();
