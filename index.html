@@ -2684,6 +2684,81 @@
     .od .od-qr-note { text-align: center; font-weight: 600; color: var(--gold2); }
     @media not all and (hover: hover) and (pointer: fine) { .od .od-qr-own { width: 230px; } }
 
+
+    /* ===== Brighter Size guide, and brighter gold hover in light mode ===== */
+    .size-head .size-guide-btn {
+      flex: none;
+      white-space: nowrap;
+      background: #e9c766;
+      border-color: #e9c766;
+      color: #17130d;
+      font-weight: 900;
+      box-shadow: 0 0 0 3px rgba(233, 199, 102, .28);
+      transition: background .2s, border-color .2s, box-shadow .2s;
+    }
+
+    [data-theme="light"] .size-head .size-guide-btn {
+      background: #f2c94c;
+      border-color: #b98a14;
+      box-shadow: 0 0 0 3px rgba(242, 201, 76, .35);
+    }
+
+    .size-head .size-guide-btn:active {
+      background: #f7da85;
+    }
+
+    /* mouse only, so a tap on a phone does not leave the hover colour stuck */
+    @media (hover: hover) {
+      .size-head .size-guide-btn:hover {
+        background: #f7da85;
+        box-shadow: 0 0 0 5px rgba(233, 199, 102, .34);
+      }
+
+      [data-theme="light"] .size-head .size-guide-btn:hover {
+        background: #ffd85e;
+        box-shadow: 0 0 0 5px rgba(242, 201, 76, .4);
+      }
+
+      [data-theme="light"] .topnav a:hover {
+        color: #b07d0a;
+      }
+
+      [data-theme="light"] .theme-toggle:hover,
+      [data-theme="light"] .btn:hover,
+      [data-theme="light"] .shot:hover {
+        border-color: #d4a017;
+      }
+
+      [data-theme="light"] .theme-toggle:hover,
+      [data-theme="light"] .btn:not(.solid):hover,
+      [data-theme="light"] .view-btn:not(.active):hover,
+      [data-theme="light"] .size-btn:not(.active):hover,
+      [data-theme="light"] .qty-btn:hover {
+        background: rgba(242, 201, 76, .28);
+        border-color: #d4a017;
+        color: #17130d;
+      }
+
+      [data-theme="light"] .btn.solid:hover,
+      [data-theme="light"] .shop-submit:hover,
+      [data-theme="light"] .view-btn.active:hover,
+      [data-theme="light"] .size-btn.active:hover {
+        background: #b98a14;
+        border-color: #b98a14;
+        color: #17130d;
+      }
+    }
+
+
+    /* ===== Photo captions: bright gold in light mode (they sit on a dark strip) ===== */
+    [data-theme="light"] .ph::after,
+    [data-theme="light"] .gal figure::after,
+    [data-theme="light"] .shot::after {
+      color: #ffd85e;
+      font-weight: 900;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+    }
+
   </style>
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -2817,10 +2892,10 @@
             <ul class="medals" data-year="2026" aria-label="2026 medals"></ul>
           </div>
           <div>
-            <h3>2026: Defending it in Urban Echoes</h3>
-            <p>Urban Echoes was the theme and the whole campus was watching. COMPS came back as defending champions with
-              a target on the jersey, and answered with another run of wins across sports and cultural events.</p>
-            <p>The title stayed with us.</p>
+            <h3>2026: Defending the Title</h3>
+            <p>After making history in 2025, COMPS returned to Euphoria determined to defend its title. With unwavering
+              determination, teamwork and spirit, we conquered once again, turning a historic victory into a legacy of
+              back-to-back championships.</p>
             <div class="chips"><b>Sports</b><b>Arts and culture</b><b>Back-to-back champions</b></div>
           </div>
           <div class="wins">
