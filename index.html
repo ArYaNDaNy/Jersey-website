@@ -4285,12 +4285,20 @@
         });
       }
 
+      // Shown as the payment note: "COMPS jersey <name on jersey> <number> <full name>".
+      // Symbols are dropped and it is cut at 50 characters, as some UPI apps reject or trim longer notes.
+      function upiNote() {
+        var j = draft.jersey;
+        return ['COMPS jersey ', draft.fullName].join(' ')
+          .replace(/[^\p{L}\p{M}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 50).trim();
+      }
+
       function upiUrl() {
         var j = draft.jersey;
         return 'upi://pay?pa=' + encodeURIComponent(UPI_ID).replace('%40', '@') +
           '&pn=' + encodeURIComponent(PAYEE_NAME) +
           '&am=' + (PRICE * j.qty).toFixed(2) + '&cu=INR' +
-          '&tn=' + encodeURIComponent('COMPS jersey ' + j.number);
+          '&tn=' + encodeURIComponent(upiNote());
       }
 
       var ownQr = new Image();
