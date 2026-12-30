@@ -963,7 +963,6 @@
     }
 
     .kit-print-group {
-      filter: url(#fabric-print);
       mix-blend-mode: multiply;
     }
 
@@ -2671,6 +2670,14 @@
       .journey .stop .medals { grid-template-columns: repeat(3, 84px); gap: 18px; margin-left: -10px; max-width: none; }
     }
 
+    /* ===== Customise ===== */
+    .shop-head { text-align: center; margin-bottom: 36px; }
+    .shop-head h2 { text-transform: uppercase; }
+    .shop-preview img, .shop-preview svg { transition: opacity .18s ease; }
+    .shop-preview.swapping img, .shop-preview.swapping svg { opacity: 0; }
+    .kit-text { stroke-miterlimit: 2; text-rendering: geometricPrecision; }
+    .size-row .size-btn[data-size="XXXL"] { width: 64px; }
+
   </style>
 </head>
 
@@ -2912,31 +2919,15 @@
 
     <!-- Customise section -->
     <section id="shop" class="shop pixel-bg" aria-label="Customise your jersey">
+      <header class="wrap shop-head">
+        <p class="shop-kicker">Make it yours</p>
+        <h2>Customise</h2>
+      </header>
       <div class="wrap shop-grid">
         <div>
           <div class="shop-preview" id="shop-preview">
             <img id="preview-img" src="assets/jersey-back.png" alt="Jersey back preview" width="855" height="1184">
             <svg id="kit-svg" viewBox="0 0 855 1184" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <defs>
-                <!-- Subtle displacement + luminance shading so print follows the real jersey folds -->
-                <filter id="fabric-print" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-                  <feImage id="fabric-map" href="assets/jersey-back.png" x="0" y="0" width="855" height="1184"
-                    preserveAspectRatio="none" result="garment" />
-                  <feColorMatrix in="garment" type="matrix" values="0.333 0.333 0.333 0 0
-                            0.333 0.333 0.333 0 0
-                            0.333 0.333 0.333 0 0
-                            0     0     0     1 0" result="luma" />
-                  <feGaussianBlur in="luma" stdDeviation="2.5" result="smoothLuma" />
-                  <feDisplacementMap in="SourceGraphic" in2="smoothLuma" scale="6" xChannelSelector="R"
-                    yChannelSelector="G" result="warped" />
-                  <feComponentTransfer in="luma" result="shade">
-                    <feFuncR type="linear" slope="0.55" intercept="0.48" />
-                    <feFuncG type="linear" slope="0.55" intercept="0.48" />
-                    <feFuncB type="linear" slope="0.55" intercept="0.48" />
-                  </feComponentTransfer>
-                  <feBlend in="warped" in2="shade" mode="multiply" />
-                </filter>
-              </defs>
 
               <g id="g-back" class="kit-print-group">
                 <text id="t-name" class="kit-text kit-ghost" x="419" y="321" font-size="99" stroke-width="6.5">YOUR
@@ -2957,16 +2948,14 @@
         </div>
 
         <div>
-          <p class="shop-kicker">Make it yours</p>
-          <h2>Customise</h2>
 
           <form id="order-form" class="shop-form">
             <label class="shop-label">
-              <span>Name on back (max 12)</span>
-              <input id="input-name" maxlength="12" required class="shop-input upper" placeholder="JOAQUIN">
+              <span>Name on back (max 20)</span>
+              <input id="input-name" maxlength="20" required class="shop-input upper" placeholder="JOAQUIN">
             </label>
             <label class="shop-label">
-              <span>Number (0–99)</span>
+              <span>Number (0–999)</span>
               <input id="input-number" inputmode="numeric" required class="shop-input" placeholder="9">
             </label>
             <div>
@@ -2975,12 +2964,12 @@
                   guide</button>
               </div>
               <div id="size-buttons" class="size-row">
-                <button type="button" data-size="XS" class="size-btn">XS</button>
                 <button type="button" data-size="S" class="size-btn">S</button>
                 <button type="button" data-size="M" class="size-btn active">M</button>
                 <button type="button" data-size="L" class="size-btn">L</button>
                 <button type="button" data-size="XL" class="size-btn">XL</button>
                 <button type="button" data-size="XXL" class="size-btn">XXL</button>
+                <button type="button" data-size="XXXL" class="size-btn">XXXL</button>
               </div>
               <p class="size-hint" id="size-hint" aria-live="polite"></p>
             </div>
@@ -3053,7 +3042,7 @@
           <td><span>30 in</span> <span>/ 76 cm</span></td>
         </tr>
         <tr data-row="XXXL">
-          <th scope="row"><b>XXXL</b><small>not on order form</small></th>
+          <th scope="row"><button type="button" data-pick="XXXL" aria-label="Choose size XXXL">XXXL</button></th>
           <td><span>24 in</span> <span>/ 61 cm</span></td>
           <td>48 in</td>
           <td><span>31 in</span> <span>/ 79 cm</span></td>
@@ -3195,7 +3184,6 @@
       var previewBox = document.getElementById('shop-preview');
       var previewImg = document.getElementById('preview-img');
       var kitSvg = document.getElementById('kit-svg');
-      var fabricMap = document.getElementById('fabric-map');
       var viewBtns = document.querySelectorAll('.view-btn');
       var inputName = document.getElementById('input-name');
       var inputNumber = document.getElementById('input-number');
@@ -3203,15 +3191,21 @@
       function fit(id, text, base, sw, spacing, maxW) {
         var el = document.getElementById(id);
         el.textContent = text;
+        el.removeAttribute('textLength');
         el.setAttribute('font-size', base);
         el.setAttribute('stroke-width', sw);
         el.setAttribute('letter-spacing', spacing);
         var w = el.getComputedTextLength();
         if (w > maxW) {
-          var k = maxW / w;
+          // shrink a little, then narrow the letters for the rest, so long names stay readable
+          var k = Math.max(maxW / w, 0.72);
           el.setAttribute('font-size', base * k);
           el.setAttribute('stroke-width', sw * k);
           el.setAttribute('letter-spacing', spacing * k);
+          if (el.getComputedTextLength() > maxW) {
+            el.setAttribute('textLength', maxW);
+            el.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+          }
         }
         return el;
       }
@@ -3224,7 +3218,29 @@
         fit('t-fnum', num || '00', 275, 11, 7, 260).classList.toggle('kit-ghost', !num);
       }
 
+      var photos = {};
+      ['back', 'front'].forEach(function (k) {
+        var im = new Image();
+        im.src = IMG[k];
+        photos[k] = im; // fetched early so switching is instant
+        if (im.decode) im.decode().catch(function () { });
+      });
+      var wantedView = 'back';
+
       function setView(v) {
+        wantedView = v;
+        viewBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.view === v); });
+        var im = photos[v];
+        previewBox.classList.add('swapping');
+        var ready = im.decode ? im.decode() : Promise.resolve();
+        ready.catch(function () { }).then(function () {
+          if (wantedView !== v) return; // a newer tap wins
+          applyView(v);
+          previewBox.classList.remove('swapping');
+        });
+      }
+
+      function applyView(v) {
         state.view = v;
         var d = SIZE[v];
         previewImg.src = IMG[v];
@@ -3232,9 +3248,6 @@
         previewImg.width = d[0];
         previewImg.height = d[1];
         kitSvg.setAttribute('viewBox', '0 0 ' + d[0] + ' ' + d[1]);
-        fabricMap.setAttribute('href', IMG[v]);
-        fabricMap.setAttribute('width', d[0]);
-        fabricMap.setAttribute('height', d[1]);
         document.getElementById('g-back').style.display = v === 'back' ? '' : 'none';
         document.getElementById('g-front').style.display = v === 'front' ? '' : 'none';
         viewBtns.forEach(function (b) {
@@ -3255,7 +3268,7 @@
       });
 
       inputNumber.addEventListener('input', function () {
-        inputNumber.value = inputNumber.value.replace(/\D/g, '').slice(0, 2);
+        inputNumber.value = inputNumber.value.replace(/\D/g, '').slice(0, 3);
         state.number = inputNumber.value;
         renderKit();
       });
@@ -3327,7 +3340,7 @@
         e.preventDefault();
         var err = document.getElementById('form-err');
         err.textContent = !/[a-zA-Z]/.test(state.name) ? 'Enter the name for the back of the jersey.'
-          : !state.number ? 'Enter a number from 0 to 99.' : '';
+          : !state.number ? 'Enter a number from 0 to 999.' : '';
         if (!err.textContent) {
           window.COMPS_BUY({ name: state.name.trim().toUpperCase(), number: state.number, size: state.size, qty: state.qty });
         }
@@ -3817,7 +3830,7 @@
         <p class="muted od-count" id="od-count">0 of 12 digits</p>
         <p class="err" id="od-utr-err" role="alert"></p>
         <div class="actions">
-          <button type="submit" class="shop-submit" id="od-submit">Submit order</button>
+          <button type="submit" class="shop-submit hidden" id="od-submit">Submit order</button>
           <button type="button" class="view-btn" id="od-back-pay">Back to QR</button>
           <a class="view-btn hidden" id="od-utr-help" target="_blank" rel="noopener">Contact us on WhatsApp</a>
         </div>
@@ -3942,17 +3955,31 @@
         if (step === 'pay') renderPay();
         if (step === 'utr') {
           $('od-utr').value = draft.utr || '';
+          clearTimeout(utrTimer);
           countUtr();
           utrError('');
         }
         show(step);
       }
 
+      var utrTimer = null;
       function countUtr() {
         var n = $('od-utr').value.replace(/\D/g, '').length;
         $('od-count').textContent = n + ' of 12 digits' + (n === 12 ? ' ✓' : '');
+        $('od-submit').classList.toggle('hidden', n !== 12);
+        return n;
       }
-      $('od-utr').addEventListener('input', function () { countUtr(); $('od-utr-err').textContent = ''; });
+      function checkUtr() {
+        var n = countUtr();
+        if (n && n !== 12) utrError('The UTR must be exactly 12 digits. You entered ' + n + '.');
+      }
+      $('od-utr').addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '');
+        clearTimeout(utrTimer);
+        utrError('');
+        if (countUtr() > 12) checkUtr(); else utrTimer = setTimeout(checkUtr, 900);
+      });
+      $('od-utr').addEventListener('blur', function () { clearTimeout(utrTimer); checkUtr(); });
       $('od-edit-details').addEventListener('click', function () { goto('details'); });
 
       function renderSummary() {
