@@ -47,7 +47,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Roboto+Slab:wght@900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&display=swap"
     rel="stylesheet">
   <script type="importmap">
     {
@@ -68,7 +68,7 @@
       --line: rgba(201, 162, 74, .28);
       --grid-ink: rgba(239, 234, 224, .06);
       --d: 'Big Shoulders Display', 'Impact', 'Arial Narrow', sans-serif;
-      --b: 'Newsreader', Georgia, serif;
+      --b: 'Barlow', 'Segoe UI', Arial, sans-serif;
       box-sizing: border-box;
       color-scheme: dark;
       padding-top: env(safe-area-inset-top, 0px);
@@ -904,13 +904,6 @@
       align-items: start;
     }
 
-    /* Desktop: details on the left, jersey on the right */
-    @media (min-width: 861px) {
-      .shop-grid>div:first-child {
-        order: 2;
-      }
-    }
-
     .shop-preview {
       position: relative;
       width: 100%;
@@ -954,7 +947,7 @@
     }
 
     .kit-text {
-      font-family: "Jersey M54", "Roboto Slab", Georgia, serif;
+      font-family: "Jersey M54", var(--d);
       font-weight: 900;
       font-weight: 400;
       fill: #141414;
@@ -2641,6 +2634,23 @@
         grid-template-columns: 1fr;
       }
     }
+    /* ===== One type system ===== */
+    button, input, select, textarea, code { font-family: inherit; }
+
+    /* ===== Journey on phones: even rhythm ===== */
+    @media (max-width: 760px) {
+      .journey { padding-top: 72px; }
+      .journey .stop { gap: 36px; margin-bottom: 104px; padding-left: 40px; }
+      .journey .stop::before { top: 26px; }
+      .journey .stop .yr-col { align-items: stretch; }
+      .journey .stop .yr-col .yr { max-width: none; text-align: left; font-size: 88px; line-height: .85; }
+      .journey .stop .medals { margin: 28px 0 0; max-width: 360px; }
+      .journey .stop h3 { line-height: 1.05; margin-bottom: 18px; }
+      .journey .stop p { line-height: 1.65; margin-bottom: 16px; }
+      .journey .chips { margin-top: 20px; gap: 10px; }
+      .journey .wins { margin-top: 4px; gap: 12px; }
+    }
+
   </style>
 </head>
 
