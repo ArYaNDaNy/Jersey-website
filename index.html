@@ -2819,6 +2819,43 @@
       }
     }
 
+    /* ===== Popups: the close button has its own row, so it never sits on the content ===== */
+    .od .od-close {
+      position: sticky;
+      top: -12px; /* stays in reach while a long popup scrolls */
+      float: none;
+      display: grid;
+      place-items: center;
+      margin: -12px -12px 4px auto;
+      z-index: 3;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 1px solid var(--line);
+      color: var(--paper);
+    }
+
+    .od .od-close:focus-visible {
+      outline: 2px solid var(--gold2);
+      outline-offset: -2px;
+    }
+
+    .od .od-steps,
+    .od.sg h3 {
+      margin-right: 0;
+    }
+
+    .od #od-orders .order-done:first-child {
+      margin-top: 0;
+    }
+
+    .od #od-check {
+      margin-top: 10px;
+    }
+
+    .od #od-check:empty {
+      display: none;
+    }
+
   </style>
   <!-- Vercel Web Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -4003,7 +4040,6 @@
       <div id="od-orders" aria-live="polite"></div>
       <p class="muted" id="od-check"></p>
       <div class="actions">
-        <button type="button" class="shop-submit" id="od-refresh">Check order status</button>
         <button type="button" class="view-btn" id="od-another">Order another jersey</button>
       </div>
     </section>
@@ -4298,7 +4334,10 @@
           }
           box.appendChild(card);
         });
-        $('od-refresh').classList.toggle('hidden', !orders.length);
+      }
+
+      function waiting() {
+        return orders.some(function (o) { return o.status === 'pending'; });
       }
 
       function showStatus() {
@@ -4333,13 +4372,12 @@
         })).then(function (changes) {
           saveOrders();
           if (changes.indexOf(true) !== -1) renderOrders();
-          $('od-check').textContent = 'Last checked ' + new Date().toLocaleTimeString() + '.';
+          $('od-check').textContent = waiting() ? 'Last checked ' + new Date().toLocaleTimeString() + '.' : '';
         }).catch(function () {
-          $('od-check').textContent = 'Could not check just now. We will try again.';
+          $('od-check').textContent = waiting() ? 'Could not check just now. We will try again.'
+            : 'Could not check just now. Close this and open it again to retry.';
         }).finally(function () {
           polling = false;
-          $('od-refresh').disabled = false;
-          $('od-refresh').textContent = 'Check order status';
           schedule();
         });
       }
@@ -4429,12 +4467,6 @@
         var btn = $('od-copy');
         (navigator.clipboard ? navigator.clipboard.writeText(UPI_ID) : Promise.reject())
           .then(function () { btn.textContent = 'Copied'; }, function () { btn.textContent = 'Select the ID to copy'; });
-      });
-      $('od-refresh').addEventListener('click', function () {
-        if (!configured()) return;
-        this.disabled = true;
-        this.textContent = 'Checking…';
-        poll(true);
       });
       $('od-another').addEventListener('click', function () {
         close();
